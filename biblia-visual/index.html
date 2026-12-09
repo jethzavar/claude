@@ -275,13 +275,13 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 
 <section class="band" id="identidad"><div class="wrap">
  <h2>Identidad: nombre, retrato y logotipo</h2>
- <p>Seis nombres inventados que mezclan a Lakshmi (el loto que crece limpio sobre el agua turbia) y a Psique (el alma y la mariposa) con la idea de refugio: un lugar tranquilo dentro del caos de internet, para mirar hacia dentro y sentirse acompañada. Pulsa uno para verlo en el logotipo y el monograma, o escribe el tuyo.</p>
+ <p>Seis nombres cortos e inventados que mezclan a Lakshmi (el loto que crece limpio sobre el agua turbia) y a Psique (el alma y la mariposa) con la idea de refugio: un lugar tranquilo dentro del caos de internet, para mirar hacia dentro y sentirse acompañada. Pulsa uno para verlo en el logotipo y el monograma, o escribe el tuyo.</p>
  <div class="names" id="names"></div>
  <label class="lab" for="nameIn" style="display:block">O escribe tu propio nombre</label>
- <input id="nameIn" class="namein" maxlength="14" value="Kamalma" autocomplete="off" spellcheck="false">
+ <input id="nameIn" class="namein" maxlength="14" value="Almi" autocomplete="off" spellcheck="false">
  <div class="g2" style="margin-top:26px">
   <div class="win"><div class="bar">retrato_64.png<i>×6</i></div><div class="in">
-   <canvas class="px portrait" id="portrait" width="64" height="64" role="img" aria-label="El sprite del PNGTuber con la expresión de alegría, sobre un disco de cielo nocturno con halo"></canvas>
+   <canvas class="px portrait" id="portrait" width="64" height="64" role="img" aria-label="El sprite del PNGTuber con los ojos abiertos y sonrisa, delante del valle de la cascada del directo"></canvas>
    <div class="lab">Tercer ojo</div><div class="row" id="ptEye"></div>
    <div class="lab">Como foto de perfil</div>
    <div class="avs">
@@ -289,7 +289,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
     <figure><canvas id="av2" width="64" height="64" style="width:56px"></canvas><figcaption>Lista · 56 px</figcaption></figure>
     <figure><canvas id="av3" width="64" height="64" style="width:28px"></canvas><figcaption>Chat · 28 px</figcaption></figure>
    </div>
-   <p class="note">Es el mismo sprite del PNGTuber, sin cambios, con la expresión de Alegría: cercana y acogedora. Va sobre un disco de cielo nocturno con halo y estrellas, pensado para el recorte circular de Twitch y YouTube.</p>
+   <p class="note">Es el mismo sprite del PNGTuber con los ojos abiertos y la sonrisa de Alegría: cercana y acogedora. Detrás va el fondo del directo (el cielo con halos y los picos de la montaña de la cascada), recortado a 64×64 a la misma escala de píxel. Twitch y YouTube lo recortan en círculo.</p>
   </div></div>
   <div class="win"><div class="bar">logotipo.png<i>×4</i></div><div class="in">
    <div class="wordbig gingham"><canvas class="px" id="word" role="img" aria-label="Logotipo con el nombre elegido"></canvas></div>
@@ -297,7 +297,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
    <div class="wordscene"><canvas class="px" id="wsBg" width="320" height="180"></canvas><canvas class="px" id="wsWord" aria-hidden="true"></canvas></div>
    <div class="lab">Monograma: marca de agua, favicon, insignia</div>
    <div class="monos"><canvas class="px" id="mono" width="48" height="48" style="width:144px" role="img" aria-label="Monograma con la inicial"></canvas><canvas class="px" id="mono2" width="48" height="48" style="width:48px" aria-hidden="true"></canvas></div>
-   <p class="note">Letras de Pixelify Sans pasadas a píxel duro, con relleno en degradado aurora, sombra violeta en escalón y contorno tinta. Encima va el tercer ojo, a los lados dos alitas que se mecen y alrededor tres destellos. El monograma usa la inicial sobre el mismo cielo del retrato.</p>
+   <p class="note">Letras de Pixelify Sans pasadas a píxel duro, con relleno en degradado aurora, sombra violeta en escalón y contorno tinta. Encima va el tercer ojo, a los lados dos alitas que se mecen y alrededor tres destellos. El monograma usa la inicial sobre el mismo fondo del retrato.</p>
   </div></div>
  </div>
  <div class="win" style="margin-top:28px"><div class="bar">medidas.txt</div><div class="in"><table class="stack"><thead><tr><th>Pieza</th><th>Lienzo</th><th>Exportar</th></tr></thead><tbody>
@@ -420,9 +420,9 @@ function build(exp,ek,f,blink,talk){
   const ix=ox+1+gz;
   for(let i=0;i<3;i++){S(ix+i,top+1,'#1E120C');S(ix+i,top+2,'#3A2418');S(ix+i,top+3,'#6B4A36')}
   S(ix+1,top+2,OUT);S(ix,top+1,'#FFFFFF');if(wide){S(ix+2,top+3,'#FFFFFF');for(let i=1;i<4;i++)S(ox+i,35,'#C9C6CF')}};
- let m={calma:'open',alegria:'happy',revela:'wide',duda:'open',trance:'closed',ups:'gt'}[exp];
+ let m={sonrisa:'open',calma:'open',alegria:'happy',revela:'wide',duda:'open',trance:'closed',ups:'gt'}[exp];
  if(blink&&(m==='open'||m==='wide'))m='blink';
- const gz=exp==='duda'?1:0;eye(24,false,m,gz);eye(35,true,m,gz);
+ const gz=exp==='duda'?1:0;eye(24,false,m,gz);eye(35,true,m,gz);if(exp==='sonrisa')exp='alegria';
  S(31,36,'#FFE9D6');S(33,37,'#D9927A');S(33,38,'#B86F5E');S(32,38,'#D9927A');
  // rubor
  for(let y=37;y<=38;y++)for(let x=24;x<=28;x++){const k=exp==='alegria'||exp==='trance'?.25:.62;if(bay(x,y)>k){S(x,y,'#F7B9CF');S(63-x,y,'#EBA0B8')}}
@@ -573,29 +573,19 @@ function anim(ctx,v,ex,f){if(ex==='game')return;const C=SP[v];
    if(y>124&&y<140&&x>100&&x<220){ctx.globalAlpha=.35;px(x,280-y,'#F0FF9A');ctx.globalAlpha=1}})}
 }
 
-/* ---------- retrato de redes: el mismo sprite en Alegría sobre un disco de cielo ---------- */
-const ptCache=new Map(),SKY=['#0C0828','#1E1648','#2B1F5C','#3D2F80','#5A4AA0','#8A6CD0','#C9A8FF'];
-function portrait(ek,f,blink){const ph=EYES[ek].cyc?f%20:f%8,key=[ek,ph,+blink].join();let im=ptCache.get(key);if(im)return im;
- im=new ImageData(64,64);const d=im.data,R=rng(11),sp=sprite('alegria',ek,ph,blink,false).data;
- const put=(x,y,h)=>{const[r,gg,b]=rgb(h),i=(y*64+x)*4;d[i]=r;d[i+1]=gg;d[i+2]=b;d[i+3]=255};
- for(let y=0;y<64;y++)for(let x=0;x<64;x++){const dd=Math.hypot(x+.5-32,y+.5-32);if(dd>31.8)continue;
-  if(dd>30.6){put(x,y,'#141216');continue}if(dd>29.6){put(x,y,'#6FF3E3');continue}
-  const a=Math.atan2(y+.5-26,x+.5-32);let t=(1-dd/30)*5.2+(bay(x,y)-.5)*.9;if(dd>23&&((a*8/Math.PI+40)|0)%2===0)t+=.7;
-  let c=SKY[Math.max(0,Math.min(6,Math.floor(t)))];if(Math.abs(dd-21.5)<.6&&bay(x,y)>.35)c='#E8FFF9';put(x,y,c)}
- for(let k=0;k<22;k++){const x=R()*64|0,y=R()*64|0;const q=Math.hypot(x-32,y-32);if(q<28&&q>14)put(x,y,R()<.25?'#FFE680':'#F4F1EA')}
- [[9,18],[54,14],[52,46],[12,48]].forEach(([x,y],i)=>{const s=(ph+i*3)%8<4?1:0;if(s){put(x-1,y,'#E8FFF9');put(x+1,y,'#E8FFF9');put(x,y-1,'#E8FFF9');put(x,y+1,'#E8FFF9')}put(x,y,'#FFFFFF')});
- for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4;if(sp[i+3]&&Math.hypot(x+.5-32,y+.5-32)<=29.6){d[i]=sp[i];d[i+1]=sp[i+1];d[i+2]=sp[i+2];d[i+3]=255}}
- ptCache.set(key,im);return im}
+/* ---------- retrato de redes: el sprite con ojos abiertos y sonrisa sobre el fondo del directo ---------- */
+
+const PT_X=128,PT_Y=26;
 
 /* ---------- logotipo ---------- */
 const NAMES=[
- ['Kamalma','ka-MAL-ma','Kamala + alma','Kamala, “la del loto”, es otro nombre de Lakshmi; alma es Psique. El loto del alma. Y al decirlo se escucha “calma”.'],
- ['Remansia','re-MAN-sia','remanso + -ia','El remanso es el agua quieta en un río revuelto: un lugar donde parar en medio del caos de internet.'],
- ['Nidalma','ni-DAL-ma','nido + alma','Un nido para el alma: un lugar al que volver, que abriga y sostiene.'],
- ['Saranía','sa-ra-NÍ-a','śaraṇa + -ía','Śaraṇa significa refugio y amparo en sánscrito, la lengua de Lakshmi.'],
- ['Padmira','pad-MI-ra','padma + mirar','Padma es el loto de Lakshmi; mirar, hacia dentro. Mirar desde el loto: introspección.'],
- ['Akshíque','ak-SHÍ-ke','akṣi + Psique','Akṣi es “ojo” en sánscrito: el ojo del alma, el tercer ojo hecho nombre.']];
-let idName='Kamalma',idEye='aurora';
+ ['Almi','AL-mi','alma + Lakshmi','El alma de Psique y el final de Lakshmi. Suena a “alma mía”: un lugar donde se cuida el alma.'],
+ ['Nidú','ni-DÚ','nido + tú','Un nido para ti: el refugio que te espera cuando internet hace ruido.'],
+ ['Kalú','ka-LÚ','Kamala + luz','Kamala, “la del loto”, es otro nombre de Lakshmi; la luz es la del tercer ojo. Suena a “calma”.'],
+ ['Lotí','lo-TÍ','loto + ti','El loto que crece limpio sobre el agua turbia, y que está ahí para ti.'],
+ ['Psalú','psa-LÚ','Psique + salud','Del alma y del cuidado: sanar un poco cada directo. La P no se pronuncia, como en psicología.'],
+ ['Amí','a-MÍ','amparo + Lakshmi','Amparo, en dos sílabas. Suena a “a mí” y a “amiga”: cercano a propósito.']];
+let idName='Almi',idEye='aurora';
 const OUTL='#141216',WR=['#FFFFFF','#E8FFF9','#B8FFF6','#6FF3E3','#A77BFF','#7A55D8'];
 const wCache=new Map();
 function glyphMask(txt,fs){const c=document.createElement('canvas'),x=c.getContext('2d');x.font=`700 ${fs}px "Pixelify Sans",monospace`;
@@ -624,11 +614,7 @@ function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H
  spr(TEYE,X0+B.ox+Math.round(B.gw/2)-3,Y0+B.oy-8,false);
  if(mono)return;const sp=[[X0+B.ox+B.gw-3,Y0+B.oy-4],[X0+B.ox+4,Y0+B.oy+B.gh+3],[X0+B.ox+Math.round(B.gw*.7),Y0+B.oy+B.gh+4]];
  sp.forEach(([x,y],i)=>{const s=(f+i*3)%8<3?2:(f+i*3)%8<6?1:0;if(!s)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')})}
-function drawMono(cv,txt,f){const L=[...txt][0]||'?',c=cv.getContext('2d'),N=48;c.clearRect(0,0,N,N);const R=rng(5);
- const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=Math.hypot(x+.5-24,y+.5-24);if(d>23.6)continue;if(d>22.2){px(x,y,'#141216');continue}if(d>21.2){px(x,y,'#6FF3E3');continue}
-  let t=(1-d/22)*5+(bay(x,y)-.5)*.9;px(x,y,SKY[Math.max(0,Math.min(5,Math.floor(t)))])}
- for(let k=0;k<14;k++){const x=R()*48|0,y=R()*48|0;if(Math.hypot(x-24,y-24)<19)px(x,y,'#F4F1EA')}
+function drawMono(cv,txt,f){const L=[...txt][0]||'?',c=cv.getContext('2d');c.clearRect(0,0,48,48);c.drawImage(ptSc.canvas,-(PT_X+8),-(PT_Y+4));
  const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);c.drawImage(tmp,Math.round(24-tmp.width/2)+1,Math.round(24-tmp.height/2)+2)}
 
 /* ---------- registro y bucle ---------- */
@@ -720,11 +706,13 @@ const ptCv=$('portrait'),avs=['av1','av2','av3'].map($),wordCv=$('word'),wsWord=
 const idSc=regB($('wsBg'),'dawn','');let idVis=true;new IntersectionObserver(es=>es.forEach(e=>idVis=e.isIntersecting)).observe($('identidad'));
 btns($('ptEye'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'aurora',k=>{idEye=k;drawId(f,false,true)});
 $('names').innerHTML=NAMES.map(([n,pr,r,d])=>`<button data-n="${n}" aria-pressed="${n===idName}"><b>${n}</b><em>${pr} · de ${r}</em>${d}</button>`).join('');
-const setName=n=>{idName=n.trim()||'Kamalma';$('names').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===idName));drawId(f,false,true)};
+const setName=n=>{idName=n.trim()||'Almi';$('names').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===idName));drawId(f,false,true)};
 $('names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nameIn').value=b.dataset.n;setName(b.dataset.n)});
 $('nameIn').addEventListener('input',e=>setName(e.target.value));
+const ptSc=Object.assign(document.createElement('canvas'),{width:320,height:180}).getContext('2d'),ptSp=Object.assign(document.createElement('canvas'),{width:64,height:64}).getContext('2d');
 function drawId(af,bl,force){if(!idVis&&!force)return;
- const c=ptCv.getContext('2d');c.putImageData(portrait(idEye,af,bl),0,0);
+ ptSc.putImageData(buildScene('day',''),0,0);anim(ptSc,'day','',af);ptSp.putImageData(sprite('sonrisa',idEye,af,bl,false),0,0);
+ const c=ptCv.getContext('2d');c.clearRect(0,0,64,64);c.drawImage(ptSc.canvas,-PT_X,-PT_Y);c.drawImage(ptSp.canvas,0,0);
  avs.forEach(a=>{const x=a.getContext('2d');x.imageSmoothingEnabled=true;x.clearRect(0,0,64,64);x.drawImage(ptCv,0,0)});
  drawWord(wordCv,idName,24,af);wordCv.style.width=Math.min(wordCv.width*4,560)+'px';
  drawWord(wsWord,idName,24,af);wsWord.style.width=(wsWord.width/320*100)+'%';
