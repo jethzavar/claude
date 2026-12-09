@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Psique · biblia visual</title>
-<meta name="claude:search" content="Biblia visual de un personaje PNGTuber en pixel art con alas de mariposa y tercer ojo, y del mundo new age retro de un canal de video ensayos y streams. Incluye ficha de personaje con sprite animado y expresiones, paleta de colores con códigos HEX, zonas del stream, prototipo de overlay y caja de diálogo retro, e instrucciones de montaje. Parece un salvapantallas de 2004 cosido con tela de cuadros gris.">
+<meta name="claude:search" content="Biblia visual de un personaje PNGTuber en pixel art con alas de mariposa en lugar de orejas y un tercer ojo, y del mundo new age retro de un canal de video ensayos y streams. Incluye ficha de personaje con sprite iluminado y animado, expresiones, rampas de luz y paleta HEX, fondos en pixel art animados, maqueta de directo en vivo con chat y maqueta de video ensayo con miniatura. Parece un salvapantallas de 2004 en pixel art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Karla:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: director de arte hablando claro; crudo, tierno, un poco místico.
-   IDEA: un salvapantallas de 2004 cosido con la tela gris de su ropa: la interfaz es tela (cuadros, encaje, lunares) y el mundo verde se ve por ventanas.
-   PICTURE: Psique en pixel art, viva (parpadea, aletea), delante de un valle con cascada y ojos en el cielo.
-   COLOUR and TYPE: hueso/tinta + verdes y cielos Y2K, acento aurora del tercer ojo. Pixelify Sans + Karla + VT323 para diálogo.
-   LAYOUT: héroe a sangre con ventana de texto y personaje; luego ficha, paleta, mundo, prototipo, montaje. */
+   IDEA: un salvapantallas de 2004 hecho en pixel art; la interfaz es la tela gris de su ropa y el mundo verde se ve por ventanas.
+   PICTURE: Psique a 64×64 con luz de rampas, delante de un valle pixelado con cascada, halos y ojos en el cielo.
+   COLOUR and TYPE: hueso/tinta + verdes y cielos Y2K, acento aurora del tercer ojo. Pixelify Sans + Karla + VT323.
+   LAYOUT: héroe a sangre; ficha, paleta, mundo, directo en vivo, video ensayo, montaje. */
 :root{color-scheme:light dark;
 --bg:light-dark(#F4F1EA,#141216);--ink:light-dark(#141216,#F4F1EA);--sub:light-dark(#3A3740,#C9C6CF);
 --card:light-dark(#FFFFFF,#1F1C24);--line:light-dark(#141216,#8C8994);
 --chk1:light-dark(#E4E1E8,#232029);--chk2:light-dark(#F4F1EA,#18161C);
---aur:#6FF3E3;--vio:#A77BFF;--ver:#2F8F4E;--px:'Pixelify Sans',ui-monospace,monospace}
+--aur:#6FF3E3;--vio:#A77BFF;--px:'Pixelify Sans',ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--px);line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
 p{max-width:68ch}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -32,22 +32,23 @@ p{max-width:68ch}
 .bar{display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--ink);color:var(--bg);font:15px var(--px)}
 .bar i{margin-left:auto;font-style:normal;letter-spacing:4px}
 .in{padding:18px 20px}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 button{font:600 15px var(--px);min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--line)}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .lab{font:600 14px Karla;color:var(--sub);margin:16px 0 6px}
-/* hero */
-.hero{position:relative;overflow:hidden;color:#141216;min-height:560px}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);background:#141216;font:16px var(--px);position:sticky;top:0;z-index:5}
+.nav a{color:#F4F1EA;text-decoration:none;padding:8px 0;white-space:nowrap}.nav a:hover{color:var(--aur)}
+/* héroe */
+.hero{position:relative;overflow:hidden;min-height:560px}
+canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .hero .win{--card:#F4F1EA;--line:#141216;--ink:#141216;--bg:#F4F1EA;--sub:#3A3740;color:#141216}
 .stage{display:grid;place-items:center}
-.stage canvas{width:min(100%,432px);aspect-ratio:1;filter:drop-shadow(0 0 18px rgba(232,255,249,.9))}
-.nav{display:flex;gap:18px;padding:12px max(5vw,16px);background:#141216;font:16px var(--px);position:sticky;top:0;z-index:5}
-.nav a{color:#F4F1EA;text-decoration:none;padding:8px 0;white-space:nowrap}.nav a:hover{color:var(--aur)}
+.stage canvas{width:min(100%,448px);aspect-ratio:1;filter:drop-shadow(0 0 14px rgba(232,255,249,.75))}
 /* ficha */
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
 table{border-collapse:collapse;width:100%}
@@ -55,338 +56,483 @@ td,th{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb
 th{font:600 15px var(--px)}
 .exps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .exp{text-align:center;padding:10px;cursor:pointer}
-.exp canvas{width:120px;height:120px;margin:0 auto 6px;background:#9FD8FF;border:2px solid var(--line)}
+.exp canvas{width:128px;height:128px;margin:0 auto 6px;background:linear-gradient(#7EC0F4,#C6EAFF);border:2px solid var(--line)}
 .exp b{font:600 17px var(--px);display:block}.exp small{color:var(--sub);font-size:14px;line-height:1.35;display:block}
-.eyeopt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.eyeopt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .eyeopt .in{display:flex;gap:12px;align-items:flex-start}
-.eyeopt canvas{width:72px;height:48px;flex:none;border:2px solid var(--line);background:#2F8F4E}
+.eyeopt canvas{width:80px;height:56px;flex:none;border:2px solid var(--line);background:#EDB496}
+.ramps{display:grid;gap:8px}
+.ramp{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:10px;font:600 15px var(--px)}
+.ramp div{display:flex;height:34px;border:2px solid var(--line)}.ramp div span{flex:1}
 /* paleta */
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-bottom:26px}
 .sw{border:2px solid var(--line);background:var(--card);padding:0;text-align:left;box-shadow:3px 3px 0 var(--line);display:block;width:100%}
-.sw span{display:block;height:64px;border-bottom:2px solid var(--line)}
+.sw span{display:block;height:60px;border-bottom:2px solid var(--line)}
 .sw b{display:block;padding:6px 8px 0;font:600 15px var(--px)}.sw code{display:block;padding:0 8px 8px;font-size:14px;color:var(--sub)}
-.ratio{display:flex;height:42px;border:3px solid var(--line);margin:10px 0 6px}
+.ratio{display:flex;height:42px;border:3px solid var(--line);margin:10px 0 18px}
 .ratio div{display:grid;place-items:center;font:600 14px var(--px);color:#141216}
 /* mundo */
 .zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid var(--line)}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%}
 .thumb em{position:absolute;left:10px;bottom:8px;font:20px VT323;background:#141216;color:#F4F1EA;padding:0 8px;font-style:normal}
+.thumb .mini{position:absolute;left:4%;bottom:0;height:46%;aspect-ratio:1}
+.thumb .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(18px,2.4vw,26px) var(--px);color:#F4F1EA;text-shadow:2px 2px 0 #141216,-2px 2px 0 #141216,2px -2px 0 #141216,-2px -2px 0 #141216;white-space:nowrap}
 .motifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 28px;padding:0;list-style:none}
 .motifs li{padding:8px 0;border-bottom:1px dashed var(--line)}
-/* prototipo stream */
-.stream{aspect-ratio:16/9;position:relative;border:3px solid #141216;overflow:hidden;container-type:inline-size;color:#141216;--line:#141216}
-.stream .sx{position:absolute;inset:0;padding:2.2cqw;display:grid;grid-template-columns:minmax(0,1fr) 24%;grid-template-rows:minmax(0,1fr) auto;gap:1.6cqw;
- background:#F4F1EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 0h12v24H0z' fill='%23C9C6CF' fill-opacity='.55'/%3E%3Cpath d='M0 0h24v12H0z' fill='%238C8994' fill-opacity='.45'/%3E%3C/svg%3E")}
-.sw2{background:#F4F1EA;border:.35cqw solid #141216;box-shadow:.5cqw .5cqw 0 #141216;display:flex;flex-direction:column;min-height:0}
-.sw2 .bar{font-size:1.5cqw;padding:.3cqw .8cqw;background:#141216;color:#F4F1EA}
-.view{position:relative;flex:1;overflow:hidden}.view svg{position:absolute;inset:0;width:100%;height:100%}
-.chat{padding:.8cqw;font:1.35cqw/1.35 Karla;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.5cqw}
-.chat b{font-family:var(--px)}
-.dlg{grid-column:1/-1;display:flex;gap:1.4cqw;align-items:stretch;background:#141216;color:#F4F1EA;border:.35cqw solid #F4F1EA;outline:.35cqw solid #141216;padding:1cqw 1.4cqw;cursor:pointer;position:relative;min-height:9.5cqw}
-.dlg canvas{width:8.6cqw;height:8.6cqw;background:#9FD8FF;border:.3cqw solid #F4F1EA;flex:none}
-.dlg .nm{position:absolute;top:-1.9cqw;left:12cqw;background:#F4F1EA;color:#141216;font:600 1.5cqw var(--px);padding:.1cqw 1cqw;border:.3cqw solid #141216}
-.dlg p{font:2.5cqw/1.05 VT323;margin:.6cqw 0 0;max-width:none;flex:1}
-.dlg .nx{position:absolute;right:1.4cqw;bottom:.6cqw;font:2cqw VT323;color:var(--aur);animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.note{font-size:14px;color:var(--sub);margin-top:10px}
+/* escenarios 16:9 */
+.scr{position:relative;container-type:inline-size;border:3px solid #141216;box-shadow:6px 6px 0 #141216;color:#F4F1EA}
+.scr .st{position:relative;aspect-ratio:16/9;overflow:hidden}
+.ol{position:absolute}
+.pill{font:600 max(11px,1.6cqw) var(--px);background:#141216;color:#F4F1EA;padding:.3cqw 1cqw;border:.25cqw solid #F4F1EA}
+.dot{display:inline-block;width:1cqw;height:1cqw;min-width:7px;min-height:7px;background:var(--aur);margin-right:.6cqw;animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:.2}}
+.char{position:absolute;aspect-ratio:1}
+.chatbox{right:2cqw;top:2cqw;bottom:2cqw;width:25cqw;background:rgba(20,18,22,.82);border:.3cqw solid #F4F1EA;outline:.3cqw solid #141216;display:flex;flex-direction:column}
+.chatbox .bar{font-size:max(11px,1.4cqw);padding:.3cqw .8cqw;background:#F4F1EA;color:#141216}
+.msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.35cqw;padding:.8cqw;font:max(13px,1.85cqw)/1.1 VT323}
+.msgs b{font-weight:400}
+.alert{left:2cqw;bottom:2.5cqw;background:#F4F1EA;color:#141216;border:.3cqw solid #141216;box-shadow:.5cqw .5cqw 0 #141216;padding:.8cqw 1.4cqw;font:600 max(12px,1.7cqw) var(--px);transform:translateY(160%);visibility:hidden;transition:transform .35s steps(4),visibility .35s}
+.alert.on{transform:none;visibility:visible}
+.alert span{color:#7B4FE0}
+.card{left:4cqw;top:18%;width:36cqw;background:#F4F1EA;color:#141216;border:.35cqw solid #141216;box-shadow:.6cqw .6cqw 0 #141216}
+.card .bar{font-size:max(11px,1.4cqw);padding:.3cqw .8cqw}
+.card h4{font:700 max(16px,3.4cqw)/1 var(--px);margin:1cqw 1.4cqw .5cqw;background:linear-gradient(#141216 55%,#3A3740 55%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{font:max(12px,1.6cqw)/1.3 Karla;margin:0 1.4cqw 1.4cqw}
+.subs{left:50%;bottom:4.5cqw;transform:translateX(-50%);max-width:58cqw;text-align:center;font:max(15px,2.6cqw)/1.1 VT323;background:#141216;padding:.2cqw 1cqw}
+.prog{left:0;right:0;bottom:0;height:max(4px,.8cqw);background:rgba(20,18,22,.6)}
+.prog i{display:block;height:100%;background:var(--aur);width:0;transition:width .3s linear}
+.prog b{position:absolute;top:0;bottom:0;width:2px;background:#141216}
+.thumbT{right:3cqw;top:50%;transform:translateY(-50%);width:44cqw;text-align:right;font:700 7cqw/.95 var(--px);color:#F4F1EA;text-shadow:.5cqw .5cqw 0 #141216,-.3cqw .3cqw 0 #141216,.3cqw -.3cqw 0 #141216,-.3cqw -.3cqw 0 #141216}
+.thumbT span{color:var(--aur)}
+.sticker{right:4cqw;top:6cqw;background:#F59AC0;color:#141216;font:700 3cqw var(--px);padding:.4cqw 1.4cqw;border:.35cqw solid #141216;transform:rotate(-6deg)}
 ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.steps b{font-family:var(--px);font-weight:600}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#141216;color:#F4F1EA;font:16px var(--px);padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .stage{order:-1}.stream{aspect-ratio:auto}.stream .sx{position:relative;grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.view{aspect-ratio:16/9}.sw2 .bar{font-size:13px}.chat{font-size:14px;max-height:150px}.dlg{min-height:110px;padding:12px}.dlg canvas{width:72px;height:72px}.dlg p{font-size:22px}.dlg .nm{font-size:13px;top:-16px;left:96px}.dlg .nx{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.dlg .nx{animation:none}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .stage{order:-1}
+ .live .chatbox{position:static;width:auto;height:190px;outline:0;border:0;border-top:3px solid #141216}.live .msgs{font-size:17px}
+ .card{width:46cqw;top:12%}.card p{display:none}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.alert{transition:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#prototipo">Prototipo</a><a href="#montaje">Montaje</a></nav>
+<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#montaje">Montaje</a></nav>
 
 <header class="band hero" id="top">
+ <canvas class="px bg scn" width="320" height="180" data-v="day" aria-hidden="true"></canvas>
  <div class="hgrid wrap">
-  <div class="win"><div class="bar">psique.exe — vol. 1<i>_ □ ×</i></div>
+  <div class="win"><div class="bar">psique.exe — vol. 2<i>_ □ ×</i></div>
    <div class="in">
     <h1>Psique, la que piensa con alas</h1>
-    <p>Biblia visual del personaje y su mundo: una versión fantástica de ti que vive dentro de un salvapantallas de 2004. Nombre provisional: <b>Psique</b>, que en griego significa a la vez <i>alma</i> y <i>mariposa</i>, justo entre la neurociencia y lo espiritual.</p>
+    <p>Versión 2: sprite a 64×64 con luz de rampas, alas que nacen donde estarían las orejas y un mundo entero en pixel art. Nombre provisional: <b>Psique</b>, que en griego significa a la vez <i>alma</i> y <i>mariposa</i>.</p>
     <div class="lab">Expresión</div><div class="row" id="expBtns"></div>
     <div class="lab">Tercer ojo</div><div class="row" id="eyeBtns"></div>
     <div class="lab">Boca</div><div class="row"><button id="talkBtn" aria-pressed="false">Hablando</button></div>
    </div></div>
-  <div class="stage"><canvas class="px" id="hero" width="48" height="48" role="img" aria-label="Sprite de Psique en pixel art"></canvas></div>
+  <div class="stage"><canvas class="px" id="hero" width="64" height="64" role="img" aria-label="Sprite de Psique en pixel art"></canvas></div>
  </div>
 </header>
 
 <section class="band gingham" id="ficha"><div class="wrap">
  <h2>Ficha de personaje</h2>
- <p>El sprite de arriba es el prototipo real a 48×48 píxeles: todo lo que ves está dibujado píxel a píxel por código y sirve de plantilla para redibujarlo en Aseprite. Pulsa una expresión para verla en grande.</p>
+ <p>El sprite es un prototipo real dibujado píxel a píxel por código, con la misma lógica de luz que los modelos de referencia: rampas de 5 tonos, luz principal arriba a la izquierda, luz de borde cian que viene del mundo y contorno de color. Sirve como plantilla exacta para pasarlo a Aseprite.</p>
  <div class="g2" style="margin-top:22px">
   <div class="win"><div class="bar">rasgos.txt</div><div class="in">
    <table class="stack"><thead><tr><th>Rasgo</th><th>Regla de dibujo</th></tr></thead><tbody>
-    <tr><td>Cabello</td><td>Pixie negro #1B1720, flequillo muy corto e irregular (dientes de 1 px), frente despejada. Laterales limpios que terminan encima de la oreja. Textura con 6–8 píxeles sueltos #3B3350, nunca un brillo de anime.</td></tr>
-    <tr><td>Ojos</td><td>Marrón oscuro #3A2418, iris de 2×2 con un píxel blanco arriba a la izquierda. Línea de pestaña de 4 px en tinta. Normales a propósito: el tercer ojo es el único que brilla.</td></tr>
-    <tr><td>Tercer ojo</td><td>Almendra horizontal de 6×4 en el centro de la frente, aro de color, pupila de 2 px y un halo de 2 píxeles a los lados. Siempre abierto: es el “narrador interno”.</td></tr>
-    <tr><td>Alas</td><td>Mariposa cola de golondrina saliendo de cada oreja: ala delantera larga hacia arriba, trasera corta hacia abajo. Hueso con nervaduras grafito, borde tinta con puntos hueso (como el tatuaje de referencia) y 2–3 motas rosa loto.</td></tr>
-    <tr><td>Silueta</td><td>Busto: cabeza ≈ 40% del alto, hombros anchos con mangas abullonadas. Debe leerse en negro sólido: si tapas el color, alas + pixie + lazo la identifican.</td></tr>
-    <tr><td>Piel</td><td>#F1C9A8 con sombra #D9A283 solo en el lado derecho. Es una muestra: cámbiala por tu tono real (la sombra va un 12% más oscura y un poco más cálida).</td></tr>
+    <tr><td>Alas</td><td>Sustituyen a las orejas: nacen de un brote nacarado justo donde estaría la oreja, bajo el pelo. Ala delantera larga hacia arriba, trasera corta con cola de golondrina. Hueso con nervaduras grafito, dos franjas negras, borde tinta con lúnulas hueso y un ocelo aurora y violeta que repite el tercer ojo. El ala derecha va un tono más oscura: está del lado de la sombra.</td></tr>
+    <tr><td>Cabello</td><td>Pixie negro con 6 tonos fríos, del #07050B al #6A5C8C. Flequillo muy corto y dentado, frente libre, laterales pegados que tapan la raíz de las alas. Mechones diagonales de 1 px y luz de borde azulada a la derecha.</td></tr>
+    <tr><td>Ojos</td><td>Marrón oscuro: iris de 3×3 con fila superior más oscura (sombra del párpado), pupila tinta, brillo blanco arriba a la izquierda y reflejo cálido #6B4A36 abajo. Pestaña de 5 px con una punta hacia fuera.</td></tr>
+    <tr><td>Tercer ojo</td><td>Almendra de 8×5 en mitad de la frente: aro de 3 tonos, iris de 3 tonos, pupila de 2 px y halo. Siempre abierto; en Revelación y Trance suelta rayos.</td></tr>
+    <tr><td>Piel</td><td>Rampa #B86F5E → #FFE9D6 con contorno #4A2228, nunca negro puro. Sombra de 1 px bajo el flequillo y bajo la barbilla. Rubor tramado. Es una muestra: ajústala a tu tono.</td></tr>
    </tbody></table></div></div>
   <div class="win"><div class="bar">vestuario.txt</div><div class="in">
-   <h3>Capas del look base “Diario”</h3>
    <table class="stack"><thead><tr><th>Capa</th><th>Pieza</th></tr></thead><tbody>
-    <tr><td>1 · base</td><td>Blusa hueso con cuello bebé blanco y mangas abullonadas de cuadros gris perla / niebla.</td></tr>
-    <tr><td>2 · encima</td><td>Chaleco o corsé gris niebla con ribete de encaje negro alternado (1 px tinta, 1 px hueso).</td></tr>
-    <tr><td>3 · acento</td><td>Lazo negro en el cuello con colas largas; en el cuerpo completo, colas de cuadros.</td></tr>
-    <tr><td>4 · detalle</td><td>Cadena plateada con colgante de ojo; en cuerpo completo, falda de volantes, calentadores grises y merceditas plateadas.</td></tr>
+    <tr><td>1 · base</td><td>Blusa hueso con cuello bebé y mangas abullonadas de cuadros perla y niebla, con sombra en el pliegue.</td></tr>
+    <tr><td>2 · encima</td><td>Chaleco gris con ribete de encaje en festón (tinta y hueso).</td></tr>
+    <tr><td>3 · acento</td><td>Lazo negro con brillo grafito y colas de cuadros.</td></tr>
+    <tr><td>4 · detalle</td><td>Cadena plateada con un colgante de ojo aurora.</td></tr>
    </tbody></table>
    <h3 style="margin-top:18px">Variantes</h3>
-   <p><b>Ritual</b>: vestido negro de capas con cuello y lazo de cuadros, para directos de espiritualidad. <b>Grabado</b>: todo hueso con volantes de lunares y el personaje dibujado en punteado de tatuaje, para portadas de video ensayo.</p>
+   <p style="margin:0"><b>Ritual</b>: vestido negro de capas con cuello de cuadros, para directos de espiritualidad. <b>Grabado</b>: todo hueso con volantes de lunares, dibujado en punteado de tatuaje para portadas.</p>
   </div></div>
  </div>
 
- <h3 style="margin-top:36px">Expresiones clave del PNGTuber</h3>
- <p>Seis estados, cada uno con versión boca cerrada y boca abierta. El parpadeo es una capa aparte que comparten todos.</p>
+ <h3 style="margin-top:36px">Expresiones del PNGTuber</h3>
+ <p>Seis estados, cada uno con boca cerrada y boca abierta. El parpadeo y el aleteo son capas que comparten todos. Pulsa una para verla en grande.</p>
  <div class="exps" id="exps"></div>
+
+ <h3 style="margin-top:36px">Iluminación: rampas de luz</h3>
+ <p>Cada material tiene 5 o 6 tonos. Las sombras se desplazan hacia el violeta o el rojo, nunca hacia el gris, y las transiciones llevan un tramado de 2 píxeles como en los modelos de referencia.</p>
+ <div class="ramps" id="ramps"></div>
 
  <h3 style="margin-top:36px">Tercer ojo: tres opciones de color</h3>
  <div class="eyeopt" id="eyeOpts"></div>
- <p class="note">Recomendación: <b>Aurora</b> como base. El cian se separa del verde del mundo por valor y tono, el aro violeta evita que se funda con el cielo, y queda a contraste máximo con la ropa gris. <b>Ópalo</b> se reserva para momentos de revelación usando ciclo de paleta, la técnica retro de rotar colores sin redibujar.</p>
+ <p class="note">Recomendación: <b>Aurora</b> como base, porque contrasta con la piel, el verde del mundo y la ropa gris. <b>Ópalo</b> para momentos de revelación, con ciclo de paleta (rotar colores sin redibujar).</p>
 </div></section>
 
 <section class="band" id="paleta"><div class="wrap">
  <h2>Paleta</h2>
- <p>Regla de proporción: el mundo pone el color, la ropa pone la tela y lo místico pone la chispa. Pulsa un color para copiar su código.</p>
+ <p>El mundo pone el color, la ropa pone la tela y lo místico pone la chispa. Pulsa un color para copiar su código.</p>
  <div class="ratio" aria-label="Proporción 60 30 10"><div style="flex:60;background:linear-gradient(90deg,#2F8F4E,#7FD08A 50%,#9FD8FF)">60 mundo</div><div style="flex:30;background:#C9C6CF">30 tela</div><div style="flex:10;background:#6FF3E3">10</div></div>
  <div id="pals"></div>
 </div></section>
 
 <section class="band gingham" id="mundo"><div class="wrap">
- <h2>El mundo: un salvapantallas encantado</h2>
- <p>Psique vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, y ojos enormes y translúcidos en el cielo que observan sin juzgar. La interfaz del stream está hecha de la tela de su ropa (cuadros, encaje, lunares) y el mundo se ve <b>a través de ventanas</b>. Esa es la regla que une lo monocromo con lo verde: <b>la tela es gris, la ventana es color</b>.</p>
+ <h2>El mundo, en pixel art</h2>
+ <p>Psique vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, ojos enormes y translúcidos en el cielo, lotos en el lago y destellos de 4 puntas. Todos los fondos se dibujan a <b>320×180 píxeles</b>, que multiplicado por 6 da justo 1920×1080, con cielos en bandas tramadas, como en tus referencias. La cascada, el lago y los destellos están animados.</p>
  <h3 style="margin-top:26px">Pantallas del stream</h3>
  <div class="zones" id="zones"></div>
  <h3 style="margin-top:34px">Fondos para video ensayos</h3>
  <div class="zones" id="essays"></div>
  <h3 style="margin-top:34px">Elementos que se repiten</h3>
  <ul class="motifs">
-  <li><b>Ojos en el cielo</b>: translúcidos, al 30–40%. Aparecen cuando se habla de percepción o conciencia.</li>
+  <li><b>Ojos en el cielo</b>: translúcidos, al 30%. Aparecen cuando se habla de percepción o conciencia.</li>
   <li><b>Destello de 4 puntas</b>: la puntuación del mundo. Marca un dato importante.</li>
-  <li><b>Anillos de onda</b>: halos concéntricos detrás de algo sagrado o de una idea central.</li>
-  <li><b>Mariposas</b>: transiciones; vuelan de una ventana a otra entre segmentos.</li>
-  <li><b>Lotos y cascadas</b>: calma, final de un razonamiento, el momento de respirar.</li>
+  <li><b>Anillos de halo</b>: detrás de la montaña y de cualquier idea central.</li>
+  <li><b>Mariposas</b>: transiciones entre segmentos.</li>
+  <li><b>Lotos y cascadas</b>: calma, final de un razonamiento.</li>
   <li><b>Laberinto de setos</b>: el cerebro y sus caminos; el BRB y los mapas conceptuales.</li>
-  <li><b>Cuadros y lunares</b>: la tela de todo marco. Los lunares, en la noche, se vuelven estrellas.</li>
-  <li><b>Recortes con borde blanco</b>: fotos y clip art recortados a mano, sin pulir, como un collage.</li>
+  <li><b>Cuadros y lunares</b>: la tela de las ventanas. De noche, los lunares se vuelven estrellas.</li>
+  <li><b>Ventanas de escritorio viejo</b>: chat, conceptos, curiosidades.</li>
  </ul>
  <h3 style="margin-top:30px">Lo crudo, en reglas</h3>
- <p>Degradados de dos paradas, nunca suaves de más. Resplandor exterior blanco al 70% en todo lo místico. Clip art y fotos de stock antiguas con compresión JPG visible. Texto con sombra dura de 2 px, sin desenfoque. Ruido VHS encima de todo al 6–10%. Nada de iconos planos modernos ni sombras difusas tipo app.</p>
+ <p>Cielos en 5 o 6 bandas con tramado Bayer entre ellas, nunca degradados suaves. Sin antialiasing. Máximo 6 tonos por material. Halos y ojos como mezcla translúcida en 2 o 3 niveles. Encima de todo, ruido VHS al 6–10%. Las ventanas de interfaz llevan sombra dura y barra de título tinta.</p>
 </div></section>
 
-<section class="band" id="prototipo"><div class="wrap">
- <h2>Prototipo: escena de charla y caja de diálogo</h2>
- <p>Composición 16:9 del directo principal. Pulsa la caja de diálogo, o usa Enter o espacio cuando tenga el foco, para pasar a la siguiente línea: la expresión de Psique cambia con cada frase.</p>
- <div class="stream" id="stream"><div class="sx">
-  <div class="sw2"><div class="bar">ventana-al-mundo.exe<i>_ □ ×</i></div><div class="view" id="mainView"></div></div>
-  <div class="sw2"><div class="bar">chat.txt</div><div class="chat" id="chat"></div></div>
-  <div class="dlg" id="dlg" tabindex="0" role="button" aria-label="Siguiente línea de diálogo"><span class="nm">PSIQUE</span><canvas class="px" id="portrait" width="48" height="48"></canvas><p id="dlgText"></p><span class="nx">▼</span></div>
- </div></div>
- <p class="note">Chat y diálogos de ejemplo. Medidas reales para OBS en la sección de montaje.</p>
+<section class="band" id="directo"><div class="wrap">
+ <h2>Directo en vivo: charla</h2>
+ <p>Así lo vería quien entra al directo: fondo pixelado animado, Psique en el centro, chat como ventana retro a la derecha y alertas abajo a la izquierda. El chat se mueve solo: con una pregunta, Psique pone cara de duda, y con una suscripción, de alegría.</p>
+ <div class="scr live" id="live">
+  <div class="st">
+   <canvas class="px bg scn" width="320" height="180" data-v="day"></canvas>
+   <div class="ol pill" style="left:2cqw;top:2cqw"><span class="dot"></span>en vivo · ¿por qué vemos caras en las nubes?</div>
+   <canvas class="px char" id="liveChar" width="64" height="64" style="left:14%;bottom:-3%;height:78%"></canvas>
+   <div class="ol alert" id="alert"></div>
+  </div>
+  <div class="ol chatbox"><div class="bar">chat.txt</div><div class="msgs" id="msgs"></div></div>
+ </div>
+ <p class="note">Nombres, mensajes y alertas de ejemplo. En juego no hay marco: la captura va a pantalla completa y Psique se queda pequeña en una esquina (ver “Juego” en el mundo).</p>
 </div></section>
 
-<section class="band gingham" id="montaje"><div class="wrap">
+<section class="band gingham" id="ensayo"><div class="wrap">
+ <h2>Video ensayo para YouTube</h2>
+ <p>Encuadre del video: fondo del tema, Psique como narradora en la esquina inferior derecha, tarjeta de concepto a la izquierda, capítulo arriba y subtítulos grandes en VT323. Cambia de tema para ver cómo cambia el mundo.</p>
+ <div class="row" id="themeBtns" style="margin-bottom:18px"></div>
+ <div class="scr">
+  <div class="st">
+   <canvas class="px bg" id="essayBg" width="320" height="180"></canvas>
+   <div class="ol pill" id="chap" style="left:2cqw;top:2cqw"></div>
+   <div class="ol card"><div class="bar">concepto.txt<i>_ □ ×</i></div><h4 id="term"></h4><p id="def"></p></div>
+   <canvas class="px char" id="essayChar" width="64" height="64" style="right:1%;bottom:-2%;height:58%"></canvas>
+   <div class="ol subs" id="subs"></div>
+   <div class="ol prog"><i id="prog"></i><b style="left:22%"></b><b style="left:48%"></b><b style="left:74%"></b></div>
+  </div>
+ </div>
+ <h3 style="margin-top:34px">Miniatura</h3>
+ <p>Misma receta siempre: Psique grande en Revelación con el tercer ojo encendido, 3 o 4 palabras en Pixelify con contorno grueso y una pegatina rosa loto.</p>
+ <div class="scr" style="max-width:720px">
+  <div class="st">
+   <canvas class="px bg scn" width="320" height="180" data-v="night" data-x="neuro"></canvas>
+   <canvas class="px char" id="thumbChar" width="64" height="64" style="left:-7%;bottom:-6%;height:96%"></canvas>
+   <div class="ol sticker">¿por qué?</div>
+   <div class="ol thumbT">TU CEREBRO <span>VE CARAS</span></div>
+  </div>
+ </div>
+ <p class="note">Textos de ejemplo.</p>
+</div></section>
+
+<section class="band" id="montaje"><div class="wrap">
  <h2>Cómo montarlo</h2>
  <div class="g2">
   <div class="win"><div class="bar">personaje.txt</div><div class="in"><ol class="steps">
-   <li><b>Lienzo.</b> Aseprite o LibreSprite, 48×48 px, paleta cargada con los HEX de arriba (sin colores fuera de paleta). Capas: alas, cuerpo, cabeza, pelo, ojos, boca, tercer ojo, halo.</li>
-   <li><b>Estados.</b> Por expresión exporta 3 PNG: boca cerrada, boca abierta, ojos cerrados. Seis expresiones dan 18 PNG. Las alas pueden ir en un archivo aparte con 2 fotogramas de aleteo.</li>
-   <li><b>Escala.</b> Exporta a ×8 (384 px) o ×10 con vecino más próximo. Nunca escales en OBS con filtro bilineal: usa “Punto”.</li>
-   <li><b>PNGTuber.</b> Veadotube mini o PNGTuber Plus: carga cada par cerrado/abierto como estado, asigna teclas F1–F6 a las expresiones y sube el umbral de micrófono hasta que no hable con el teclado.</li>
-   <li><b>Ópalo.</b> Para el ciclo de color, exporta 5 fotogramas del tercer ojo rotando los cinco tonos y ponlos como GIF solo en la capa del ojo.</li>
+   <li><b>Lienzo.</b> Aseprite o LibreSprite a 64×64, con las rampas de arriba como paleta. Capas: alas, cuerpo, cabeza, pelo, ojos, boca, tercer ojo, halo.</li>
+   <li><b>Luz.</b> Pinta primero en tono medio, después sombras con el tono −1 y −2 del lado derecho y de abajo, luces +1 y +2 arriba a la izquierda, y por último 1 px de luz de borde cian en el perfil derecho.</li>
+   <li><b>Contorno.</b> Contorno de 1 px del color más oscuro de cada material: #4A2228 en la piel, #07050B en el pelo y tinta en ropa y alas.</li>
+   <li><b>Estados.</b> Por expresión, 3 PNG: boca cerrada, boca abierta y ojos cerrados. Las alas, en 2 fotogramas de aleteo.</li>
+   <li><b>Escala.</b> Exporta a ×6 (384 px) u ×8 (512 px) con vecino más próximo. En OBS, filtro de escalado “Punto”.</li>
+   <li><b>PNGTuber.</b> Veadotube mini o PNGTuber Plus: un estado por expresión con teclas F1–F6, y el umbral del micrófono alto para que no hable con el teclado.</li>
   </ol></div></div>
-  <div class="win"><div class="bar">obs.txt</div><div class="in"><ol class="steps">
-   <li><b>Escenas.</b> Lienzo 1920×1080. Una escena por pantalla: El Claro, Templo, Marco, Laberinto, Lago nocturno.</li>
-   <li><b>Caja de diálogo.</b> 1600×240 px, centrada, 40 px desde abajo. Fondo tinta, borde hueso de 6 px más contorno tinta de 6 px. Retrato de 192 px a la izquierda, nombre en etiqueta hueso encima. Texto VT323 a 44 px.</li>
-   <li><b>Ventanas.</b> Barra de título tinta de 32 px con Pixelify Sans 22 px, sombra dura de 8 px. El fondo de la escena es la tela de cuadros (dos grises en módulos de 24 px).</li>
-   <li><b>Capa cruda.</b> Encima de todo, un vídeo de ruido VHS o grano en modo Pantalla al 6–10% y una aberración cromática de 1–2 px solo en los títulos.</li>
-   <li><b>Video ensayos.</b> Fondos a 1920×1080 en el estilo del mundo, recortes con borde blanco de 6 px y título con degradado de dos paradas más resplandor blanco. Exporta el fondo como JPG al 60–70% para que se note la compresión.</li>
+  <div class="win"><div class="bar">escenas.txt</div><div class="in"><ol class="steps">
+   <li><b>Fondos.</b> 320×180 px exportados a ×6 = 1920×1080. Anima solo la cascada, el lago y los destellos (6–8 fps, en bucle de 8 fotogramas).</li>
+   <li><b>Escenas OBS.</b> El Claro, Charla, Juego, Laberinto y Lago nocturno.</li>
+   <li><b>Juego, sin marco.</b> Captura a pantalla completa; Psique a unos 300 px en la esquina inferior izquierda, sobre un loto, y las alertas arriba.</li>
+   <li><b>Charla.</b> Psique centrada a unos 840 px de alto, cortada por los hombros en el borde inferior. Chat en un navegador como fuente a la derecha, de 480×1000, fondo tinta al 82% y VT323 a 34 px.</li>
+   <li><b>Video ensayo.</b> Psique a unos 620 px abajo a la derecha, tarjeta de concepto de 690 px de ancho, subtítulos VT323 a 50 px sobre caja tinta y capítulo arriba a la izquierda.</li>
+   <li><b>Capa cruda.</b> Ruido VHS en modo Pantalla al 6–10% por encima de todo.</li>
   </ol>
-  <p class="note">Tipografías gratis de Google Fonts: Pixelify Sans (interfaz), VT323 (diálogo y subtítulos), Karla (texto largo).</p></div></div>
+  <p class="note">Tipografías de Google Fonts: Pixelify Sans (interfaz), VT323 (chat y subtítulos), Karla (texto largo). Para guardar un fondo de esta página: clic derecho sobre él y “Guardar imagen”.</p></div></div>
  </div>
 </div></section>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const C={ink:'#141216',gra:'#3A3740',nie:'#8C8994',per:'#C9C6CF',hue:'#F4F1EA',skin:'#F1C9A8',sk2:'#D9A283',lip:'#B5605E',mo:'#5A1F2A',ton:'#E8838F',hair:'#1B1720',hai2:'#3B3350',iris:'#3A2418',blush:'#F7B9CF',dust:'#F59AC0',drop:'#A8F0FF',wht:'#FFFFFF'};
-const EYES={aurora:{n:'Aurora',d:'Cian celestial con aro violeta. Legible sobre verde y cielo.',i:['#6FF3E3'],r:'#A77BFF',p:'#2A0F4A',g:'#E8FFF9'},
- opalo:{n:'Ópalo',d:'Multicolor por ciclo de paleta: rosa, oro, menta, azul, lila.',i:['#F59AC0','#FFE680','#7FF0C8','#7FB8FF','#C49BFF'],r:'#F4F1EA',p:'#2A0F4A',g:'#FFF6FF'},
- sol:{n:'Sol interior',d:'Oro cálido. Contrasta con el verde, pero compite con los destellos.',i:['#FFD86B'],r:'#FF9F5A',p:'#3A1A00',g:'#FFF6C8'}};
-const EXP=[{k:'calma',n:'Calma',u:'Reposo y escucha. El estado por defecto.'},{k:'alegria',n:'Alegría',u:'Saludos, subs, raids, buenas noticias.'},{k:'revela',n:'Revelación',u:'El dato curioso. El tercer ojo se ilumina.'},{k:'duda',n:'Duda',u:'Leer el chat, preguntas, hipótesis.'},{k:'trance',n:'Trance',u:'Meditación, intros espirituales, BRB.'},{k:'ups',n:'Ups',u:'Fallos técnicos, errores, vergüenza.'}];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+const bay=(x,y)=>(BAY[y&3][x&3]+.5)/16;
+const HX=new Map();const rgb=h=>{let v=HX.get(h);if(!v){const n=parseInt(h.slice(1),16);v=[n>>16,n>>8&255,n&255];HX.set(h,v)}return v};
+const rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+
+/* ---------- sprite 64×64 ---------- */
+const OUT='#141216';
+const RP={skin:['#5A2E2E','#B86F5E','#D9927A','#EDB496','#F8D2B5','#FFE9D6'],
+ hair:['#07050B','#120E1A','#1E1829','#2E2640','#463C60','#6A5C8C'],
+ wing:['#3A3740','#8C8994','#C9C6CF','#E6E2DC','#F4F1EA','#FFFFFF'],
+ grey:['#1F1C24','#3A3740','#5E5A66','#8C8994','#ABA8B3','#C9C6CF'],
+ white:['#5E5A66','#8C8994','#C9C6CF','#E6E2DC','#F4F1EA','#FFFFFF'],
+ ink:['#050407','#141216','#24212A','#3A3740','#5E5A66','#8C8994']};
+const RIM={skin:'#FCE3E0',hair:'#56689C',wing:'#D8FBF6',grey:'#B8E8E8',white:'#E0FFFB',ink:'#3E4F6E'};
+const OC={skin:'#4A2228',hair:'#07050B',wing:OUT,grey:OUT,white:'#2A2730',ink:'#050407'};
+const EYES={aurora:{n:'Aurora',d:'Cian celestial con aro violeta. Legible sobre verde, cielo y piel.',i:['#B8FFF6','#6FF3E3','#24A8B8'],r:['#C9A8FF','#A77BFF','#5B3FA8'],p:'#2A0F4A',g:'#E8FFF9'},
+ opalo:{n:'Ópalo',d:'Multicolor por ciclo de paleta: rosa, oro, menta, azul y lila.',cyc:['#F59AC0','#FFE680','#7FF0C8','#7FB8FF','#C49BFF'],r:['#FFFFFF','#F4F1EA','#C9C6CF'],p:'#2A0F4A',g:'#FFF6FF'},
+ sol:{n:'Sol interior',d:'Oro cálido. Contrasta con el verde, pero compite con los destellos.',i:['#FFF0A8','#FFD86B','#E89A3A'],r:['#FFC38A','#FF9F5A','#B8582A'],p:'#3A1A00',g:'#FFF6C8'}};
+const EXP=[{k:'calma',n:'Calma',u:'Reposo y escucha. El estado por defecto.'},{k:'alegria',n:'Alegría',u:'Saludos, subs, raids, buenas noticias.'},{k:'revela',n:'Revelación',u:'El dato curioso. El tercer ojo suelta rayos.'},{k:'duda',n:'Duda',u:'Leer el chat, preguntas, hipótesis.'},{k:'trance',n:'Trance',u:'Meditación, intros espirituales, BRB.'},{k:'ups',n:'Ups',u:'Fallos técnicos, errores, vergüenza.'}];
 
 function build(exp,ek,f,blink,talk){
- const g=[...Array(48)].map(()=>Array(48).fill(0));
- const S=(x,y,c)=>{if(x>=0&&x<48&&y>=0&&y<48)g[y][x]=c};
- const S2=(x,y,c)=>{S(x,y,c);S(47-x,y,c)};
- const E=(cx,cy,rx,ry,fn,a=0)=>{const ca=Math.cos(a),sa=Math.sin(a);for(let y=Math.floor(cy-Math.max(rx,ry));y<=cy+Math.max(rx,ry);y++)for(let x=Math.floor(cx-Math.max(rx,ry));x<=cx+Math.max(rx,ry);x++){const dx=x+.5-cx,dy=y+.5-cy,u=dx*ca+dy*sa,v=-dx*sa+dy*ca,r=(u/rx)**2+(v/ry)**2;if(r<=1){const c=fn(x,y,r);if(c)S(x,y,c)}}};
- const fl=f%4===2?.88:1;
- // alas (izquierda, luego espejo)
- const wing=(x,y,r)=>{const a=Math.atan2(y-27,x-15),t=a/.52,d=Math.hypot(x-15,y-27);
-  if(r>.6)return(r<.86&&(x+y)%3===0)?C.hue:C.ink;
-  if((x*7+y*13)%23===0)return C.dust;
-  if(Math.abs(t-Math.round(t))<.11&&d>3)return C.gra;
-  return d<5?C.per:C.hue};
- E(9.5,16.5,11.5,5.2*fl,wing,-2.07);E(9.5,30,6,4*fl,wing,2.85);S(3,34,C.ink);S(2,35,C.ink);
- for(let y=0;y<48;y++)for(let x=0;x<24;x++)if(g[y][x])g[y][47-x]=g[y][x];
+ const N=64,g=Array.from({length:N},()=>Array(N).fill(null));
+ const S=(x,y,c)=>{if(x>=0&&x<N&&y>=0&&y<N)g[y][x]=typeof c==='string'?{c,o:OUT}:c};
+ const T=(m,b,x,y)=>{const t=b+(bay(x,y)-.5)*(m==='skin'?.05:.1),R=RP[m];const i=t<.2?1:t<.42?2:t<.62?3:t<.82?4:5;return{c:R[Math.min(i,R.length-1)],o:OC[m],r:RIM[m],m}};
+ const lt=(u,v,r)=>.5+.38*-u+.32*-v+.25*(Math.sqrt(Math.max(0,1-r))-.5);
+ const E=(cx,cy,rx,ry,fn)=>{const R=Math.max(rx,ry)+1;for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry,r=u*u+v*v;if(r<=1){const c=fn(x,y,u,v,r);if(c)S(x,y,c)}}};
+ const W=(x0,y0,x1,y1,wid,fn)=>{const L=Math.hypot(x1-x0,y1-y0)/2,a=Math.atan2(y1-y0,x1-x0),ca=Math.cos(a),sa=Math.sin(a),cx=(x0+x1)/2,cy=(y0+y1)/2,R=L+wid+1;
+  for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const dx=x+.5-cx,dy=y+.5-cy,p=dx*ca+dy*sa,q=-dx*sa+dy*ca,u=p/L,we=wid*(.35+.65*Math.pow((u+1)/2,.7)),v=q/we,r=u*u+v*v;if(r<=1){const c=fn(x,y,u,v,r,p+L,q);if(c)S(x,y,c)}}};
+ const fl=f%4===2?.84:1;
+ const ink=(x,y)=>({c:bay(x,y)>.7?'#3A3740':OUT,o:OUT,r:'#5E6A80',m:'ink'});
+ const veins=(pl,q,step)=>{const D=Math.hypot(pl,q),ph=Math.atan2(q,pl);if(D<3)return false;for(let k=-3;k<=3;k++)if(Math.abs(D*Math.sin(ph-k*step))<.5)return true;return false};
+ // ala delantera
+ W(20,33,3,5,9.5*fl,(x,y,u,v,r,pl,q)=>{const th=Math.atan2(v,u);
+  if(r>.7){if(r>.76&&r<.92&&Math.floor((th+3.2)*3.4)%2===0)return T('wing',.9,x,y);return ink(x,y)}
+  if((u>-.2&&u<-.06)||(u>.3&&u<.4&&v>-.2))return ink(x,y);
+  if(veins(pl,q,.16))return{c:'#3A3740',o:OUT,m:'ink'};
+  if((x*7+y*13)%37===0)return{c:'#F59AC0',o:OUT,m:'wing'};
+  return T('wing',.3+.45*(u+1)/2-.18*v+(u<-.7?-.15:0),x,y)});
+ // ala trasera + cola
+ W(20,36,6,49,6.5*fl,(x,y,u,v,r,pl,q)=>{
+  if(r>.74)return ink(x,y);
+  if(veins(pl,q,.24))return{c:'#3A3740',o:OUT,m:'ink'};
+  return T('wing',.25+.4*(u+1)/2-.15*v,x,y)});
+ for(let t=0;t<=1;t+=.1){const x=Math.round(9-5*t),y=Math.round(47+9*t);S(x,y,ink(x,y));S(x+1,y,{c:'#3A3740',o:OUT,m:'ink'})}
+ S(10,45,'#A77BFF');S(11,45,'#6FF3E3');S(10,46,'#6FF3E3');S(11,46,'#2A0F4A');S(11,44,'#F4F1EA');
+ // espejo con sombra
+ for(let y=0;y<N;y++)for(let x=0;x<32;x++){const p=g[y][x];if(!p)continue;let c=p.c;if(p.m==='wing'){const R=RP.wing,i=R.indexOf(c);if(i>1)c=R[i-1]}g[y][63-x]={...p,c}}
  // cuerpo
- E(24,50,17,12,(x,y)=>{const dx=Math.abs(x+.5-24);if(dx>10.5)return((x>>1)+(y>>1))%2?C.per:C.nie;if(dx<=8&&y>=41)return y===41?(x%2?C.ink:C.hue):C.nie;return C.hue});
- for(let y=33;y<=39;y++)for(let x=21;x<=26;x++)S(x,y,y<=34?C.sk2:C.skin);
- for(const[x,y]of[[19,38],[20,38],[21,39],[20,39],[22,40]])S2(x,y,C.wht);
- [[21,39],[22,39],[21,40],[22,40]].forEach(([x,y])=>S2(x,y,C.ink));S(23,40,C.gra);S(24,40,C.gra);
- for(let y=41;y<=45;y++){S2(22,y,y%2?C.ink:C.per)}
- S(23,42,C.per);S(24,42,C.per);S(23,43,C.wht);S(24,43,C.drop);
- // orejas, cabeza, pelo
- E(15.6,27,1.7,2.3,()=>C.skin);E(32.4,27,1.7,2.3,()=>C.sk2);
- E(24,25,8.5,10,x=>(x+.5-24)>5.5?C.sk2:C.skin);
- const hl=x=>{const dx=Math.abs(x+.5-24);return dx<6.5?16+((x*5)%3===1?1:0):dx<8.5?17+(x%2):24};
- E(24,21.5,10.6,9.6,(x,y)=>y<=hl(x)?(((x*3+y*5)%11===0||(y===13&&x%4===0))?C.hai2:C.hair):0);
- [[19,11],[23,10],[26,11],[29,12],[16,13]].forEach(([x,y])=>S(x,y,C.hair));
+ E(32,67,25,18,(x,y,u,v,r)=>{const dx=x+.5-32,ax=Math.abs(dx),b=lt(u*1.3,v,r);
+  if(ax>14){if(ax<15.2)return T('white',.15,x,y);return T(((x>>1)+(y>>1))&1?'white':'grey',b+.15,x,y)}
+  if(ax<=11&&y>=53){if(y===53)return x%3===1?{c:OUT,o:OUT,m:'ink'}:T('white',.9,x,y);if(y===54&&x%3===1)return{c:OUT,o:OUT,m:'ink'};return T('grey',b+.1,x,y)}
+  return T('white',b-.12,x,y)});
+ for(let y=42;y<=50;y++)for(let x=28;x<=35;x++){const b=y<=44?.18:x>=34?.35:.6;S(x,y,{...T('skin',b,x,y),m:'skin'})}
+ E(25.5,50,4.6,2.8,(x,y,u,v,r)=>T('white',lt(u,v,r)+.35,x,y));E(38.5,50,4.6,2.8,(x,y,u,v,r)=>T('white',lt(u,v,r)+.15,x,y));
+ E(29,51.5,2.6,1.9,(x,y,u,v,r)=>T('ink',lt(u,v,r)+.2,x,y));E(35,51.5,2.6,1.9,(x,y,u,v,r)=>T('ink',lt(u,v,r),x,y));
+ for(let y=50;y<=52;y++)for(let x=31;x<=32;x++)S(x,y,{c:'#3A3740',o:OUT,m:'ink'});
+ for(let y=53;y<=58;y++){const o=y-53;S(30-(o>>1),y,((y>>1)&1)?'#C9C6CF':'#8C8994');S(33+(o>>1),y,((y>>1)&1)?'#8C8994':'#5E5A66')}
+ [[27,54],[28,55],[29,56],[30,57]].forEach(([x,y])=>{S(x,y,'#C9C6CF');S(63-x,y,'#8C8994')});
+ S(31,58,'#A77BFF');S(32,58,'#5B3FA8');S(31,59,'#6FF3E3');S(32,59,'#24A8B8');
+ // cabeza
+ for(let y=17;y<=45;y++)for(let x=18;x<=46;x++){const v=(y+.5-31)/13.8,rx=11.6*(v>0?1-.3*v*v:1),u=(x+.5-32)/rx,r=u*u+v*v;if(r<=1)S(x,y,{...T('skin',lt(u,v,r)+.06,x,y),m:'skin'})}
+ // pelo
+ const jag=[0,1,2,1,0,2,1,1];
+ const hl=x=>{const dx=Math.abs(x+.5-32),j=jag[x&7];return dx<8?20+j:dx<11?23+j:34};
+ E(32,27,14.6,12.6,(x,y,u,v,r)=>y<=hl(x)?T('hair',lt(u,v,r)*.62-.04+(((x*2+y)%5===0)?.16:0)+(y>hl(x)-2&&Math.abs(x+.5-32)<11?-.12:0),x,y):0);
+ [[21,16],[22,15],[26,14],[27,13],[34,14],[35,14],[40,15],[42,17],[18,20]].forEach(([x,y])=>S(x,y,T('hair',.3,x,y)));
+ for(let x=19;x<=45;x++){const y=hl(x)+1;if(g[y]?.[x]?.m==='skin'){const R=RP.skin,i=R.indexOf(g[y][x].c);g[y][x]={...g[y][x],c:R[Math.max(1,i-1)]}}}
+ // brotes de ala donde estarían las orejas
+ [[18,33,'#F4F1EA'],[19,33,'#C9C6CF'],[17,34,'#E6E2DC'],[18,34,'#3A3740'],[19,34,'#C9C6CF'],[18,35,'#C9C6CF'],[19,35,'#8C8994'],[17,32,'#FFFFFF']].forEach(([x,y,c])=>{S(x,y,{c,o:OUT,m:'wing'});S(63-x,y,{c:RP.wing[Math.max(1,RP.wing.indexOf(c)-1)]||c,o:OUT,m:'wing'})});
  // cejas
- const by=exp==='revela'?20:21;for(let x=18;x<=20;x++){S(x,exp==='duda'?21:by,C.hair);S(47-x,exp==='duda'?20:by,C.hair)}
+ const by=exp==='revela'?29:30;
+ [[22,1],[23,0],[24,0],[25,0],[26,0]].forEach(([x,o])=>{S(x,by+o,T('hair',.6,x,0));const ry=exp==='duda'?by-1:by;S(63-x,ry+o,T('hair',.4,x,0))});
  // ojos
- const eye=(ox,mode,gz=0)=>{
-  if(mode==='blink'){for(let i=0;i<4;i++)S(ox+i,24,C.ink);return}
-  if(mode==='happy'){S(ox+1,23,C.ink);S(ox+2,23,C.ink);S(ox,24,C.ink);S(ox+3,24,C.ink);return}
-  if(mode==='closed'){S(ox,24,C.ink);S(ox+3,24,C.ink);S(ox+1,25,C.ink);S(ox+2,25,C.ink);return}
-  if(mode==='gt'){const L=ox<24;[[0,23],[1,23],[2,24],[3,24],[0,25],[1,25]].forEach(([a,b])=>S(ox+(L?a:3-a),b,C.ink));return}
-  if(mode==='wide'){S(ox+1,22,C.ink);S(ox+2,22,C.ink);S(ox,23,C.ink);S(ox+3,23,C.ink);S(ox+1,23,C.wht);S(ox+2,23,C.wht);S(ox,24,C.ink);S(ox+3,24,C.ink);S(ox+1,24,C.iris);S(ox+2,24,C.iris);S(ox+1,25,C.ink);S(ox+2,25,C.ink);return}
-  for(let i=0;i<4;i++){S(ox+i,23,C.ink);S(ox+i,24,C.hue)}
-  const a=Math.max(0,Math.min(2,1+gz));S(ox+a,24,C.wht);S(ox+a+1,24,C.iris);S(ox+a,25,C.iris);S(ox+a+1,25,C.iris)};
+ const L=(pts,c)=>pts.forEach(([x,y])=>S(x,y,c));
+ const eye=(ox,right,mode,gz)=>{const fx=right?ox+5:ox-1;
+  if(mode==='blink'){L([[ox,34],[ox+1,34],[ox+2,34],[ox+3,34],[ox+4,34],[fx,33]],OUT);return}
+  if(mode==='happy'){L([[ox,34],[ox+1,33],[ox+2,33],[ox+3,33],[ox+4,34]],OUT);return}
+  if(mode==='closed'){L([[ox,33],[ox+1,34],[ox+2,34],[ox+3,34],[ox+4,33],[fx,32]],OUT);return}
+  if(mode==='gt'){const P=[[0,32],[1,32],[2,33],[3,33],[4,33],[0,34],[1,34]];L(P.map(([a,b])=>[right?ox+4-a:ox+a,b]),OUT);return}
+  const wide=mode==='wide',top=wide?31:32;
+  for(let i=0;i<5;i++)S(ox+i,top,OUT);S(fx,top-1,OUT);
+  for(let y=top+1;y<=34;y++){S(ox,y,'#F4F1EA');S(ox+4,y,'#C9C6CF')}
+  const ix=ox+1+gz;
+  for(let i=0;i<3;i++){S(ix+i,top+1,'#1E120C');S(ix+i,top+2,'#3A2418');S(ix+i,top+3,'#6B4A36')}
+  S(ix+1,top+2,OUT);S(ix,top+1,'#FFFFFF');if(wide){S(ix+2,top+3,'#FFFFFF');for(let i=1;i<4;i++)S(ox+i,35,'#C9C6CF')}};
  let m={calma:'open',alegria:'happy',revela:'wide',duda:'open',trance:'closed',ups:'gt'}[exp];
  if(blink&&(m==='open'||m==='wide'))m='blink';
- eye(18,m,exp==='duda'?1:0);eye(26,m,exp==='duda'?1:0);
- S(23,27,C.sk2);
+ const gz=exp==='duda'?1:0;eye(22,false,m,gz);eye(37,true,m,gz);
+ S(31,36,'#FFE9D6');S(33,37,'#D9927A');S(33,38,'#B86F5E');S(32,38,'#D9927A');
+ // rubor
+ for(let y=37;y<=38;y++)for(let x=23;x<=27;x++){const k=exp==='alegria'||exp==='trance'?.25:.62;if(bay(x,y)>k){S(x,y,'#F7B9CF');S(63-x,y,'#EBA0B8')}}
  // boca
- const L=(pts,c)=>pts.forEach(([x,y])=>S(x,y,c));
- if(talk&&exp!=='revela'){L([[22,30],[23,30],[24,30],[25,30],[23,29],[24,29]],C.mo);L([[23,31],[24,31]],C.ton)}
- else ({calma:()=>L([[23,30],[24,30]],C.lip),alegria:()=>L([[21,29],[26,29],[22,30],[23,30],[24,30],[25,30]],C.lip),
-  revela:()=>L([[23,29],[24,29],[22,30],[23,30],[24,30],[25,30],[23,31],[24,31]],C.mo),duda:()=>L([[24,30],[25,30],[26,29]],C.lip),
-  trance:()=>L([[22,29],[25,29],[23,30],[24,30]],C.lip),ups:()=>L([[21,30],[22,31],[23,30],[24,31],[25,30],[26,31]],C.lip)})[exp]();
- if(exp==='alegria'||exp==='trance'){S2(18,27,C.blush);S2(19,27,C.blush)}
- if(exp==='ups'){S(31,19,C.drop);S(30,20,C.drop);S(31,20,C.drop)}
+ const lp='#9C4A4A',lL='#E59A92',mo='#5A1F2A',tn='#E8838F';
+ if(talk&&exp!=='revela'){if(exp==='alegria'){L([[29,40],[34,40]],mo);L([[30,40],[31,40],[32,40],[33,40]],'#F4F1EA');L([[30,41],[33,41]],mo);L([[31,41],[32,41]],tn);L([[31,42],[32,42]],mo)}
+  else{L([[30,40],[31,40],[32,40],[33,40],[30,41],[33,41],[31,42],[32,42]],mo);L([[31,41],[32,41]],tn);L([[31,43],[32,43]],lL)}}
+ else({calma:()=>{L([[30,40],[33,40]],lp);L([[31,40],[32,40]],'#B5605E');L([[31,41],[32,41]],lL)},
+  alegria:()=>{L([[29,39],[34,39],[30,40],[31,40],[32,40],[33,40]],lp);L([[31,41],[32,41]],lL)},
+  revela:()=>{L([[31,39],[32,39],[30,40],[33,40],[30,41],[33,41],[31,42],[32,42]],mo);L([[31,40],[32,40]],mo);L([[31,41],[32,41]],tn)},
+  duda:()=>{L([[31,40],[32,40],[33,40],[34,39]],lp);L([[32,41]],lL)},
+  trance:()=>{L([[30,40],[33,40],[31,41],[32,41]],lp)},
+  ups:()=>{L([[29,40],[30,41],[31,40],[32,41],[33,40],[34,41]],lp)}})[exp]();
+ if(exp==='ups'){L([[45,27],[44,28],[45,28],[44,29],[45,29]],{c:'#A8F0FF',o:'#24A8B8',m:'w'});S(44,28,'#FFFFFF')}
  // tercer ojo
- const P=EYES[ek],ic=(i)=>P.i[(f+i)%P.i.length];
- [[22,18],[23,18],[24,18],[25,18],[21,19],[26,19],[21,20],[26,20],[22,21],[23,21],[24,21],[25,21]].forEach(([x,y])=>S(x,y,P.r));
- S(22,19,P.g);S(23,19,ic(0));S(24,19,ic(1));S(25,19,ic(2));S(22,20,ic(3));S(23,20,P.p);S(24,20,P.p);S(25,20,ic(4));
- // contorno
- const o=g.map(r=>r.slice());
- for(let y=0;y<48;y++)for(let x=0;x<48;x++)if(!g[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>g[y+b]?.[x+a]))o[y][x]=C.ink;
- // halo
- const glow=(x,y)=>{if(o[y]?.[x]!==undefined)o[y][x]=P.g};
- glow(20,19);glow(20,20);glow(27,19);glow(27,20);
- if(exp==='revela'||exp==='trance'){[[23,16],[24,16],[23,15],[24,14],[19,19],[28,20],[18,18],[29,18]].forEach(([x,y])=>glow(x,y));if(f%2){glow(17,17);glow(30,17);glow(24,13)}}
+ const P=EYES[ek],cyc=i=>P.cyc[(f+i)%5];
+ const iL=P.cyc?cyc(0):P.i[0],iM=P.cyc?cyc(1):P.i[1],iD=P.cyc?cyc(2):P.i[2];
+ L([[30,24],[31,24],[32,24],[33,24]],P.r[0]);L([[29,25],[34,25],[28,26],[35,26],[29,27],[34,27]],P.r[1]);L([[30,28],[31,28],[32,28],[33,28]],P.r[2]);
+ S(30,25,P.g);L([[31,25],[32,25],[33,25]],iL);L([[29,26],[30,26],[33,26],[34,26]],iM);L([[30,27],[31,27],[32,27],[33,27]],iD);S(31,26,P.p);S(32,26,P.p);
+ // luz de borde
+ for(let y=0;y<N;y++)for(let x=33;x<N-1;x++){const p=g[y][x];if(p&&p.r&&!g[y][x+1])g[y][x]={...p,c:p.r}}
+ // contorno selectivo
+ const o=g.map(r=>r.map(p=>p&&p.c));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const p=g[y+b]?.[x+a];if(p){o[y][x]=p.o||OUT;break}}}
+ const gl=(x,y)=>{if(o[y]&&x>=0&&x<N)o[y][x]=P.g};
+ [[27,25],[27,26],[36,25],[36,26]].forEach(([x,y])=>gl(x,y));
+ if(exp==='revela'||exp==='trance'){[[31,23],[32,23],[31,22],[32,21],[26,26],[37,26],[25,25],[38,25]].forEach(([x,y])=>gl(x,y));if(f%2)[[24,24],[39,24],[32,19],[31,20]].forEach(([x,y])=>gl(x,y))}
  return o}
 
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const views=[];
-function reg(cv,st){const v={cv,ctx:cv.getContext('2d'),st};views.push(v);return v}
-function paint(v,f,blink){const{ctx,st}=v,g=build(st.exp,st.eye||state.eye,f,blink,st.talk&&f%2===0);const bob=!reduce&&f%8>3?1:0;
- ctx.clearRect(0,0,48,48);for(let y=0;y<48;y++)for(let x=0;x<48;x++)if(g[y][x]){ctx.fillStyle=g[y][x];ctx.fillRect(x,y+bob,1,1)}}
-const state={exp:'calma',eye:'aurora',talk:false};
-const hero=reg(document.getElementById('hero'),state);
+const spCache=new Map();
+function sprite(exp,ek,f,blink,talk){const ph=ek==='opalo'?f%20:f%4,key=[exp,ek,ph,+blink,+talk].join();let im=spCache.get(key);
+ if(!im){const g=build(exp,ek,ph,blink,talk);im=new ImageData(64,64);const d=im.data;for(let y=0;y<64;y++)for(let x=0;x<64;x++){const c=g[y][x];if(!c)continue;const[r,gg,b]=rgb(c),i=(y*64+x)*4;d[i]=r;d[i+1]=gg;d[i+2]=b;d[i+3]=255}spCache.set(key,im)}return im}
 
-// botones
-const $=id=>document.getElementById(id);
-function btns(el,items,key,cb){el.innerHTML=items.map(([k,n])=>`<button data-k="${k}" aria-pressed="${state[key]===k}">${n}</button>`).join('');
- el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state[key]=b.dataset.k;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb()})}
-btns($('expBtns'),EXP.map(e=>[e.k,e.n]),'exp');
-btns($('eyeBtns'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'eye');
+/* ---------- fondos 320×180 ---------- */
+const SW=320,SH=180;
+const SP={day:{sky:['#3D8FE0','#5AA8EE','#7EC0F4','#9FD8FF','#C6EAFF','#E8FBFF'],cl:['#FFFFFF','#F0F8FF','#D2E8F8','#AFCDE8'],far:['#1E5A3A','#2F7A4E','#46A060','#6CC47A','#9FE09A'],near:['#14402A','#1E5A3A','#2F8F4E','#46A85C','#7FD08A'],mt:['#103322','#1E5A3A','#2F7A4E','#4A9A62','#7FC08A'],gr:['#2F8F4E','#46A85C','#6CC47A','#9FE09A'],wa:['#3D8FE0','#5AB8F0','#8FD8F8','#C8F4FF'],eye:.3},
+ dawn:{sky:['#5A4AA8','#8A6CD0','#C08AD8','#F7B6D2','#FFD0C8','#FFE6C8'],cl:['#FFF4F6','#FAD6E4','#E4AECF','#B98BC4'],far:['#2A4E4A','#3F6E58','#5A8E68','#7FB07E','#B0D8A0'],near:['#1A3A30','#2A5A44','#3F7E56','#5A9E68','#8FC88A'],mt:['#1E2E3A','#2E4A4A','#466A58','#6A8E6A','#A8C898'],gr:['#3F7E56','#5A9E68','#8FC88A','#C0E8A8'],wa:['#8A6CD0','#C08AD8','#F7C8E0','#FFF0F4'],eye:.28},
+ night:{sky:['#0C0828','#120D33','#1E1648','#2B1F5C','#3D2F80','#5A4AA0'],cl:['#5A4AA0','#46388A','#33286E','#241C55'],far:['#081A14','#0E2A20','#163A2E','#1E4A3A','#2F6B52'],near:['#050F0C','#0A2018','#123528','#1E4A3A','#2F6B52'],mt:['#060C14','#0E1E24','#163430','#24504A','#3F7A6A'],gr:['#0E2A20','#163A2E','#1E4A3A','#2F6B52'],wa:['#1E1648','#2B1F5C','#5A4AA0','#A8F0FF'],eye:.22}};
+const sceneCache=new Map();
+function buildScene(v,ex){const key=v+'|'+ex;if(sceneCache.has(key))return sceneCache.get(key);
+ const C=SP[v],img=new ImageData(SW,SH),d=img.data,R=rng(v.length*97+ex.length*13+7);
+ const P=(x,y,h)=>{x|=0;y|=0;if(x<0||y<0||x>=SW||y>=SH)return;const i=(y*SW+x)*4,[r,g,b]=rgb(h);d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=255};
+ const B=(x,y,h,a)=>{x|=0;y|=0;if(x<0||y<0||x>=SW||y>=SH)return;const i=(y*SW+x)*4,[r,g,b]=rgb(h);d[i]+=(r-d[i])*a;d[i+1]+=(g-d[i+1])*a;d[i+2]+=(b-d[i+2])*a};
+ const rp=(A,t,x,y)=>{const f=Math.max(0,Math.min(.999,t))*(A.length-1),i=Math.floor(f),k=Math.min(1,Math.max(0,(f-i-.3)/.4));return A[k>bay(x,y)?Math.min(i+1,A.length-1):i]};
+ if(ex==='game'){for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const t=((x>>4)+(y>>4))&1;P(x,y,(x%16===0||y%16===0)?'#141216':t?'#24212A':'#1F1C24')}
+  for(let i=0;i<14;i++){const x=R()*SW|0,y=R()*SH|0;P(x,y,'#FFD86B');P(x,y-1,'#FF9F5A');B(x+1,y,'#FFD86B',.4);B(x-1,y,'#FFD86B',.4)}
+  sceneCache.set(key,img);return img}
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++)P(x,y,rp(C.sky,y/118,x,y));
+ if(v==='night'||ex==='split')for(let i=0;i<120;i++){const x=R()*SW,y=R()*120;if(ex!=='split'||x>160)P(x,y,R()>.8?'#FFF6C8':'#A8A0E0')}
+ const cx=160,cy=72;
+ for(let y=cy-30;y<=cy+30;y++)for(let x=cx-30;x<=cx+30;x++){const dd=Math.hypot(x-cx,y-cy);if(dd<28){const l=Math.floor((1-dd/28)*3+bay(x,y)-.5);if(l>0)B(x,y,'#FFFFFF',[0,.16,.3,.45][Math.min(3,l)])}}
+ [34,46,60].forEach((r,k)=>{const s=new Set;for(let a=0;a<6.3;a+=.5/r){const x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r*.95),kk=x+','+y;if(!s.has(kk)){s.add(kk);B(x,y,'#FFFFFF',[.5,.35,.22][k])}}});
+ const eyeAt=(ex0,ey)=>{for(let y=-8;y<=8;y++)for(let x=-19;x<=19;x++){const w=7*(1-(x/19)**2);if(Math.abs(y)<=w){const edge=Math.abs(y)>w-1;B(ex0+x,ey+y,'#FFFFFF',edge?C.eye+.25:C.eye);const dd=Math.hypot(x,y);if(dd<6)B(ex0+x,ey+y,C.sky[0],.45);if(dd<2.6)B(ex0+x,ey+y,OUT,.5)}}B(ex0-2,ey-3,'#FFFFFF',.7);B(ex0-1,ey-3,'#FFFFFF',.7);B(ex0-2,ey-2,'#FFFFFF',.7)};
+ eyeAt(100,34);eyeAt(220,34);
+ const cloud=(x0,y0,cs)=>{const top=y0-Math.max(...cs.map(c=>c[2]-c[1])),bot=y0+7;for(let y=top;y<=bot;y++)for(let x=x0-40;x<=x0+40;x++){if(cs.some(([dx,dy,r])=>Math.hypot(x-x0-dx,y-y0-dy)<=r)){P(x,y,y===bot?C.cl[3]:rp(C.cl,(y-top)/(bot-top+1)*.9,x,y))}}};
+ if(v!=='night'){cloud(45,38,[[0,0,9],[11,2,7],[-11,3,6],[20,5,5]]);cloud(272,28,[[0,0,8],[10,3,6],[-9,3,6]]);cloud(240,98,[[0,0,5],[7,2,4],[-6,2,4]]);cloud(28,96,[[0,0,4],[6,2,3],[-5,2,3]])}
+ else{cloud(60,40,[[0,0,7],[9,2,5],[-8,3,5]]);cloud(262,52,[[0,0,6],[8,2,4]])}
+ const mh=x=>Math.min(50+Math.abs(x-148)*1.25,48+Math.abs(x-171)*1.35)+((x*7)%5===0?1:0);
+ for(let x=110;x<=212;x++){const h=mh(x);for(let y=Math.ceil(h);y<=142;y++){const lit=x<(x<160?148:171);let t=lit?.72:.3;if(y-h<2&&lit)t=.95;if((y+((x*13)%5))%8===0)t-=.18;t-=(y-h)/300;P(x,y,rp(C.mt,t,x,y));if(y>96&&R()<.07)P(x,y,C.near[2])}}
+ for(let y=58;y<=142;y++)for(let x=157;x<=161;x++)P(x,y,x===157||x===161?C.wa[1]:C.wa[2]);
+ const hill=(hx,hy,rx,ry,A)=>{for(let y=hy-ry;y<=SH;y++)for(let x=hx-rx;x<=hx+rx;x++){const u=(x-hx)/rx,vv=(y-hy)/ry;if(u*u+vv*vv<=1||y>=hy){if(x<0||x>=SW)continue;const top=hy-ry*Math.sqrt(Math.max(0,1-u*u));let t=y-top<1.5?.98:.75-(y-top)/(ry*1.4)-u*.12;if((x*7+y*3)%11===0)t-=.15;P(x,y,rp(A,t,x,y))}}};
+ hill(60,150,128,44,C.far);hill(266,146,122,46,C.far);
+ const maze=(mx,my,A)=>[10,20,30,40,50].forEach(r=>{const s=new Set;for(let a=0;a<6.3;a+=.4/r){if(Math.floor((a+r)*2.3)%6===0)continue;const x=Math.round(mx+Math.cos(a)*r),y=Math.round(my+Math.sin(a)*r*.26);if(s.has(x+','+y))continue;s.add(x+','+y);P(x,y,A[0]);P(x,y-1,A[1]);P(x,y-2,A[4])}});
+ maze(70,132,C.far);maze(256,128,C.far);
+ for(let y=151;y<SH;y++)for(let x=0;x<SW;x++)P(x,y,rp(C.gr,.85-(y-151)/40,x,y));
+ hill(18,182,70,30,C.near);hill(306,180,74,34,C.near);
+ for(let y=139;y<=162;y++)for(let x=96;x<=224;x++){const u=(x-160)/64,vv=(y-150.5)/11;if(u*u+vv*vv<=1){const top=150.5-11*Math.sqrt(1-u*u);P(x,y,y-top<1?C.gr[0]:rp(C.wa,.95-(y-139)/26,x,y));if(x>=156&&x<=162&&y>142)B(x,y,'#FFFFFF',.25)}}
+ const lotus=(x,y)=>{for(let i=-4;i<=4;i++)P(x+i,y+1,C.near[2]);for(let i=-3;i<=3;i++)P(x+i,y+2,C.near[1]);P(x,y-3,'#F7B6D2');[-1,0,1].forEach(i=>P(x+i,y-2,'#F59AC0'));[-2,-1,0,1,2].forEach(i=>P(x+i,y-1,Math.abs(i)===2?'#D9709A':'#F59AC0'));P(x,y-1,'#FFE680');P(x-1,y-3,'#FFFFFF')};
+ lotus(124,153);lotus(197,156);lotus(150,159);
+ for(let i=0;i<170;i++){const x=R()*SW|0,y=158+R()*22|0;P(x,y,C.gr[3]);P(x-1,y+1,C.gr[2]);P(x+1,y+1,C.gr[2])}
+ for(let i=0;i<60;i++){const x=R()*SW|0,y=160+R()*20|0;if(x>92&&x<228&&y<164)continue;P(x,y+1,C.gr[0]);P(x,y,['#F59AC0','#FFFFFF','#C49BFF','#FFE680'][i%4])}
+ const bush=(bx,by,r)=>{for(let y=by-r;y<=by+r;y++)for(let x=bx-r;x<=bx+r;x++){const u=(x-bx)/r,vv=(y-by)/r,rr=u*u+vv*vv;if(rr<=1)P(x,y,rr>.82?C.near[0]:rp(C.near,.55-u*.3-vv*.35,x,y))}};
+ bush(10,150,14);bush(312,146,16);bush(92,160,7);bush(232,162,8);bush(300,170,9);
+ if(ex==='neuro'){const br=(x,y,a,len,dep)=>{if(dep<0)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len,n=Math.ceil(len);for(let i=0;i<=n;i++){const px=x+(x2-x)*i/n,py=y+(y2-y)*i/n;P(px,py,'#FFF6C8');B(px+1,py,'#FFF6C8',.3);B(px,py+1,'#FFF6C8',.3)}br(x2,y2,a-.5+R()*.3,len*.7,dep-1);br(x2,y2,a+.3+R()*.3,len*.68,dep-1)};
+  [[50,70],[270,64],[110,112],[214,116]].forEach(([x,y])=>{for(let k=0;k<4;k++)br(x,y,k*1.57+R(),9,3);for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const dd=Math.hypot(xx,yy);if(dd<2.6)P(x+xx,y+yy,dd<1.5?'#FFFFFF':'#FFF6C8');else if(dd<4)B(x+xx,y+yy,'#6FF3E3',.5)}})}
+ if(ex==='split'){for(let y=0;y<SH;y++)for(let x=161;x<SW;x++)B(x,y,'#2B1F5C',.55);for(let y=0;y<SH;y++){P(159,y,OUT);P(160,y,'#F4F1EA')}}
+ if(ex==='cab'){[[24,26,74,54,'#F59AC0'],[124,14,72,56,'#6FF3E3'],[222,30,74,54,'#FFD86B']].forEach(([x,y,w,h,c])=>{for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){P(x+xx+3,y+yy+3,OUT)}for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const e=xx===0||yy===0||xx===w-1||yy===h-1;P(x+xx,y+yy,e||yy<7?OUT:'#F4F1EA')}P(x+w-4,y+3,'#F4F1EA');P(x+w-7,y+3,'#F4F1EA');const ccx=x+w/2,ccy=y+h/2+4;for(let yy=-13;yy<=13;yy++)for(let xx=-13;xx<=13;xx++){const dd=Math.hypot(xx,yy);if(dd<10)P(ccx+xx,ccy+yy,rp([OUT,c,'#FFFFFF'],.6-xx/30-yy/30,ccx+xx,ccy+yy));else if(dd<12)P(ccx+xx,ccy+yy,'#FFFFFF')}})}
+ sceneCache.set(key,img);return img}
+const SPK=[[40,20],[86,12],[204,14],[300,64],[18,86],[252,84],[128,40],[186,30],[300,16],[60,118]];
+function anim(ctx,v,ex,f){if(ex==='game')return;
+ ctx.fillStyle='#FFFFFF';
+ for(let y=58;y<=142;y++)for(let x=158;x<=160;x++)if((((y-f*2+x*5)%7)+7)%7<2)ctx.fillRect(x,y,1,1);
+ for(let x=153;x<=165;x++)if((x*7+f*3)%5<2)ctx.fillRect(x,141+((x+f)%3),1,1);
+ ctx.globalAlpha=.7;for(let i=0;i<6;i++){const y=143+i*3,x=110+((i*37+f*(i%2?1:-1)*2)%96+96)%96;ctx.fillRect(x,y,4,1)}ctx.globalAlpha=1;
+ SPK.forEach(([x,y],i)=>{if(ex==='cab'&&y<90)return;const s=[0,1,2,3,2,1,0,0][(f+i*3)%8];if(!s)return;ctx.fillStyle='#FFF6C8';for(let k=1;k<=s;k++){ctx.fillRect(x+k,y,1,1);ctx.fillRect(x-k,y,1,1);ctx.fillRect(x,y+k,1,1);ctx.fillRect(x,y-k,1,1)}ctx.fillStyle='#FFFFFF';ctx.fillRect(x,y,1,1)})}
+
+/* ---------- registro y bucle ---------- */
+const state={exp:'calma',eye:'aurora',talk:false};
+const sprites=[],scenes=[];
+const regS=(cv,st)=>{const v={cv,ctx:cv.getContext('2d'),st,vis:true};sprites.push(v);io.observe(cv);return v};
+const regB=(cv,v,ex)=>{const o={cv,ctx:cv.getContext('2d'),v,ex,vis:true};scenes.push(o);io.observe(cv);return o};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=sprites.find(s=>s.cv===e.target)||scenes.find(s=>s.cv===e.target);if(o)o.vis=e.isIntersecting}));
+
+const hero=regS($('hero'),state);
+function btns(el,items,cur,cb){el.innerHTML=items.map(([k,n])=>`<button data-k="${k}" aria-pressed="${cur===k}">${n}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k)})}
+btns($('expBtns'),EXP.map(e=>[e.k,e.n]),'calma',k=>state.exp=k);
+btns($('eyeBtns'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'aurora',k=>state.eye=k);
 $('talkBtn').onclick=e=>{state.talk=!state.talk;e.currentTarget.setAttribute('aria-pressed',state.talk)};
 
-$('exps').innerHTML=EXP.map(e=>`<div class="win exp" data-k="${e.k}" tabindex="0" role="button"><canvas class="px" width="48" height="48"></canvas><b>${e.n}</b><small>${e.u}</small></div>`).join('');
-$('exps').querySelectorAll('.exp').forEach(d=>{reg(d.querySelector('canvas'),{exp:d.dataset.k,talk:false});
+$('exps').innerHTML=EXP.map(e=>`<div class="win exp" data-k="${e.k}" tabindex="0" role="button" aria-label="Ver ${e.n} en grande"><canvas class="px" width="64" height="64"></canvas><b>${e.n}</b><small>${e.u}</small></div>`).join('');
+$('exps').querySelectorAll('.exp').forEach(d=>{regS(d.querySelector('canvas'),{exp:d.dataset.k});
  const go=()=>{state.exp=d.dataset.k;$('expBtns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===state.exp));$('top').scrollIntoView({behavior:reduce?'auto':'smooth'})};
  d.onclick=go;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 
-$('eyeOpts').innerHTML=Object.entries(EYES).map(([k,e])=>`<div class="win"><div class="in"><canvas class="px" width="12" height="8" data-k="${k}"></canvas><div><b style="font-family:var(--px)">${e.n}</b><br><small>${e.d}</small><br><code>${[...e.i,e.r,e.p].join(' ')}</code></div></div></div>`).join('');
-const eyeCv=[...$('eyeOpts').querySelectorAll('canvas')];
+const RN={skin:'Piel',hair:'Cabello',wing:'Alas',white:'Tela clara',grey:'Chaleco',ink:'Lazo'};
+$('ramps').innerHTML=Object.entries(RN).map(([k,n])=>`<div class="ramp">${n}<div>${RP[k].map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}<span style="background:${RIM[k]};flex:.6" title="luz de borde ${RIM[k]}"></span></div></div>`).join('')+'<p class="note">El último tono, más estrecho, es la luz de borde cian que viene del mundo.</p>';
 
-// paleta
+$('eyeOpts').innerHTML=Object.entries(EYES).map(([k,e])=>`<div class="win"><div class="in"><canvas class="px" width="10" height="7" data-k="${k}"></canvas><div><b style="font-family:var(--px)">${e.n}</b><br><small>${e.d}</small><br><code>${(e.cyc||e.i).concat(e.r[1],e.p).join(' ')}</code></div></div></div>`).join('');
+const eyeCv=[...$('eyeOpts').querySelectorAll('canvas')];
+function drawEyeOpt(cv,f){const c=cv.getContext('2d'),P=EYES[cv.dataset.k],cy=i=>P.cyc?P.cyc[(f+i)%5]:P.i[i];c.clearRect(0,0,10,7);const px=(x,y,col)=>{c.fillStyle=col;c.fillRect(x,y,1,1)};
+ [[3,1],[4,1],[5,1],[6,1]].forEach(([x,y])=>px(x,y,P.r[0]));[[2,2],[7,2],[1,3],[8,3],[2,4],[7,4]].forEach(([x,y])=>px(x,y,P.r[1]));[[3,5],[4,5],[5,5],[6,5]].forEach(([x,y])=>px(x,y,P.r[2]));
+ px(3,2,P.g);[4,5,6].forEach(x=>px(x,2,cy(0)));[2,3,6,7].forEach(x=>px(x,3,cy(1)));[3,4,5,6].forEach(x=>px(x,4,cy(2)));px(4,3,P.p);px(5,3,P.p);[[0,3],[9,3]].forEach(([x,y])=>px(x,y,P.g))}
+
 const PAL=[['Vestuario monocromo',[['Tinta','#141216'],['Grafito','#3A3740'],['Niebla','#8C8994'],['Perla','#C9C6CF'],['Hueso','#F4F1EA']]],
- ['Personaje',[['Piel (muestra)','#F1C9A8'],['Piel sombra','#D9A283'],['Labio','#B5605E'],['Cabello','#1B1720'],['Brillo cabello','#3B3350'],['Iris','#3A2418'],['Rubor','#F7B9CF']]],
- ['Místico: tercer ojo y alas',[['Aurora','#6FF3E3'],['Violeta astral','#A77BFF'],['Pupila','#2A0F4A'],['Halo','#E8FFF9'],['Polvo de loto','#F59AC0'],['Sol interior','#FFD86B']]],
- ['Mundo',[['Cielo Y2K','#3D8FE0'],['Cielo claro','#9FD8FF'],['Cascada','#A8F0FF'],['Helecho','#2F8F4E'],['Musgo','#7FD08A'],['Bosque hondo','#1E5A3A'],['Destello','#FFF6C8'],['Noche violeta','#2B1F5C'],['Amanecer','#F7B6D2']]]];
+ ['Personaje',[['Piel media','#EDB496'],['Piel luz','#FFE9D6'],['Piel sombra','#B86F5E'],['Contorno piel','#4A2228'],['Labio','#9C4A4A'],['Cabello','#1E1829'],['Brillo cabello','#6A5C8C'],['Iris','#3A2418'],['Rubor','#F7B9CF']]],
+ ['Místico: tercer ojo y alas',[['Aurora','#6FF3E3'],['Aurora sombra','#24A8B8'],['Violeta astral','#A77BFF'],['Violeta hondo','#5B3FA8'],['Pupila','#2A0F4A'],['Halo','#E8FFF9'],['Polvo de loto','#F59AC0'],['Sol interior','#FFD86B']]],
+ ['Mundo',[['Cielo Y2K','#3D8FE0'],['Cielo claro','#9FD8FF'],['Cascada','#C8F4FF'],['Helecho','#2F8F4E'],['Musgo','#7FD08A'],['Bosque hondo','#1E5A3A'],['Destello','#FFF6C8'],['Noche violeta','#2B1F5C'],['Amanecer','#F7B6D2']]]];
 $('pals').innerHTML=PAL.map(([t,cs])=>`<h3>${t}</h3><div class="pal">${cs.map(([n,h])=>`<button class="sw" data-h="${h}" aria-label="Copiar ${n} ${h}"><span style="background:${h}"></span><b>${n}</b><code>${h}</code></button>`).join('')}</div>`).join('');
 let tt;$('pals').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(b.dataset.h)}catch(_){ok=false}
  const t=$('toast');t.textContent=ok?`${b.dataset.h} copiado`:`${b.dataset.h} (cópialo a mano)`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)});
 
-// escenas
-let sid=0;
-const STARS=[[180,120,1.6],[420,70,1],[1250,110,1.8],[1440,240,1],[690,150,.8],[980,90,1.2],[300,330,.9],[1320,380,1.3],[860,250,1],[120,480,.8],[1500,520,1]];
-function scene(v='day',extra=''){
- const P={day:['#3D8FE0','#9FD8FF','#E8FBFF','#3F9C55','#2F8F4E','#7FD08A','#1E5A3A',.35],
-  dawn:['#9B7FD8','#F7B6D2','#FFE6C8','#4E9C68','#2F7F55','#8FD09A','#1E5A3A',.3],
-  night:['#120d33','#2B1F5C','#5a4aa0','#1E4A3A','#163a2e','#2f6b52','#0e2a20',.22]}[v];const i='s'+(++sid);
- const eye=(x,y)=>`<g opacity="${P[7]}" transform="translate(${x} ${y})"><path d="M-120 0Q0-66 120 0Q0 66-120 0Z" fill="#fff"/><circle r="34" fill="${P[0]}"/><circle r="13" fill="#141216"/><circle cx="-10" cy="-10" r="6" fill="#fff"/></g>`;
- const cloud=(x,y,s)=>`<g fill="#fff" opacity=".85" transform="translate(${x} ${y}) scale(${s})"><circle r="40"/><circle cx="45" cy="8" r="32"/><circle cx="-45" cy="10" r="28"/><rect x="-75" y="10" width="150" height="30" rx="15"/></g>`;
- const lotus=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="46" ry="8" fill="#2F8F4E"/><ellipse rx="10" ry="26" fill="#F59AC0" transform="rotate(-35)"/><ellipse rx="10" ry="26" fill="#F59AC0" transform="rotate(35)"/><ellipse rx="10" ry="28" fill="#F7B6D2"/></g>`;
- const many=v==='night'?STARS.concat(STARS.map(([x,y,s])=>[x+90,y+170,s*.6])):STARS;
- return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
- <linearGradient id="${i}k" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".5" stop-color="${P[1]}"/><stop offset=".78" stop-color="${P[2]}"/></linearGradient>
- <linearGradient id="${i}w" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#A8F0FF"/></linearGradient>
- <radialGradient id="${i}h"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <path id="${i}s" d="M0-12L2.5-2.5 12 0 2.5 2.5 0 12-2.5 2.5-12 0-2.5-2.5Z" fill="#FFF6C8"/></defs>
- <rect width="1600" height="900" fill="url(#${i}k)"/>${eye(540,230)}${eye(1060,230)}
- ${v!=='night'?cloud(220,200,1.2)+cloud(1380,170,1)+cloud(1180,520,.7):''}
- <circle cx="800" cy="400" r="300" fill="url(#${i}h)" opacity=".7"/>
- ${[140,200,270].map((r,k)=>`<circle cx="800" cy="400" r="${r}" fill="none" stroke="#fff" stroke-width="5" opacity="${.6-k*.18}"/>`).join('')}
- <path d="M590 670L735 390 790 300 830 340 872 296 1015 670Z" fill="${P[6]}"/><path d="M590 670L735 390 790 300 800 670Z" fill="${P[4]}"/>
- <rect x="797" y="318" width="24" height="360" fill="url(#${i}w)"/>
- <ellipse cx="290" cy="720" rx="580" ry="200" fill="${P[3]}"/><ellipse cx="1330" cy="705" rx="580" ry="210" fill="${P[4]}"/>
- ${[270,200,130,60].map(r=>`<ellipse cx="330" cy="760" rx="${r}" ry="${r*.22}" fill="none" stroke="${P[6]}" stroke-width="10" opacity=".55"/>`).join('')}
- ${[240,170,100].map(r=>`<ellipse cx="1300" cy="750" rx="${r}" ry="${r*.22}" fill="none" stroke="${P[6]}" stroke-width="10" opacity=".5"/>`).join('')}
- <rect y="770" width="1600" height="130" fill="${P[5]}"/><ellipse cx="808" cy="772" rx="340" ry="44" fill="#A8F0FF" opacity="${v==='night'?.5:.9}"/>
- ${lotus(600,790)}${lotus(1030,805)}
- ${many.map(([x,y,s])=>`<use href="#${i}s" transform="translate(${x} ${y}) scale(${s*2.2})"/>`).join('')}${extra}</svg>`}
-document.querySelector('.hero').insertAdjacentHTML('afterbegin',scene('day'));
-$('mainView').innerHTML=scene('day');
+const ZONES=[['dawn','','El Claro','Empezando pronto','Amanecer rosa sobre el valle; las mariposas llegan y aparece el texto con destellos.','EMPEZANDO PRONTO',''],
+ ['day','','Charla','Directo principal','Psique centrada delante de la cascada, chat a la derecha. Es la maqueta de la sección Directo.','','calma'],
+ ['','game','Juego','Sin marco','La captura del juego ocupa toda la pantalla. Psique pequeña sobre un loto en la esquina; nada más alrededor.','','alegria'],
+ ['dawn','','El Laberinto','Vuelvo enseguida','Psique en trance flotando sobre los setos: “me perdí meditando”.','VUELVO ENSEGUIDA','trance'],
+ ['night','','Lago de lotos','Final del directo','Noche violeta, los lunares de la ropa se vuelven estrellas y suben los créditos.','GRACIAS POR VENIR','']];
+$('zones').innerHTML=ZONES.map(([v,x,n,u,d,big,ch])=>`<div class="win"><div class="thumb"><canvas class="px bg scn" width="320" height="180" data-v="${v||'day'}" data-x="${x}"></canvas>${big?`<span class="big">${big}</span>`:''}${ch?`<canvas class="px mini" width="64" height="64" data-e="${ch}"${x==='game'?' style="height:38%"':''}></canvas>`:''}<em>${u}</em></div><div class="in"><h3>${n}</h3><p style="margin:0">${d}</p></div></div>`).join('');
+const ESS=[['night','neuro','Neurociencia','Bosque sináptico','Noche: las neuronas son árboles de luz y cada sinapsis brilla en cian.'],
+ ['day','','Espiritualidad','Cielo de ojos','Los ojos del cielo y el halo de la montaña ocupan el centro.'],
+ ['dawn','split','Analogías','Dos orillas','Pantalla partida: de día lo científico, de noche lo simbólico.'],
+ ['day','cab','Curiosidades','Gabinete Y2K','Ventanas de escritorio viejo flotando sobre el valle, cada una con un objeto.']];
+$('essays').innerHTML=ESS.map(([v,x,t,n,d])=>`<div class="win"><div class="thumb"><canvas class="px bg scn" width="320" height="180" data-v="${v}" data-x="${x}"></canvas><em>${t}</em></div><div class="in"><h3>${n}</h3><p style="margin:0">${d}</p></div></div>`).join('');
+document.querySelectorAll('canvas.scn').forEach(cv=>regB(cv,cv.dataset.v||'day',cv.dataset.x||''));
+document.querySelectorAll('canvas.mini').forEach(cv=>regS(cv,{exp:cv.dataset.e}));
 
-const tag=(x,y,t,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="-40" width="${t.length*24+12}" height="54" fill="#141216"/><text font-family="VT323" font-size="52" fill="#F4F1EA">${t}</text></g>`;
-const ZONES=[['dawn','El Claro','Empezando pronto','Amanecer rosa, las mariposas llegan y el texto “ya casi” aparece con destellos.',''],
- ['day','Templo de la cascada','Charla principal','La escena del prototipo: ventana grande al valle, chat a la derecha, caja de diálogo abajo.',''],
- ['day','El Marco','Juego','Pantalla de juego en el centro rodeada de tela de cuadros, una franja de valle muy fina arriba.',`<rect x="260" y="120" width="1080" height="610" fill="#141216" stroke="#F4F1EA" stroke-width="14"/>`],
- ['dawn','El Laberinto','Vuelvo enseguida','Psique en trance flotando sobre el laberinto de setos: “me perdí meditando”.',''],
- ['night','Lago de lotos','Final del directo','Noche violeta, los lunares de la ropa se convierten en estrellas y suben los créditos.','']];
-$('zones').innerHTML=ZONES.map(([v,n,u,d,x])=>`<div class="win"><div class="thumb">${scene(v,x)}<em>${u}</em></div><div class="in"><h3>${n}</h3><p style="margin:0">${d}</p></div></div>`).join('');
-const neur=`<g stroke="#FFF6C8" stroke-width="6" fill="none" opacity=".9">${[[300,250],[1300,240],[520,520],[1100,560]].map(([x,y])=>`<path d="M${x} ${y}q60-80 140-60M${x} ${y}q-80-40-120 30M${x} ${y}q20 90 110 120"/><circle cx="${x}" cy="${y}" r="16" fill="#FFF6C8"/>`).join('')}</g>`;
-const split=`<rect x="796" width="8" height="900" fill="#141216"/><rect x="804" width="796" height="900" fill="#2B1F5C" opacity=".55"/>`;
-const cab=`<g>${[[200,160],[620,140],[1040,170]].map(([x,y],k)=>`<rect x="${x}" y="${y}" width="340" height="250" fill="#F4F1EA" stroke="#141216" stroke-width="10"/><rect x="${x}" y="${y}" width="340" height="40" fill="#141216"/><circle cx="${x+170}" cy="${y+150}" r="${60-k*8}" fill="${['#F59AC0','#6FF3E3','#FFD86B'][k]}" stroke="#fff" stroke-width="10"/>`).join('')}</g>`;
-const ESS=[['night','Neurociencia','Bosque sináptico','Las neuronas son sauces y raíces de luz; cada sinapsis es un destello de 4 puntas.',neur],
- ['day','Espiritualidad','Cielo de ojos','Los ojos del cielo se acercan y el halo de la montaña ocupa el centro.',''],
- ['dawn','Analogías','Dos orillas','Pantalla partida: lo científico de día, lo simbólico de noche, unidos por un puente de mariposas.',split],
- ['day','Curiosidades','Gabinete Y2K','Ventanas de escritorio viejo flotando en el valle, cada una con un objeto recortado.',cab]];
-$('essays').innerHTML=ESS.map(([v,t,n,d,x])=>`<div class="win"><div class="thumb">${scene(v,x)}<em>${t}</em></div><div class="in"><h3>${n}</h3><p style="margin:0">${d}</p></div></div>`).join('');
+/* directo en vivo */
+const live={exp:'calma',talk:false};regS($('liveChar'),live);
+const CH=[['musgo_lunar','#7FD08A','buenas noches valle'],['neurona.exe','#6FF3E3','¿el tercer ojo cambia de color?'],['loto404','#F59AC0','✦ ✦ ✦'],['hada_gris','#C9C6CF','me encanta el lazo'],
+ ['pixel_polilla','#FFD86B','primera vez aquí, qué bonito el fondo'],['cuadros.gris','#A77BFF','¿hoy hay meditación al final?'],['sinapsis_rota','#7FB8FF','vine por la pareidolia'],['bruma_y2k','#F7B6D2','la cascada se mueve aaaa'],
+ ['raiz_azul','#7FD08A','¿y los animales también ven caras?'],['ojo_de_agua','#6FF3E3','jajaja el micro'],['lunar_negro','#F4F1EA','las alas son lo más']];
+const ALERTS=[['pixel_polilla','se suscribió'],['bruma_y2k','envió 5 lotos'],['raiz_azul','te sigue ahora']];
+let ci=0,ai=0,moodT=0;
+const msgs=$('msgs');
+function pushMsg(){const[u,c,m]=CH[ci++%CH.length];const el=document.createElement('div');el.innerHTML=`<b style="color:${c}">${u}</b> ${m}`;msgs.appendChild(el);while(msgs.children.length>10)msgs.firstChild.remove();if(m.includes('?')){live.exp='duda';moodT=14}}
+for(let i=0;i<6;i++)pushMsg();live.exp='calma';
+function pushAlert(){const[u,a]=ALERTS[ai++%ALERTS.length],el=$('alert');el.innerHTML=`✦ <span>${u}</span> ${a}`;el.classList.add('on');live.exp='alegria';moodT=18;setTimeout(()=>el.classList.remove('on'),3200)}
 
-// chat + diálogo
-const CHAT=[['pixel_polilla','buenas noches valle 🌙'],['cuadros.gris','¿hoy hay meditación al final?'],['sinapsis_rota','primera vez aquí, qué bonito el fondo'],['musgo_lunar','¿el tercer ojo cambia de color?'],['neurona.exe','vine por la pareidolia'],['loto404','✦ ✦ ✦'],['hada_gris','me encanta el lazo']];
-$('chat').innerHTML=CHAT.map(([u,m])=>`<div><b>${u}</b> ${m}</div>`).join('');
-const LINES=[['calma','Hoy hablamos de por qué ves caras en las nubes.'],['duda','¿Tu cerebro se equivoca... o está siendo demasiado amable?'],
- ['revela','Se llama pareidolia: prefiere ver a alguien que no ver a nadie.'],['alegria','Gracias por el raid, valle entero. Pasen, hay té.'],
- ['trance','Respira. Ahora mira el cielo otra vez.'],['ups','...el micro estuvo silenciado todo este rato, ¿verdad?']];
-const portrait=reg($('portrait'),{exp:'calma',talk:false});
-let li=0,ci=0,typing;
-function say(){const[e,t]=LINES[li];portrait.st.exp=e;ci=0;clearInterval(typing);const p=$('dlgText');
- if(reduce){p.textContent=t;return}portrait.st.talk=true;
- typing=setInterval(()=>{ci++;p.textContent=t.slice(0,ci);if(ci>=t.length){clearInterval(typing);portrait.st.talk=false}},38)}
-const next=()=>{li=(li+1)%LINES.length;say()};
-$('dlg').onclick=next;$('dlg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}};
-say();
+/* video ensayo */
+const essay={exp:'calma',talk:false};regS($('essayChar'),essay);
+const TH={neuro:{n:'Neurociencia',v:'night',x:'neuro',chap:'Cap. 2 · El detector de caras',term:'Pareidolia',def:'Ver caras donde no las hay. El área fusiforme de las caras prefiere un falso positivo a perderse a alguien.',L:[['calma','Tu cerebro tiene una zona casi dedicada a las caras.'],['revela','Y se enciende aunque la “cara” sea un enchufe.'],['duda','¿Es un error... o una forma de no sentirse solo?']]},
+ esp:{n:'Espiritualidad',v:'day',x:'',chap:'Cap. 1 · El ojo que mira hacia dentro',term:'Tercer ojo',def:'En muchas tradiciones, el ojo interior que ve sin mirar. En Occidente se ha asociado a la glándula pineal.',L:[['trance','Cierra los ojos un momento.'],['calma','Hay tradiciones que llaman a esto ver hacia dentro.'],['revela','Descartes creía que el alma vivía en la glándula pineal.']]},
+ ana:{n:'Analogías',v:'dawn',x:'split',chap:'Cap. 3 · Dos orillas',term:'Neurona ≈ árbol',def:'Dendritas que escuchan como raíces, un cuerpo que decide y un axón que lleva el mensaje lejos.',L:[['calma','Piensa en una neurona como en un árbol.'],['duda','Las raíces escuchan... ¿y quién decide?'],['alegria','El tronco suma y, si basta, dispara.']]},
+ cur:{n:'Curiosidades',v:'day',x:'cab',chap:'Cap. 4 · Gabinete de maravillas',term:'Dato raro',def:'Las mariposas tienen receptores del gusto en las patas: prueban la hoja al posarse.',L:[['alegria','Dato raro número uno.'],['revela','Las mariposas saborean con las patas.'],['ups','...y yo con las alas no puedo, lo he intentado.']]}};
+let theme='neuro',sl=0,slT=0;
+const essayBg=regB($('essayBg'),'night','neuro');
+function setTheme(k){theme=k;const t=TH[k];essayBg.v=t.v;essayBg.ex=t.x;essayBg.drawn=false;$('chap').textContent=t.chap;$('term').textContent=t.term;$('def').textContent=t.def;sl=-1;nextLine()}
+function nextLine(){const t=TH[theme];sl=(sl+1)%t.L.length;essay.exp=t.L[sl][0];$('subs').textContent=t.L[sl][1];slT=0;essay.talk=true}
+btns($('themeBtns'),Object.entries(TH).map(([k,t])=>[k,t.n]),'neuro',setTheme);
+setTheme('neuro');
+const thumb={exp:'revela',eye:'opalo'};regS($('thumbChar'),thumb);
 
-// bucle
+/* bucle */
 let f=0,blinkAt=14;
-function tick(){f++;const bl=f===blinkAt||f===blinkAt+1;if(f>blinkAt+1)blinkAt=f+12+Math.floor(Math.random()*14);
- views.forEach(v=>paint(v,reduce?0:f,bl));
- eyeCv.forEach(cv=>{const c=cv.getContext('2d'),P=EYES[cv.dataset.k],ic=i=>P.i[(f+i)%P.i.length];c.clearRect(0,0,12,8);
-  const px=(x,y,col)=>{c.fillStyle=col;c.fillRect(x,y,1,1)};
-  [[4,2],[5,2],[6,2],[7,2],[3,3],[8,3],[3,4],[8,4],[4,5],[5,5],[6,5],[7,5]].forEach(([x,y])=>px(x,y,P.r));
-  px(4,3,P.g);px(5,3,ic(0));px(6,3,ic(1));px(7,3,ic(2));px(4,4,ic(3));px(5,4,P.p);px(6,4,P.p);px(7,4,ic(4));
-  [[2,3],[2,4],[9,3],[9,4]].forEach(([x,y])=>px(x,y,P.g))})}
-tick();setInterval(tick,reduce?1200:180);
+function tick(){f++;const bl=f===blinkAt||f===blinkAt+1;if(f>blinkAt+1)blinkAt=f+14+Math.floor(Math.random()*16);
+ const af=reduce?0:f;
+ for(const s of sprites){if(!s.vis&&f>1)continue;const st=s.st,tk=st.talk&&(af%4<2);const im=sprite(st.exp,st.eye||state.eye,af,bl&&st.exp!=='trance',tk);s.ctx.clearRect(0,0,64,64);s.ctx.putImageData(im,0,!reduce&&f%8>3?1:0)}
+ for(const s of scenes){if(!s.vis&&s.drawn)continue;if(reduce&&s.drawn)continue;s.ctx.putImageData(buildScene(s.v,s.ex),0,0);anim(s.ctx,s.v,s.ex,af);s.drawn=true}
+ eyeCv.forEach(cv=>drawEyeOpt(cv,af));
+ // directo
+ if(f%15===0)pushMsg();if(f%70===35)pushAlert();
+ if(moodT>0&&--moodT===0)live.exp='calma';
+ live.talk=(f%30)<20;
+ // ensayo
+ slT++;if(slT===22)essay.talk=false;if(slT>34)nextLine();
+ $('prog').style.width=((f%600)/6)+'%'}
+tick();setInterval(tick,reduce?1500:160);
 }
 </script>
 </body>
