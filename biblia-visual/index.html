@@ -358,8 +358,8 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <h2>Perfiles, paneles y alertas</h2>
  <p>Todo usa el fondo del directo, el sprite y el logotipo, sin elementos nuevos. Los banners se dibujan a la misma escala de píxel que el mundo y se exportan con vecino más próximo.</p>
  <h3 style="margin-top:24px">Banner de Twitch · 1200×480</h3>
- <div class="ban"><canvas class="px" id="tbBan" width="150" height="60" role="img" aria-label="Banner de Twitch: el valle de día, el logotipo Psiké a la izquierda y Psiké sonriendo a la derecha"></canvas><span class="ol tag" style="left:3%;top:64%">un refugio dentro del caos de internet</span></div>
- <p class="note">Lienzo de 150×60 exportado a ×8: el valle se recorta más cerca para que Psiké se vea grande sin cambiar el tamaño del píxel. Deja libre la esquina inferior izquierda: en el perfil de Twitch ahí va tu foto.</p>
+ <div class="ban"><canvas class="px" id="tbBan" width="300" height="120" role="img" aria-label="Banner de Twitch: el valle de día, el logotipo Psiké a la izquierda y Psiké sonriendo a la derecha"></canvas><span class="ol tag" id="tbTag">un refugio dentro del caos de internet</span></div>
+ <p class="note">Lienzo de 300×120 exportado a ×4. El valle y Psiké van a ×2 para que se vea grande, y el logotipo es el estándar, igual que en el banner de YouTube. Deja libre la esquina inferior izquierda: en el perfil de Twitch ahí va tu foto.</p>
  <h3 style="margin-top:28px">Banner de YouTube · 2560×1440</h3>
  <div class="row" style="margin-bottom:10px"><button id="ytZones" aria-pressed="false">Ver zonas seguras</button></div>
  <div class="ban yt" id="ytBox"><canvas class="px" id="ytBan" width="320" height="180" role="img" aria-label="Banner de YouTube: el valle completo con el logotipo y Psiké dentro de la zona segura"></canvas>
@@ -367,8 +367,8 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   <i class="z ztv">TV</i><i class="z zpc">ordenador</i><i class="z zmo">móvil (zona segura)</i></div>
  <p class="note">Lienzo de 320×180 exportado a ×8. El logotipo, el lema y la cara de Psiké caben en la zona segura de 1546×423, la única que se ve en todos los dispositivos. El resto del valle solo aparece en la tele.</p>
  <h3 style="margin-top:28px">Pantalla sin conexión · 1920×1080</h3>
- <div class="ban"><canvas class="px" id="offBan" width="160" height="90" role="img" aria-label="Pantalla sin conexión: el lago de noche con luciérnagas y Psiké dormida"></canvas><span class="ol tag" style="left:3%;top:56%">Psiké está descansando<br>vuelve pronto</span></div>
- <p class="note">El lago nocturno del final del directo, recortado a 160×90 (×12 = 1920×1080), con Psiké dormida y apoyada en el borde inferior. Exporta un bucle de 8 fotogramas como vídeo o GIF.</p>
+ <div class="ban"><canvas class="px" id="offBan" width="320" height="180" role="img" aria-label="Pantalla sin conexión: el lago de noche con luciérnagas y Psiké dormida"></canvas><span class="ol tag" id="offTag">Psiké está descansando<br>vuelve pronto</span></div>
+ <p class="note">El lago nocturno del final del directo, con el valle y Psiké a ×2 (Psiké dormida y apoyada en el borde inferior) y el logotipo estándar. Exporta un bucle de 8 fotogramas como vídeo o GIF.</p>
  <h3 style="margin-top:28px">Paneles · 320 de ancho</h3>
  <div class="panels" id="panels"></div>
  <p class="note">Cabeceras de 160×32 exportadas a ×2. Textos de ejemplo.</p>
@@ -888,17 +888,18 @@ const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h
 const scBuf={};function sceneNow(v,ex,af){const k=v+ex;const c=scBuf[k]||(scBuf[k]=mk(320,180));c.putImageData(buildScene(v,ex),0,0);anim(c,v,ex,af);return c.canvas}
 const spBuf=mk(64,64);function spNow(exp,af,bl){spBuf.putImageData(sprite(exp,'aurora',af,bl,false),0,0);return spBuf.canvas}
 const wordBuf=document.createElement('canvas'),wordSm=document.createElement('canvas');
+const placeTag=(id,x,y,W,H)=>{const e=$(id);e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%'};
 let pfVis=false;new IntersectionObserver(es=>es.forEach(e=>pfVis=e.isIntersecting),{rootMargin:'200px'}).observe($('perfiles'));
 function drawProfiles(af,bl,force){if(!pfVis&&!force)return;
  drawWord(wordBuf,'Psiké',24,af);const ww=wordBuf.width,wh=wordBuf.height;
- drawWord(wordSm,'Psiké',16,af);
- // twitch 150×60 (×8)
- let c=$('tbBan').getContext('2d');c.drawImage(sceneNow('day','',af),-86,-34);c.drawImage(spNow('sonrisa',af,bl),84,-4);c.drawImage(wordSm,0,10);
+ const LX=27,LB=15+wordBase('Psiké',24).gh;
+ // twitch 300×120 (×4): valle y Psiké a ×2, logotipo estándar a ×1
+ let c=$('tbBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('day','',af),86,34,150,60,0,0,300,120);c.drawImage(spNow('sonrisa',af,bl),0,0,64,64,168,-8,128,128);c.drawImage(wordBuf,4,22);placeTag('tbTag',4+LX,22+LB+6,300,120);
  // youtube 320×180
  c=$('ytBan').getContext('2d');c.drawImage(sceneNow('day','',af),0,0);c.drawImage(spNow('sonrisa',af,bl),178,54);c.drawImage(wordBuf,Math.round(130-ww/2),64);
- // sin conexión 160×90 (×12)
- c=$('offBan').getContext('2d');c.drawImage(sceneNow('night','end',af),-80,-60);c.drawImage(spNow('calma',af,true),90,26);c.drawImage(wordSm,2,16);
- const zz=[[150,30],[143,22],[150,14]];zz.forEach(([x,y],i)=>{if((af>>1)%4<i)return;c.fillStyle=INK;c.fillRect(x-1,y-1,6,7);c.fillStyle='#F4F1EA';[[0,0],[1,0],[2,0],[3,0],[2,1],[1,2],[0,3],[1,3],[2,3],[3,3]].forEach(([a,b])=>c.fillRect(x+a,y+b+1,1,1))});
+ // sin conexión 320×180: valle y Psiké a ×2, logotipo estándar a ×1
+ c=$('offBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('night','end',af),80,60,160,90,0,0,320,180);c.drawImage(spNow('calma',af,true),0,0,64,64,180,52,128,128);c.drawImage(wordBuf,6,40);placeTag('offTag',6+LX,40+LB+6,320,180);
+ const zz=[[300,60],[286,44],[300,28]];zz.forEach(([x,y],i)=>{if((af>>1)%4<i)return;c.fillStyle=INK;c.fillRect(x-2,y-2,12,14);c.fillStyle='#F4F1EA';[[0,0],[1,0],[2,0],[3,0],[2,1],[1,2],[0,3],[1,3],[2,3],[3,3]].forEach(([a,b])=>c.fillRect(x+a*2,y+b*2+2,2,2))});
 }
 
 /* paneles 160×32 */
@@ -923,7 +924,10 @@ const AL={follow:{n:'Seguir',t:n=>`✦ Nueva mariposa ✦<br><b>${n}</b> ahora s
 /* alertas a 12 fps, fotograma a fotograma */
 let alK=null,alT=0,alN=0,raidI=0;const alNames=['hada_gris','musgo_lunar','loto404','neurona_exe'],RAIDS=[5,18,42,120];
 function startAlert(k){alK=k;alT=0;if(k==='raid')alN=RAIDS[raidI++%RAIDS.length];const b=$('alBox');b.innerHTML=AL[k].t(alNames[Object.keys(AL).indexOf(k)],alN);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-let lotusC=null;const BF=[1,.6,.25,.6],bfBig=big(badge(3),2),bfSm=badge(2);
+const TINTS=[null,['#FFE6F0','#F7B6D2','#F59AC0','#D9709F','#A8487A'],['#E8FFF9','#B8FFF6','#6FF3E3','#24A8B8','#16707A'],['#F0E6FF','#C9A8FF','#A77BFF','#7A55D8','#5B3FA8'],['#FFF6C8','#FFE680','#FFD86B','#E8A83A','#B8782A'],['#E8FFE8','#C0E8A8','#9FE09A','#6CC47A','#2F8F4E']];
+function tint(src,T){if(!T)return src;const c=mk(src.width,src.height);c.drawImage(src,0,0);const im=c.getImageData(0,0,src.width,src.height),d=im.data,W=['#FFFFFF','#F4F1EA','#E6E2DC','#C9C6CF','#8C8994'].map(rgb);
+ for(let i=0;i<d.length;i+=4){const k=W.findIndex(w=>w[0]===d[i]&&w[1]===d[i+1]&&w[2]===d[i+2]);if(k>=0){const[r,g,b]=rgb(T[k]);d[i]=r;d[i+1]=g;d[i+2]=b}}c.putImageData(im,0,0);return c.canvas}
+let bfCol=null;let lotusC=null;const BF=[1,.6,.25,.6],bfBig=big(badge(3),2),bfSm=badge(2);
 function flap(c,B,x,y,t){const s=BF[t%4],w=Math.max(2,Math.round(B.width*s/2)*2);c.drawImage(B,Math.round(x+(B.width-w)/2),Math.round(y),w,B.height)}
 function drawAlert(){if(!pfVis&&!alK)return;const c=$('alFx').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('day','',f),0,0);
  const t=alK?alT++:0;c.drawImage(spNow(alK==='sub'&&t>4?'revela':alK?'alegria':'calma',f,false),14,116);
@@ -936,12 +940,12 @@ function drawAlert(){if(!pfVis&&!alK)return;const c=$('alFx').getContext('2d');c
   TEYE.forEach((r,y)=>{if(!rows.includes(y))return;[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=t<2?P.r[1]:cm[ch];c.fillRect(x0+x*S,y0+y*S,S,S)})});
   if(t>=5){const ring=[30,38,46][Math.floor((t-5)/3)%3];for(let a=0;a<12;a++){const an=a/12*6.283;spk(Math.round(160+Math.cos(an)*ring),Math.round(72+Math.sin(an)*ring*.6),(a+t)%2)}}}
  if(alK==='bits'){const L=lotusC||(lotusC=lotus()),R=rng(9);for(let i=0;i<16;i++){const x=Math.round(R()*290)&~1,y=((t*6+Math.round(R()*200))%230)-30;if(i<6)c.drawImage(L,x,y&~1);else spk(x,y,(t+i)%3===0?1:0)}}
- if(alK==='raid'){const n=Math.min(alN,40);for(let i=0;i<n;i++){const row=Math.floor(i/2)+1,side=i%2?1:-1,x=-30+t*9-row*9,y=74+side*row*5+BOB[(t+i)%8]/2;flap(c,bfSm,x,y,t+i)}}}
+ if(alK==='raid'){bfCol=bfCol||TINTS.map(T=>tint(bfSm,T));const n=Math.min(alN,40),R=rng(alN*7+3);for(let i=0;i<n;i++){const x0=-20-R()*160,y0=12+R()*120,vx=6+R()*5,ph=R()*8|0,amp=2+(R()*4|0),col=bfCol[i%6],x=x0+t*vx,y=y0+BOB[(t+ph)%8]*amp/2+Math.round(Math.sin((t+ph)/5)*6);flap(c,col,x&~1,y&~1,t+ph)}}}
 setInterval(drawAlert,reduce?1500:83);
 
 $('alBtns').innerHTML=Object.entries(AL).map(([k,a])=>`<button data-k="${k}">${a.n}</button>`).join('');
 $('alBtns').onclick=e=>{const b=e.target.closest('button');if(b)startAlert(b.dataset.k)};
-$('alList').innerHTML=Object.entries(AL).map(([k,a])=>`<li><b>${a.n}.</b> ${{follow:'Una mariposa con ocelos cruza la pantalla dejando destellos.',sub:'El tercer ojo de Psiké se abre en grande y suelta un anillo de destellos; Psiké pone cara de Revelación.',bits:'Lotos y destellos caen como lluvia.',raid:'Una bandada de mariposas entra en formación de V.'}[k]} Sonido: ${a.s.toLowerCase()}.</li>`).join('');
+$('alList').innerHTML=Object.entries(AL).map(([k,a])=>`<li><b>${a.n}.</b> ${{follow:'Una mariposa con ocelos cruza la pantalla dejando destellos.',sub:'El tercer ojo de Psiké se abre en grande y suelta un anillo de destellos; Psiké pone cara de Revelación.',bits:'Lotos y destellos caen como lluvia.',raid:'Llegan mariposas de colores, dispersas, cada una a su ritmo: una por cada persona de la raid (hasta 40).'}[k]} Sonido: ${a.s.toLowerCase()}.</li>`).join('');
 function drawPanels(){$('panels').innerHTML='';PANELS.forEach(([t,ic,txt])=>{const d=document.createElement('div');d.className='panel';const h=big(panelHead(t,ic),2);h.setAttribute('role','img');h.setAttribute('aria-label','Cabecera del panel '+t);d.appendChild(h);d.insertAdjacentHTML('beforeend',`<p>${txt}</p>`);$('panels').appendChild(d)})}
 drawPanels();document.fonts?.load('700 16px "Pixelify Sans"').then(drawPanels);
 $('ytZones').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('ytBox').classList.toggle('showz',on)};
