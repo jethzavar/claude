@@ -42,6 +42,20 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .note{font-size:14px;color:var(--sub);margin-top:10px}
 .nav{display:flex;gap:18px;padding:12px max(5vw,16px);background:#141216;font:16px var(--px);position:sticky;top:0;z-index:5}
 .nav a{color:#F4F1EA;text-decoration:none;padding:8px 0;white-space:nowrap}.nav a:hover{color:var(--aur)}
+/* identidad */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.names button{display:block;width:100%;text-align:left;padding:10px 12px 12px;font:15px/1.35 Karla}
+.names b{display:block;font:700 26px/1.1 var(--px)}.names em{display:block;font:14px VT323,monospace;font-style:normal;letter-spacing:.5px;color:var(--sub);margin:2px 0 6px}
+.names button[aria-pressed=true] em{color:#C9C6CF}.names button[aria-pressed=true] b{color:var(--aur)}
+.namein{font:700 22px var(--px);padding:8px 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--line);width:min(100%,320px)}
+.portrait{width:min(100%,384px);aspect-ratio:1;margin:0 auto}
+.avs{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}.avs figure{margin:0;text-align:center;font-size:13px;color:var(--sub)}
+.avs canvas{display:block;margin:0 auto 6px;aspect-ratio:1;border-radius:50%;image-rendering:pixelated;background:#141216}
+.wordbig{display:grid;place-items:center;padding:22px 10px;border:2px solid var(--line);min-height:200px}
+.wordbig canvas{max-width:100%;height:auto}
+.wordscene{position:relative;aspect-ratio:16/9;border:2px solid var(--line);overflow:hidden}.wordscene canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.wordscene #wsWord{left:50%;top:44%;height:auto;transform:translate(-50%,-50%)}
+.monos{display:flex;gap:18px;align-items:flex-end}
 /* héroe */
 .hero{position:relative;overflow:hidden;min-height:560px}
 canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -132,7 +146,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#montaje">Montaje</a></nav>
+<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#identidad">Identidad</a><a href="#montaje">Montaje</a></nav>
 
 <header class="band hero" id="top">
  <canvas class="px bg scn" width="320" height="180" data-v="day" aria-hidden="true"></canvas>
@@ -259,7 +273,41 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <p class="note">Textos de ejemplo.</p>
 </div></section>
 
-<section class="band" id="montaje"><div class="wrap">
+<section class="band" id="identidad"><div class="wrap">
+ <h2>Identidad: nombre, retrato y logotipo</h2>
+ <p>Ocho nombres inventados a partir de raíces que hablan de lo que quieres transmitir: mente, alas, tercer ojo, sueños y comprensión. Pulsa uno para verlo en el logotipo y el monograma, o escribe el tuyo.</p>
+ <div class="names" id="names"></div>
+ <label class="lab" for="nameIn" style="display:block">O escribe tu propio nombre</label>
+ <input id="nameIn" class="namein" maxlength="14" value="Alúcida" autocomplete="off" spellcheck="false">
+ <div class="g2" style="margin-top:26px">
+  <div class="win"><div class="bar">retrato_128.png<i>×3</i></div><div class="in">
+   <canvas class="px portrait" id="portrait" width="128" height="128" role="img" aria-label="Retrato estilizado en pixel art: busto con alas en lugar de orejas, tercer ojo y cuello de volantes, sobre un disco de cielo nocturno con halo"></canvas>
+   <div class="lab">Tercer ojo</div><div class="row" id="ptEye"></div>
+   <div class="lab">Como foto de perfil</div>
+   <div class="avs">
+    <figure><canvas id="av1" width="128" height="128" style="width:128px"></canvas><figcaption>Canal · 128 px</figcaption></figure>
+    <figure><canvas id="av2" width="128" height="128" style="width:56px"></canvas><figcaption>Lista · 56 px</figcaption></figure>
+    <figure><canvas id="av3" width="128" height="128" style="width:28px"></canvas><figcaption>Chat · 28 px</figcaption></figure>
+   </div>
+   <p class="note">Busto a 128×128, el doble que el sprite del PNGTuber: ojos más grandes con pestaña y reflejo cian, mechones con brillo en anillo, cuello de volantes sobre encaje negro, lazo y gargantilla con un ojo. El disco de cielo ya está pensado para el recorte circular de Twitch y YouTube.</p>
+  </div></div>
+  <div class="win"><div class="bar">logotipo.png<i>×4</i></div><div class="in">
+   <div class="wordbig gingham"><canvas class="px" id="word" role="img" aria-label="Logotipo con el nombre elegido"></canvas></div>
+   <div class="lab">Sobre la pantalla de inicio</div>
+   <div class="wordscene"><canvas class="px" id="wsBg" width="320" height="180"></canvas><canvas class="px" id="wsWord" aria-hidden="true"></canvas></div>
+   <div class="lab">Monograma: marca de agua, favicon, insignia</div>
+   <div class="monos"><canvas class="px" id="mono" width="48" height="48" style="width:144px" role="img" aria-label="Monograma con la inicial"></canvas><canvas class="px" id="mono2" width="48" height="48" style="width:48px" aria-hidden="true"></canvas></div>
+   <p class="note">Letras de Pixelify Sans pasadas a píxel duro, con relleno en degradado aurora, sombra violeta en escalón y contorno tinta. Encima va el tercer ojo, a los lados dos alitas que se mecen y alrededor tres destellos. El monograma usa la inicial sobre el mismo cielo del retrato.</p>
+  </div></div>
+ </div>
+ <div class="win" style="margin-top:28px"><div class="bar">medidas.txt</div><div class="in"><table class="stack"><thead><tr><th>Pieza</th><th>Lienzo</th><th>Exportar</th></tr></thead><tbody>
+  <tr><td data-l="Pieza">Foto de perfil</td><td data-l="Lienzo">128×128</td><td data-l="Exportar">×8 = 1024 px (Twitch pide 256 mínimo; YouTube, 800)</td></tr>
+  <tr><td data-l="Pieza">Logotipo</td><td data-l="Lienzo">tamaño del nombre, unos 130×50</td><td data-l="Exportar">×4 a ×8, PNG transparente</td></tr>
+  <tr><td data-l="Pieza">Monograma</td><td data-l="Lienzo">48×48</td><td data-l="Exportar">×4 = 192 px para la marca de agua (YouTube pide 150); ×1 y ×2 para favicon</td></tr>
+ </tbody></table><p class="note">Exporta siempre con vecino más próximo, sin suavizar.</p></div></div>
+</div></section>
+
+<section class="band gingham" id="montaje"><div class="wrap">
  <h2>Cómo montarlo</h2>
  <div class="g2">
   <div class="win"><div class="bar">personaje.txt</div><div class="in"><ol class="steps">
@@ -525,6 +573,160 @@ function anim(ctx,v,ex,f){if(ex==='game')return;const C=SP[v];
    if(y>124&&y<140&&x>100&&x<220){ctx.globalAlpha=.35;px(x,280-y,'#F0FF9A');ctx.globalAlpha=1}})}
 }
 
+/* ---------- retrato 128 ---------- */
+function buildPortrait(ek,f,blink){
+ const N=128,g=Array.from({length:N},()=>Array(N).fill(null));
+ const S=(x,y,c)=>{x=Math.floor(x);y=Math.floor(y);if(x>=0&&x<N&&y>=0&&y<N)g[y][x]=typeof c==='string'?{c,o:OUT}:c};
+ const T=(m,b,x,y)=>{const t=b+(bay(x,y)-.5)*(m==='skin'?.06:.12),R=RP[m];let i=t<.14?0:t<.3?1:t<.47?2:t<.64?3:t<.82?4:5;if(m==='skin')i=Math.max(1,i);return{c:R[i],o:OC[m],r:RIM[m],m}};
+ const lt=(u,v,r)=>.5+.38*-u+.32*-v+.25*(Math.sqrt(Math.max(0,1-r))-.5);
+ const E=(cx,cy,rx,ry,fn)=>{const R=Math.max(rx,ry)+1;for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry,r=u*u+v*v;if(r<=1){const c=fn(x,y,u,v,r);if(c)S(x,y,c)}}};
+ const W=(x0,y0,x1,y1,wid,fn)=>{const L=Math.hypot(x1-x0,y1-y0)/2,a=Math.atan2(y1-y0,x1-x0),ca=Math.cos(a),sa=Math.sin(a),cx=(x0+x1)/2,cy=(y0+y1)/2,R=L+wid+1;
+  for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const dx=x+.5-cx,dy=y+.5-cy,p=dx*ca+dy*sa,q=-dx*sa+dy*ca,u=p/L,we=wid*(.35+.65*Math.pow(Math.max(0,(u+1)/2),.7)),v=q/we,r=u*u+v*v;if(r<=1){const c=fn(x,y,u,v,r,p+L,q);if(c)S(x,y,c)}}};
+ const ink=(x,y)=>({c:bay(x,y)>.75?'#3A3740':OUT,o:OUT,r:'#5E6A80',m:'ink'});
+ const vein=(pl,q,step)=>{const D=Math.hypot(pl,q),ph=Math.atan2(q,pl);if(D<5)return false;for(let k=-4;k<=4;k++)if(Math.abs(D*Math.sin(ph-k*step))<.55)return true;return false};
+ const fl=f%8===4?.9:1;
+ // ala superior
+ W(42,58,6,10,21*fl,(x,y,u,v,r,pl,q)=>{const th=Math.atan2(v,u);
+  if(r>.64){if(r>.71&&r<.88&&Math.floor((th+3.2)*4.4)%2===0)return T('wing',.95,x,y);return ink(x,y)}
+  if(vein(pl,q,.12))return{c:'#3A3740',o:OUT,m:'ink'};
+  if(u<-.25&&bay(x,y)>.62+u*.5)return{c:(x+y)&1?'#E8D8FF':'#D8FBF6',o:OUT,r:'#FFFFFF',m:'wing'};
+  if((x*7+y*13)%43===0)return{c:'#F59AC0',o:OUT,m:'wing'};
+  return T('wing',.28+.45*(u+1)/2-.2*v,x,y)});
+ E(20,29,4.6,4.6,(x,y,u,v,r)=>({c:r>.62?(v<0?'#C9A8FF':'#A77BFF'):r>.22?(v<0?'#B8FFF6':'#6FF3E3'):'#2A0F4A',o:OUT,m:'wing'}));S(18,27,'#FFFFFF');
+ // ala inferior y cola
+ W(43,65,14,104,14*fl,(x,y,u,v,r,pl,q)=>{
+  if(r>.68){if(r>.74&&r<.9&&(x+y)%4===0)return T('wing',.9,x,y);return ink(x,y)}
+  if(vein(pl,q,.2))return{c:'#3A3740',o:OUT,m:'ink'};
+  return T('wing',.22+.4*(u+1)/2-.15*v,x,y)});
+ E(23,94,2.8,2.8,(x,y,u,v,r)=>({c:r>.4?'#F59AC0':'#2A0F4A',o:OUT,m:'wing'}));S(22,93,'#FFFFFF');
+ for(let t=0;t<=1;t+=.06){const x=Math.round(16-7*t),y=Math.round(104+16*t);S(x,y,ink(x,y));S(x+1,y,{c:'#3A3740',o:OUT,m:'ink'})}
+ S(8,120,'#F4F1EA');S(9,121,OUT);
+ // espejo con sombra
+ for(let y=0;y<N;y++)for(let x=0;x<64;x++){const p=g[y][x];if(!p)continue;let c=p.c;if(p.m==='wing'){const R=RP.wing,i=R.indexOf(c);if(i>1)c=R[i-1]}g[y][N-1-x]={...p,c}}
+ // cuerpo: blusa, chaleco en V, mangas a cuadros
+ E(64,137,56,39,(x,y,u,v,r)=>{const ax=Math.abs(x+.5-64),b=lt(u*1.2,v,r);
+  if(ax>37){if(ax<38.3)return{c:OUT,o:OUT,m:'ink'};return T(((x>>2)+(y>>2))&1?'white':'grey',b+.2,x,y)}
+  const vo=Math.max(0,(127-y)*.62);
+  if(ax<vo){if(ax<.9&&y%6===0)return{c:'#3A3740',o:OUT,m:'ink'};if(ax>3.4&&ax<4.4&&y%2)return T('white',b-.3,x,y);return T('white',b-.02,x,y)}
+  if(ax<vo+2)return(y%2)?T('white',.95,x,y):{c:OUT,o:OUT,m:'ink'};
+  if(ax>32)return T('grey',b-.32,x,y);
+  return T('grey',b+.06-(ax<vo+5?.12:0),x,y)});
+ // cuello
+ for(let y=84;y<=100;y++)for(let x=56;x<=71;x++){const b=y<90?.16:x>=68?.34:x<=57?.5:.62;S(x,y,{...T('skin',b,x,y),m:'skin'})}
+ for(let x=56;x<=71;x++){S(x,92,{c:OUT,o:OUT,m:'ink'});S(x,93,{c:x%2?'#24212A':OUT,o:OUT,m:'ink'})}
+ S(63,94,'#A77BFF');S(64,94,'#5B3FA8');S(63,95,'#6FF3E3');S(64,95,'#24A8B8');S(63,96,'#B8FFF6');
+ // cuello de volantes: capa de encaje negro y capa blanca
+ [[51,104],[77,104]].forEach(([cx,cy],k)=>{E(cx,cy+1.5,16,9,(x,y,u,v,r)=>r>.8&&(x+y)%2?{c:'#3A3740',o:OUT,m:'ink'}:{c:OUT,o:OUT,m:'ink'});
+  E(cx,cy,13.5,7.2,(x,y,u,v,r)=>{const th=Math.atan2(v,u);if(r>.74&&v>-.3)return Math.floor((th+3.2)*5)%2?T('white',.98,x,y):{c:OUT,o:OUT,m:'ink'};
+   if(r>.5&&r<.58)return T('white',.35,x,y);return T('white',lt(u,v,r)+(k?.05:.25),x,y)})});
+ // lazo negro
+ E(58,100,5,3,(x,y,u,v,r)=>({...ink(x,y),c:r<.35&&u<0?'#3A3740':bay(x,y)>.8?'#3A3740':OUT}));E(70,100,5,3,(x,y,u,v,r)=>({...ink(x,y),c:r<.35&&u>0?'#24212A':OUT}));
+ E(64,100,2.2,2.4,(x,y)=>({c:'#3A3740',o:OUT,m:'ink'}));
+ for(let t=0;t<=1;t+=.1){S(62-4*t,102+8*t,OUT);S(61-4*t,102+8*t,'#24212A');S(66+4*t,102+8*t,OUT);S(67+4*t,102+8*t,OUT)}
+ // cabeza
+ for(let y=30;y<=92;y++)for(let x=36;x<=92;x++){const v=(y+.5-60)/28,rx=23.5*(v>0?1-.36*v*v:1),u=(x+.5-64)/rx,r=u*u+v*v;if(r<=1)S(x,y,{...T('skin',lt(u,v,r)+.08,x,y),m:'skin'})}
+ // pelo pixie
+ const jg=[0,2,1,3,1,0,2,1];
+ const hl=x=>{const dx=Math.abs(x+.5-64),j=jg[(x>>1)&7];return dx<12?37+j:dx<19?40+j+((dx-12)>>1):dx<23?60:56};
+ for(let y=12;y<=70;y++)for(let x=30;x<=98;x++){const u=(x+.5-64)/27,v=(y+.5-50)/24,r=u*u+v*v,th=Math.atan2(v,u);
+  const tuft=v<0?.26*Math.max(0,Math.sin(th*11+1.3))+.1*Math.max(0,Math.sin(th*23)):0;
+  if(r>1+tuft||y>hl(x))continue;
+  let b=lt(u,v,Math.min(r,1))*.6-.02;const sth=Math.atan2(y-22,x-66),strand=((sth*30+((x+y)&3)*.3)|0)%3===0;
+  if(strand)b-=.1;const d=Math.hypot(x-60,(y-36)*1.25);if(d>11&&d<14&&!strand&&u<.45)b+=.36;
+  if(r>1)b-=.05;if(y>hl(x)-2&&Math.abs(x-64)<19)b-=.12;S(x,y,T('hair',b,x,y))}
+ [[52,40],[52,41],[53,42],[58,41],[59,42],[59,43],[60,44],[70,41],[71,42],[76,43],[77,44],[44,46],[44,47],[45,48],[84,46],[83,47],[83,48]].forEach(([x,y],i)=>S(x,y,T('hair',i%3?.32:.2,x,y)));
+ for(let x=40;x<=88;x++)for(let k=1;k<=2;k++){const y=hl(x)+k,p=g[y]?.[x];if(p?.m==='skin'){const R=RP.skin,i=R.indexOf(p.c);g[y][x]={...p,c:R[Math.max(1,i-k)]}}}
+ // brotes de ala en lugar de orejas
+ [[40,58,'#FFFFFF'],[41,58,'#F4F1EA'],[39,59,'#F4F1EA'],[40,59,'#C9C6CF'],[41,59,'#E6E2DC'],[39,60,'#E6E2DC'],[40,60,'#3A3740'],[41,60,'#C9C6CF'],[40,61,'#C9C6CF'],[41,61,'#8C8994'],[40,62,'#8C8994']].forEach(([x,y,c])=>{S(x,y,{c,o:OUT,m:'wing'});S(N-1-x,y,{c:RP.wing[Math.max(1,RP.wing.indexOf(c)-1)]||c,o:OUT,m:'wing'})});
+ // cejas
+ [53,75].forEach((cx,k)=>{for(let x=-5;x<=4;x++){const X=k?cx-x:cx+x,y=55-(Math.abs(x)<3?1:0);S(X,y,T('hair',x<-2?.55:.4,X,y))}});
+ // ojos
+ [[53,0],[75,1]].forEach(([cx,k])=>{const o=k?1:-1,cy=64;
+  if(blink){for(let x=-6;x<=6;x++)S(cx+x,cy+Math.round(1.4*(1-(x/6)**2)),OUT);S(cx+o*7,cy-1,OUT);return}
+  for(let x=-6;x<=6;x++){const t=x/6,top=Math.round(cy-3.6+2.4*t*t),bot=Math.round(cy+3.4-1.8*t*t);
+   for(let y=top+1;y<bot;y++){const dx=x,dy=y-(cy+.3),ir=Math.hypot(dx,dy*1.05);let c;
+    if(ir<4){c=ir<1.6?'#0A0608':dy<-1.5?'#1E120C':dy<.5?'#3A2418':dy<2?'#5A3A28':'#7A543A'}else c=y===top+1?'#C9C6CF':'#F4F1EA';S(cx+x,y,c)}
+   S(cx+x,top,OUT);if(Math.abs(x)<=4)S(cx+x,top-1,OUT);if(Math.abs(x)<=4)S(cx+x,bot,'#B86F5E');else S(cx+x,bot,OUT)}
+  S(cx+o*7,cy-3,OUT);S(cx+o*8,cy-4,OUT);S(cx+o*7,cy-2,OUT);
+  S(cx-2,cy-2,'#FFFFFF');S(cx-1,cy-2,'#FFFFFF');S(cx-2,cy-1,'#FFFFFF');S(cx+2,cy+2,'#6FF3E3')});
+ // nariz, boca, rubor
+ S(63,68,'#FFE9D6');S(63,69,'#FFE9D6');S(66,71,'#D9927A');S(65,72,'#D9927A');S(64,73,'#B86F5E');S(63,73,'#D9927A');
+ S(60,78,'#9C4A4A');S(68,78,'#9C4A4A');for(let x=61;x<=67;x++)S(x,79,x===64?'#B5605E':'#9C4A4A');for(let x=62;x<=66;x++)S(x,80,'#E59A92');S(64,81,'#EDB496');
+ [[50,72,'#F7B9CF'],[78,72,'#EBA0B8']].forEach(([cx,cy,c])=>E(cx,cy,5,2.2,(x,y)=>bay(x,y)>.5?{c,o:OUT,m:'skin'}:0));
+ // tercer ojo
+ const P=EYES[ek],ic=P.cyc?[0,1,2].map(i=>P.cyc[(f+i)%5]):P.i;
+ E(64,46,7.4,4.6,(x,y,u,v,r)=>r>.7?{c:P.r[2],o:OUT}:0);
+ E(64,46,6.2,3.6,(x,y,u,v,r)=>{if(r>.6)return{c:v<0?P.r[0]:P.r[1],o:OUT};if(Math.abs(u)<.14&&Math.abs(v)<.75)return{c:P.p,o:OUT};return{c:v<-.25?ic[0]:v<.3?ic[1]:ic[2],o:OUT}});
+ S(61,45,P.g);S(62,45,P.g);
+ // luz de borde
+ for(let y=0;y<N;y++)for(let x=65;x<N-1;x++){const p=g[y][x];if(p&&p.r&&!g[y][x+1])g[y][x]={...p,c:p.r}}
+ const o=g.map(r=>r.map(p=>p&&p.c));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(g[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const p=g[y+b]?.[x+a];if(p){o[y][x]=p.o||OUT;break}}}
+ // destellos del tercer ojo sobre la piel
+ const gl=[[64,40],[64,39],[56,46],[72,46],[57,45],[71,45]];if(f%2)gl.push([64,37],[64,38],[54,46],[74,46]);gl.forEach(([x,y])=>{if(o[y][x])o[y][x]=P.g});
+ return o}
+
+const ptCache=new Map(),SKY=['#0C0828','#1E1648','#2B1F5C','#3D2F80','#5A4AA0','#8A6CD0','#C9A8FF'];
+function portrait(ek,f,blink){const ph=EYES[ek].cyc?f%10:f%8,key=[ek,ph,+blink].join();let im=ptCache.get(key);if(im)return im;
+ const g=buildPortrait(ek,ph,blink);im=new ImageData(128,128);const d=im.data,R=rng(11);
+ const put=(x,y,h)=>{const[r,gg,b]=rgb(h),i=(y*128+x)*4;d[i]=r;d[i+1]=gg;d[i+2]=b;d[i+3]=255};
+ for(let y=0;y<128;y++)for(let x=0;x<128;x++){const dd=Math.hypot(x+.5-64,y+.5-64);if(dd>63.6)continue;
+  if(dd>61.4){put(x,y,'#141216');continue}if(dd>60.3){put(x,y,'#6FF3E3');continue}
+  const a=Math.atan2(y+.5-46,x+.5-64);let t=(1-dd/62)*6+(bay(x,y)-.5)*.9;
+  if(dd>48&&((a*8/Math.PI+40)|0)%2===0)t+=.7;
+  let c=SKY[Math.max(0,Math.min(6,Math.floor(t)))];
+  if(Math.abs(dd-42)<.8&&bay(x,y)>.35)c='#E8FFF9';if(Math.abs(dd-45.5)<.6&&((a*12+40)|0)%2)c='#6FF3E3';put(x,y,c)}
+ for(let k=0;k<40;k++){const x=R()*128|0,y=R()*128|0;if(Math.hypot(x-64,y-64)<58&&Math.hypot(x-64,y-64)>30)put(x,y,R()<.25?'#FFE680':'#F4F1EA')}
+ [[18,40],[108,30],[100,96],[26,104],[64,10]].forEach(([x,y],i)=>{const s=(ph+i*3)%8<4?2:1;for(let k=-s;k<=s;k++){put(x+k,y,'#E8FFF9');put(x,y+k,'#E8FFF9')}put(x,y,'#FFFFFF')});
+ for(let y=0;y<128;y++)for(let x=0;x<128;x++){const c=g[y][x];if(c&&Math.hypot(x+.5-64,y+.5-64)<=60.3)put(x,y,c)}
+ ptCache.set(key,im);return im}
+
+/* ---------- logotipo ---------- */
+const NAMES=[
+ ['Alúcida','a-LÚ-ci-da','ala + lúcida','Lucidez con alas: pensar claro sin dejar de soñar. Suena a “alucinar”, a propósito.'],
+ ['Ocelia','o-CÉ-lia','ocelo','El ocelo es el “ojo” pintado en las alas de una mariposa: tercer ojo y alas en una sola palabra.'],
+ ['Vislú','vis-LÚ','vislumbrar','El instante en que algo se entiende. Corto, fácil de recordar y bueno para tu @.'],
+ ['Imaga','i-MÁ-ga','imago','La mariposa adulta, y en Jung la imagen interior. Biología y psique a la vez.'],
+ ['Sinapsia','si-NAP-sia','sinapsis + -ia','Neurociencia con sonido de hada: el punto donde una idea salta a otra.'],
+ ['Nímbea','NÍM-bea','nimbo + ninfea','Nimbo es el halo; ninfea, el nenúfar. Aura y loto.'],
+ ['Mirelua','mi-re-LÚ-a','mirar + lúa','Lúa es luna en gallego y portugués: la que mira de noche.'],
+ ['Noesia','no-É-sia','noesis','En griego, el acto de comprender. Serena y un poco misteriosa.']];
+let idName='Alúcida',idEye='aurora';
+const OUTL='#141216',WR=['#FFFFFF','#E8FFF9','#B8FFF6','#6FF3E3','#A77BFF','#7A55D8'];
+const wCache=new Map();
+function glyphMask(txt,fs){const c=document.createElement('canvas'),x=c.getContext('2d');x.font=`700 ${fs}px "Pixelify Sans",monospace`;
+ const tw=Math.ceil(x.measureText(txt).width),W=tw+6,H=Math.ceil(fs*1.5);c.width=W;c.height=H;x.font=`700 ${fs}px "Pixelify Sans",monospace`;x.fillText(txt,2,Math.round(fs*1.1));
+ const a=x.getImageData(0,0,W,H).data,m=[];let t=H,b=0,l=W,r=0;for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(a[(y*W+X)*4+3]>120){m.push([X,y]);t=Math.min(t,y);b=Math.max(b,y);l=Math.min(l,X);r=Math.max(r,X)}
+ return{m:m.map(([X,y])=>[X-l,y-t]),w:r-l+1,h:b-t+1}}
+function wordBase(txt,fs){const k=txt+'|'+fs;if(wCache.has(k))return wCache.get(k);
+ const G=glyphMask(txt,fs),W=G.w+30,H=G.h+18,ox=15,oy=11,set=new Set(G.m.map(([x,y])=>(x+ox)+','+(y+oy)));
+ const M=(x,y)=>set.has(x+','+y),grid=Array.from({length:H},()=>Array(W).fill(null));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(M(x,y)){const k=(y-oy)/Math.max(1,G.h-1);let i=Math.floor(k*5.2+(bay(x,y)-.5)*.9);i=Math.max(0,Math.min(5,i));
+   if(!M(x,y-1))i=0;else if(!M(x,y+1))i=5;grid[y][x]=WR[i]}
+  else if(M(x-1,y-1))grid[y][x]='#5B3FA8';else if(M(x-2,y-2)||M(x-1,y-2))grid[y][x]='#2A0F4A'}
+ const o=grid.map(r=>r.slice());
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(grid[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])if(grid[y+b]?.[x+a]){o[y][x]=OUTL;break}}
+ const res={o,W,H,ox,oy,gw:G.w,gh:G.h};wCache.set(k,res);return res}
+const WING=['.###.....','#wwg#....','#wcvg#...','#wvwgg#..','.#wggg##.','..##gg#g#','.#wg##gg#','#wwg#.##.','.###.....'];
+const TEYE=['..###..','.#rrr#.','#r1p2r#','.#r3r#.','..###..'];
+function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H=B.H+(mono?0:4);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const c=cv.getContext('2d');c.clearRect(0,0,W,H);const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
+ const X0=mono?0:12,Y0=mono?0:4;B.o.forEach((r,y)=>r.forEach((h,x)=>h&&px(x+X0,y+Y0,h)));
+ const P=EYES[idEye],ic=P.cyc?[0,1,2].map(i=>P.cyc[(f+i)%5]):P.i,cm={'#':OUTL,w:'#F4F1EA',g:'#C9C6CF',c:'#6FF3E3',v:'#A77BFF',r:P.r[1],p:P.p,1:ic[0],2:ic[1],3:ic[2]};
+ const spr=(S,x0,y0,flip)=>S.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')px(flip?x0+row.length-1-x:x0+x,y0+y,cm[ch])}));
+ if(!mono){const bob=f%8<4?0:1,wy=Y0+B.oy+Math.round(B.gh/2)-5+bob;spr(WING,X0+B.ox-12,wy,false);spr(WING,X0+B.ox+B.gw+3,wy,true)}
+ spr(TEYE,X0+B.ox+Math.round(B.gw/2)-3,Y0+B.oy-8,false);
+ if(mono)return;const sp=[[X0+B.ox+B.gw-3,Y0+B.oy-4],[X0+B.ox+4,Y0+B.oy+B.gh+3],[X0+B.ox+Math.round(B.gw*.7),Y0+B.oy+B.gh+4]];
+ sp.forEach(([x,y],i)=>{const s=(f+i*3)%8<3?2:(f+i*3)%8<6?1:0;if(!s)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')})}
+function drawMono(cv,txt,f){const L=[...txt][0]||'?',c=cv.getContext('2d'),N=48;c.clearRect(0,0,N,N);const R=rng(5);
+ const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=Math.hypot(x+.5-24,y+.5-24);if(d>23.6)continue;if(d>22.2){px(x,y,'#141216');continue}if(d>21.2){px(x,y,'#6FF3E3');continue}
+  let t=(1-d/22)*5+(bay(x,y)-.5)*.9;px(x,y,SKY[Math.max(0,Math.min(5,Math.floor(t)))])}
+ for(let k=0;k<14;k++){const x=R()*48|0,y=R()*48|0;if(Math.hypot(x-24,y-24)<19)px(x,y,'#F4F1EA')}
+ const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);c.drawImage(tmp,Math.round(24-tmp.width/2)+1,Math.round(24-tmp.height/2)+2)}
+
 /* ---------- registro y bucle ---------- */
 const state={exp:'calma',eye:'aurora',talk:false};
 const sprites=[],scenes=[];
@@ -609,6 +811,22 @@ btns($('themeBtns'),Object.entries(TH).map(([k,t])=>[k,t.n]),'neuro',setTheme);
 setTheme('neuro');
 const thumb={exp:'revela',eye:'opalo'};regS($('thumbChar'),thumb);
 
+/* identidad */
+const ptCv=$('portrait'),avs=['av1','av2','av3'].map($),wordCv=$('word'),wsWord=$('wsWord'),monoCv=$('mono'),mono2=$('mono2');
+const idSc=regB($('wsBg'),'dawn','');let idVis=true;new IntersectionObserver(es=>es.forEach(e=>idVis=e.isIntersecting)).observe($('identidad'));
+btns($('ptEye'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'aurora',k=>{idEye=k;drawId(f,false,true)});
+$('names').innerHTML=NAMES.map(([n,pr,r,d])=>`<button data-n="${n}" aria-pressed="${n===idName}"><b>${n}</b><em>${pr} · de ${r}</em>${d}</button>`).join('');
+const setName=n=>{idName=n.trim()||'Alúcida';$('names').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===idName));drawId(f,false,true)};
+$('names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nameIn').value=b.dataset.n;setName(b.dataset.n)});
+$('nameIn').addEventListener('input',e=>setName(e.target.value));
+function drawId(af,bl,force){if(!idVis&&!force)return;
+ const c=ptCv.getContext('2d');c.putImageData(portrait(idEye,af,bl),0,0);
+ avs.forEach(a=>{const x=a.getContext('2d');x.imageSmoothingEnabled=true;x.clearRect(0,0,128,128);x.drawImage(ptCv,0,0)});
+ drawWord(wordCv,idName,24,af);wordCv.style.width=Math.min(wordCv.width*4,560)+'px';
+ drawWord(wsWord,idName,24,af);wsWord.style.width=(wsWord.width/320*100)+'%';
+ drawMono(monoCv,idName,af);const m2=mono2.getContext('2d');m2.clearRect(0,0,48,48);m2.drawImage(monoCv,0,0)}
+document.fonts?.load('700 24px "Pixelify Sans"').then(()=>{wCache.clear();drawId(f,false,true)});
+
 /* bucle */
 let f=0,blinkAt=14;
 function tick(){f++;const bl=f===blinkAt||f===blinkAt+1;if(f>blinkAt+1)blinkAt=f+14+Math.floor(Math.random()*16);
@@ -616,6 +834,7 @@ function tick(){f++;const bl=f===blinkAt||f===blinkAt+1;if(f>blinkAt+1)blinkAt=f
  for(const s of sprites){if(!s.vis&&f>1)continue;const st=s.st,tk=st.talk&&(af%4<2);const im=sprite(st.exp,st.eye||state.eye,af,bl&&st.exp!=='trance',tk);s.ctx.clearRect(0,0,64,64);s.ctx.putImageData(im,0,!reduce&&f%8>3?1:0)}
  for(const s of scenes){if(!s.vis&&s.drawn)continue;if(reduce&&s.drawn)continue;s.ctx.putImageData(buildScene(s.v,s.ex),0,0);anim(s.ctx,s.v,s.ex,af);s.drawn=true}
  eyeCv.forEach(cv=>drawEyeOpt(cv,af));
+ drawId(af,bl);
  // directo
  if(f%15===0)pushMsg();if(f%70===35)pushAlert();
  if(moodT>0&&--moodT===0)live.exp='calma';
