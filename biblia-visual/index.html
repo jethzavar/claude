@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Psique · biblia visual</title>
+<title>Psiké · biblia visual</title>
 <meta name="claude:search" content="Biblia visual de un personaje PNGTuber en pixel art con alas de mariposa en lugar de orejas y un tercer ojo, y del mundo new age retro de un canal de video ensayos y streams. Incluye ficha de personaje con sprite iluminado y animado, expresiones, rampas de luz y paleta HEX, fondos en pixel art animados, maqueta de directo en vivo con chat y maqueta de video ensayo con miniatura. Parece un salvapantallas de 2004 en pixel art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <style>
 /* VOICE: director de arte hablando claro; crudo, tierno, un poco místico.
    IDEA: un salvapantallas de 2004 hecho en pixel art; la interfaz es la tela gris de su ropa y el mundo verde se ve por ventanas.
-   PICTURE: Psique a 64×64 con luz de rampas, delante de un valle pixelado con cascada, halos y ojos en el cielo.
+   PICTURE: Psiké a 64×64 con luz de rampas, delante de un valle pixelado con cascada, halos y ojos en el cielo.
    COLOUR and TYPE: hueso/tinta + verdes y cielos Y2K, acento aurora del tercer ojo. Pixelify Sans + Karla + VT323.
    LAYOUT: héroe a sangre; ficha, paleta, mundo, directo en vivo, video ensayo, montaje. */
 :root{color-scheme:light dark;
@@ -153,13 +153,13 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <div class="hgrid wrap">
   <div class="win"><div class="bar">psique.exe — vol. 2<i>_ □ ×</i></div>
    <div class="in">
-    <h1>Psique, la que piensa con alas</h1>
-    <p>Versión 2: sprite a 64×64 con luz de rampas, alas que nacen donde estarían las orejas y un mundo entero en pixel art. Nombre provisional: <b>Psique</b>, que en griego significa a la vez <i>alma</i> y <i>mariposa</i>.</p>
+    <h1>Psiké, la que piensa con alas</h1>
+    <p>Versión 2: sprite a 64×64 con luz de rampas, alas que nacen donde estarían las orejas y un mundo entero en pixel art. Su nombre es <b>Psiké</b>, del griego <i>psykhé</i>, que significa a la vez <i>alma</i> y <i>mariposa</i>.</p>
     <div class="lab">Expresión</div><div class="row" id="expBtns"></div>
     <div class="lab">Tercer ojo</div><div class="row" id="eyeBtns"></div>
     <div class="lab">Boca</div><div class="row"><button id="talkBtn" aria-pressed="false">Hablando</button></div>
    </div></div>
-  <div class="stage"><canvas class="px" id="hero" width="64" height="64" role="img" aria-label="Sprite de Psique en pixel art"></canvas></div>
+  <div class="stage"><canvas class="px" id="hero" width="64" height="64" role="img" aria-label="Sprite de Psiké en pixel art"></canvas></div>
  </div>
 </header>
 
@@ -209,7 +209,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 
 <section class="band gingham" id="mundo"><div class="wrap">
  <h2>El mundo, en pixel art</h2>
- <p>Psique vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, ojos enormes y translúcidos en el cielo, lotos en el lago y destellos de 4 puntas. Todos los fondos se dibujan a <b>320×180 píxeles</b>, que multiplicado por 6 da justo 1920×1080, con cielos en bandas tramadas, como en tus referencias. La cascada, el lago y los destellos están animados.</p>
+ <p>Psiké vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, ojos enormes y translúcidos en el cielo, lotos en el lago y destellos de 4 puntas. Todos los fondos se dibujan a <b>320×180 píxeles</b>, que multiplicado por 6 da justo 1920×1080, con cielos en bandas tramadas, como en tus referencias. La cascada, el lago y los destellos están animados.</p>
  <h3 style="margin-top:26px">Pantallas del stream</h3>
  <p>Pulsa una pantalla para verla en grande, con sus animaciones. El cambio entre pantallas usa la transición “Parpadeo del tercer ojo”.</p>
  <div class="scr zv" style="margin-bottom:26px"><div class="st"><canvas class="px bg" id="zvBg" width="320" height="180" aria-label="Pantalla del stream en grande"></canvas><span class="big" id="zvTxt"></span><canvas class="px mini" id="zvChar" width="64" height="64"></canvas><div class="tr" aria-hidden="true"><i class="lt"></i><i class="lb"></i><canvas class="px te" width="10" height="7" data-k="opalo"></canvas></div></div></div>
@@ -233,7 +233,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 
 <section class="band" id="directo"><div class="wrap">
  <h2>Directo en vivo: charla</h2>
- <p>Así lo vería quien entra al directo: fondo pixelado animado, Psique en el centro, chat como ventana retro a la derecha y alertas abajo a la izquierda. El chat se mueve solo: con una pregunta, Psique pone cara de duda, y con una suscripción, de alegría.</p>
+ <p>Así lo vería quien entra al directo: fondo pixelado animado, Psiké en el centro, chat como ventana retro a la derecha y alertas abajo a la izquierda. El chat se mueve solo: con una pregunta, Psiké pone cara de duda, y con una suscripción, de alegría.</p>
  <div class="scr live" id="live">
   <div class="st">
    <canvas class="px bg scn" width="320" height="180" data-v="day"></canvas>
@@ -243,12 +243,12 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   </div>
   <div class="ol chatbox"><div class="bar">chat.txt</div><div class="msgs" id="msgs"></div></div>
  </div>
- <p class="note">Nombres, mensajes y alertas de ejemplo. En juego no hay marco: la captura va a pantalla completa y Psique se queda pequeña en una esquina (ver “Juego” en el mundo).</p>
+ <p class="note">Nombres, mensajes y alertas de ejemplo. En juego no hay marco: la captura va a pantalla completa y Psiké se queda pequeña en una esquina (ver “Juego” en el mundo).</p>
 </div></section>
 
 <section class="band gingham" id="ensayo"><div class="wrap">
  <h2>Video ensayo para YouTube</h2>
- <p>Encuadre del video: fondo del tema, Psique como narradora en la esquina inferior derecha, tarjeta de concepto a la izquierda, capítulo arriba y subtítulos grandes en VT323. Cambia de tema para ver cómo cambia el mundo.</p>
+ <p>Encuadre del video: fondo del tema, Psiké como narradora en la esquina inferior derecha, tarjeta de concepto a la izquierda, capítulo arriba y subtítulos grandes en VT323. Cambia de tema para ver cómo cambia el mundo.</p>
  <div class="row" id="themeBtns" style="margin-bottom:18px"></div>
  <div class="scr">
   <div class="st">
@@ -261,7 +261,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   </div>
  </div>
  <h3 style="margin-top:34px">Miniatura</h3>
- <p>Misma receta siempre: Psique grande en Revelación con el tercer ojo encendido, 3 o 4 palabras en Pixelify con contorno grueso y una pegatina rosa loto.</p>
+ <p>Misma receta siempre: Psiké grande en Revelación con el tercer ojo encendido, 3 o 4 palabras en Pixelify con contorno grueso y una pegatina rosa loto.</p>
  <div class="scr" style="max-width:720px">
   <div class="st">
    <canvas class="px bg scn" width="320" height="180" data-v="night" data-x="neuro"></canvas>
@@ -275,7 +275,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 
 <section class="band" id="identidad"><div class="wrap">
  <h2>Identidad: nombre, retrato y logotipo</h2>
- <p>Seis variantes de Psique (alma y mariposa en griego) para que el nombre sea tuyo y no el de la diosa. Pulsa una para verla en el logotipo y el monograma, o escribe la tuya.</p>
+ <p>Nombre elegido: <b>Psiké</b>, la palabra griega original escrita a tu manera. La letra <b>Ψ</b> (psi) hace de símbolo en el monograma: parece un loto abierto con el tercer ojo encima. Abajo quedan las otras variantes que valoramos, por si quieres compararlas.</p>
  <div class="names" id="names"></div>
  <label class="lab" for="nameIn" style="display:block">O escribe tu propio nombre</label>
  <input id="nameIn" class="namein" maxlength="14" value="Psiké" autocomplete="off" spellcheck="false">
@@ -295,9 +295,9 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
    <div class="wordbig gingham"><canvas class="px" id="word" role="img" aria-label="Logotipo con el nombre elegido"></canvas></div>
    <div class="lab">Sobre la pantalla de inicio</div>
    <div class="wordscene"><canvas class="px" id="wsBg" width="320" height="180"></canvas><canvas class="px" id="wsWord" aria-hidden="true"></canvas></div>
-   <div class="lab">Monograma: marca de agua, favicon, insignia</div>
+   <div class="lab">Monograma Ψ: marca de agua, favicon, insignia</div>
    <div class="monos"><canvas class="px" id="mono" width="48" height="48" style="width:144px" role="img" aria-label="Monograma con la inicial"></canvas><canvas class="px" id="mono2" width="48" height="48" style="width:48px" aria-hidden="true"></canvas></div>
-   <p class="note">Letras de Pixelify Sans pasadas a píxel duro, con relleno en degradado aurora, sombra violeta en escalón y contorno tinta. Encima va el tercer ojo, a los lados dos alitas que se mecen y alrededor tres destellos. El monograma usa la inicial sobre el mismo fondo del retrato.</p>
+   <p class="note">Letras de Pixelify Sans pasadas a píxel duro, con relleno en degradado aurora, sombra violeta en escalón y contorno tinta. Encima va el tercer ojo, a los lados dos alitas que se mecen y alrededor tres destellos. El monograma usa la Ψ sobre el mismo fondo del retrato.</p>
   </div></div>
  </div>
  <div class="win" style="margin-top:28px"><div class="bar">medidas.txt</div><div class="in"><table class="stack"><thead><tr><th>Pieza</th><th>Lienzo</th><th>Exportar</th></tr></thead><tbody>
@@ -321,9 +321,9 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   <div class="win"><div class="bar">escenas.txt</div><div class="in"><ol class="steps">
    <li><b>Fondos.</b> 320×180 px exportados a ×6 = 1920×1080. Anima solo la cascada, el lago y los destellos (6–8 fps, en bucle de 8 fotogramas).</li>
    <li><b>Escenas OBS.</b> El Claro, Charla, Juego, Laberinto y Lago nocturno.</li>
-   <li><b>Juego, sin marco.</b> Captura a pantalla completa; Psique a unos 300 px en la esquina inferior izquierda, sobre un loto, y las alertas arriba.</li>
-   <li><b>Charla.</b> Psique centrada a unos 840 px de alto, cortada por los hombros en el borde inferior. Chat en un navegador como fuente a la derecha, de 480×1000, fondo tinta al 82% y VT323 a 34 px.</li>
-   <li><b>Video ensayo.</b> Psique a unos 620 px abajo a la derecha, tarjeta de concepto de 690 px de ancho, subtítulos VT323 a 50 px sobre caja tinta y capítulo arriba a la izquierda.</li>
+   <li><b>Juego, sin marco.</b> Captura a pantalla completa; Psiké a unos 300 px en la esquina inferior izquierda, sobre un loto, y las alertas arriba.</li>
+   <li><b>Charla.</b> Psiké centrada a unos 840 px de alto, cortada por los hombros en el borde inferior. Chat en un navegador como fuente a la derecha, de 480×1000, fondo tinta al 82% y VT323 a 34 px.</li>
+   <li><b>Video ensayo.</b> Psiké a unos 620 px abajo a la derecha, tarjeta de concepto de 690 px de ancho, subtítulos VT323 a 50 px sobre caja tinta y capítulo arriba a la izquierda.</li>
    <li><b>Capa cruda.</b> Ruido VHS en modo Pantalla al 6–10% por encima de todo.</li>
   </ol>
   <p class="note">Tipografías de Google Fonts: Pixelify Sans (interfaz), VT323 (chat y subtítulos), Karla (texto largo). Para guardar un fondo de esta página: clic derecho sobre él y “Guardar imagen”.</p></div></div>
@@ -614,7 +614,7 @@ function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H
  spr(TEYE,X0+B.ox+Math.round(B.gw/2)-3,Y0+B.oy-8,false);
  if(mono)return;const sp=[[X0+B.ox+B.gw-3,Y0+B.oy-4],[X0+B.ox+4,Y0+B.oy+B.gh+3],[X0+B.ox+Math.round(B.gw*.7),Y0+B.oy+B.gh+4]];
  sp.forEach(([x,y],i)=>{const s=(f+i*3)%8<3?2:(f+i*3)%8<6?1:0;if(!s)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')})}
-function drawMono(cv,txt,f){const L=[...txt][0]||'?',c=cv.getContext('2d');c.clearRect(0,0,48,48);c.drawImage(ptSc.canvas,-(PT_X+8),-(PT_Y+4));
+function drawMono(cv,txt,f){const L=/^(ps|ψ)/i.test(txt)?'Ψ':[...txt][0]||'?',c=cv.getContext('2d');c.clearRect(0,0,48,48);c.drawImage(ptSc.canvas,-(PT_X+8),-(PT_Y+4));
  const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);c.drawImage(tmp,Math.round(24-tmp.width/2)+1,Math.round(24-tmp.height/2)+2)}
 
 /* ---------- registro y bucle ---------- */
@@ -654,8 +654,8 @@ let tt;$('pals').addEventListener('click',async e=>{const b=e.target.closest('.s
  const t=$('toast');t.textContent=ok?`${b.dataset.h} copiado`:`${b.dataset.h} (cópialo a mano)`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)});
 
 const ZONES=[['dawn','start','El Claro','Empezando pronto','Amanecer rosa: una bandada de pajaritos, mariposas y un conejo que cruza saltando. Las letras rebotan.','EMPEZANDO PRONTO',''],
- ['day','','Charla','Directo principal','Psique delante de la cascada y el chat a la derecha. Es la maqueta de la sección Directo.','','calma'],
- ['','game','Juego','Sin marco','La captura del juego ocupa toda la pantalla. Psique pequeña en la esquina; nada más alrededor.','','alegria'],
+ ['day','','Charla','Directo principal','Psiké delante de la cascada y el chat a la derecha. Es la maqueta de la sección Directo.','','calma'],
+ ['','game','Juego','Sin marco','La captura del juego ocupa toda la pantalla. Psiké pequeña en la esquina; nada más alrededor.','','alegria'],
  ['dawn','brb','El Laberinto','Vuelvo enseguida','Dos hadas cargan una flor gigante donde duerme una mariquita, soltando zetas. Una de las hadas ya no puede más.','VUELVO ENSEGUIDA',''],
  ['night','end','Lago de lotos','Final del directo','Luna, luciérnagas que se reflejan en el lago, murciélagos, una rana que croa en su hoja, un búho que parpadea y estrellas fugaces.','GRACIAS POR VENIR','']];
 const letters=t=>[...t].map((c,i)=>c===' '?' ':`<span style="--i:${i}">${c}</span>`).join('');
