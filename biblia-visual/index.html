@@ -448,14 +448,15 @@ function anim(ctx,v,ex,f){if(ex==='game')return;const C=SP[v];
  const px=(x,y,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),1,1)};
  const pts=(x,y,arr,c)=>{ctx.fillStyle=c;for(const[a,b]of arr)ctx.fillRect(Math.round(x)+a,Math.round(y)+b,1,1)};
  // ojos del cielo: parpadean y miran alrededor
+ const CABR=[[24,26,78,58],[124,14,76,60],[222,30,78,58]],inW=(x,y)=>ex==='cab'&&CABR.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
  [[100,34,0],[220,34,1]].forEach(([e0,ey,k])=>{const ph=(f+k)%47,lid=ph<4?[.55,0,0,.55][ph]:1;
   const ix=Math.round(Math.sin(f/23)*4),iy=Math.round(Math.cos(f/31)*1.2);
   for(let y=-8;y<=8;y++)for(let x=-19;x<=19;x++){
-   if(lid===0){if(y===0&&Math.abs(x)<18){ctx.globalAlpha=C.eye+.25;px(e0+x,ey+1,'#FFFFFF')}continue}
+   if(lid===0){if(y===0&&Math.abs(x)<18&&!inW(e0+x,ey+1)){ctx.globalAlpha=C.eye+.25;px(e0+x,ey+1,'#FFFFFF')}continue}
    const w=7*(1-(x/19)**2)*lid;if(Math.abs(y)>w)continue;
-   ctx.globalAlpha=Math.abs(y)>w-1?C.eye+.25:C.eye;px(e0+x,ey+y,'#FFFFFF');
+   if(inW(e0+x,ey+y))continue;ctx.globalAlpha=Math.abs(y)>w-1?C.eye+.25:C.eye;px(e0+x,ey+y,'#FFFFFF');
    const dd=Math.hypot(x-ix,y-iy);if(dd<6){ctx.globalAlpha=.45;px(e0+x,ey+y,C.sky[0])}if(dd<2.6){ctx.globalAlpha=.5;px(e0+x,ey+y,OUT)}}
-  if(lid===1){ctx.globalAlpha=.75;pts(e0+ix,ey+iy,[[-2,-3],[-1,-3],[-2,-2]],'#FFFFFF')}ctx.globalAlpha=1});
+  if(lid===1&&!inW(e0+ix,ey+iy)){ctx.globalAlpha=.75;pts(e0+ix,ey+iy,[[-2,-3],[-1,-3],[-2,-2]],'#FFFFFF')}ctx.globalAlpha=1});
  // cascada
  ctx.fillStyle='#FFFFFF';
  for(let y=WS;y<=142;y++)for(let x=158;x<=160;x++)if((((y-f*2+x*5)%7)+7)%7<2)ctx.fillRect(x,y,1,1);
@@ -477,10 +478,11 @@ function anim(ctx,v,ex,f){if(ex==='game')return;const C=SP[v];
   pts(X,Y,[[0,5],[0,6],[0,7],[1,8],[1,9],[0,10],[1,6],[2,5]],'#2F8F4E');
   [[-7,7],[-9,9],[-9,9],[-8,8],[-6,6]].forEach(([a,b],dy)=>{for(let x=a;x<=b;x++)px(X+x,Y+dy+(x>0?Math.round(sag*x/9):0),x===a||x===b?'#D9709A':dy<2?'#F7B6D2':'#F59AC0')});
   pts(X,Y,[[-8,-1],[-4,-2],[-4,-1],[0,-1],[4,-2],[4,-1]],'#F7B6D2');pts(X,Y+sag,[[8,-1]],'#F7B6D2');px(X,Y+1,'#FFE680');
-  const sy=Y-1,wo=(f>>2)&1;
-  pts(X,sy,[[-2,-4-wo],[-3,-5-wo],[-3,-4-wo],[-3,-6-wo],[3,-4-wo],[4,-5-wo],[4,-4-wo],[4,-6-wo]],'#F4F1EA');pts(X,sy,[[-4,-7-wo],[5,-7-wo]],OUT);
-  pts(X,sy,[[-1,-4],[0,-4],[1,-4],[2,-4],[-1,-3],[0,-3],[1,-3],[2,-3],[0,-5],[1,-5],[-1,-2],[0,-2],[1,-2],[2,-2],[2,-5]],'#1E1829');
-  pts(X,sy,[[-1,-1],[0,-1],[1,-1],[2,-1],[-1,0],[0,0],[1,0],[2,0]],'#8C8994');pts(X,sy,[[0,-1],[1,-1]],'#F4F1EA');
+  const br=(f>>3)&1;
+  pts(X,Y,[[-1,-3-br],[0,-3-br],[1,-3-br],[-2,-2],[-1,-2],[0,-2],[1,-2],[2,-2],[-2,-1],[-1,-1],[1,-1],[2,-1]],'#E8484A');
+  pts(X,Y,[[0,-2],[0,-1],[-1,-2],[2,-1],[-3,-1],[-3,0],[-4,-1]],'#141216');pts(X,Y,[[-1,-3-br]],'#FF9A9A');pts(X,Y,[[1,-2]],'#B8282E');
+  pts(X,Y,[[-5,-2],[-4,-3]],'#141216');
+  [0,12].forEach(o=>{const zp=(f+o)%24;ctx.globalAlpha=Math.max(0,1-zp/24);pts(X+2+zp/6,Y-6-zp/3,o?[[0,0],[1,0],[1,1],[0,2],[1,2]]:[[0,0],[1,0],[2,0],[1,1],[0,2],[1,2],[2,2]],'#FFFFFF');ctx.globalAlpha=1});
   [[-1,0],[1,sag]].forEach(([s,sg],k)=>{const hx=X+s*11,hy=Y-3+sg+Math.round(Math.sin(f/2+k*2)),fl=f%2===0;
    ctx.globalAlpha=.35;pts(hx,hy,[[-1,-3],[1,-3],[-2,-1],[2,-1],[0,1],[-2,-3],[2,-3]],'#FFF6C8');ctx.globalAlpha=1;
    pts(hx,hy,fl?[[-2,-2],[-1,-2],[1,-2],[2,-2],[-2,-3],[2,-3]]:[[-1,-3],[1,-3],[-1,-2],[1,-2]],'#E8FFF9');
@@ -549,7 +551,7 @@ let tt;$('pals').addEventListener('click',async e=>{const b=e.target.closest('.s
 const ZONES=[['dawn','start','El Claro','Empezando pronto','Amanecer rosa: una bandada de pajaritos, mariposas y un conejo que cruza saltando. Las letras rebotan.','EMPEZANDO PRONTO',''],
  ['day','','Charla','Directo principal','Psique delante de la cascada y el chat a la derecha. Es la maqueta de la sección Directo.','','calma'],
  ['','game','Juego','Sin marco','La captura del juego ocupa toda la pantalla. Psique pequeña en la esquina; nada más alrededor.','','alegria'],
- ['dawn','brb','El Laberinto','Vuelvo enseguida','Dos hadas cargan una flor gigante donde Psique se sienta a mirar el horizonte. Una de las hadas ya no puede más.','VUELVO ENSEGUIDA',''],
+ ['dawn','brb','El Laberinto','Vuelvo enseguida','Dos hadas cargan una flor gigante donde duerme una mariquita, soltando zetas. Una de las hadas ya no puede más.','VUELVO ENSEGUIDA',''],
  ['night','end','Lago de lotos','Final del directo','Luna, luciérnagas que se reflejan en el lago, murciélagos, una rana que croa en su hoja, un búho que parpadea y estrellas fugaces.','GRACIAS POR VENIR','']];
 const letters=t=>[...t].map((c,i)=>c===' '?' ':`<span style="--i:${i}">${c}</span>`).join('');
 $('zones').innerHTML=ZONES.map(([v,x,n,u,d,big,ch],i)=>`<div class="win zone" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Ver ${n} en grande"><div class="thumb"><canvas class="px bg scn" width="320" height="180" data-v="${v||'day'}" data-x="${x}"></canvas>${big?`<span class="big">${letters(big)}</span>`:''}${ch?`<canvas class="px mini" width="64" height="64" data-e="${ch}"${x==='game'?' style="height:38%"':''}></canvas>`:''}<em>${u}</em></div><div class="in"><h3>${n}</h3><p style="margin:0">${d}</p></div></div>`).join('');
