@@ -151,12 +151,11 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 <header class="band hero" id="top">
  <canvas class="px bg scn" width="320" height="180" data-v="day" aria-hidden="true"></canvas>
  <div class="hgrid wrap">
-  <div class="win"><div class="bar">psique.exe — vol. 2<i>_ □ ×</i></div>
+  <div class="win"><div class="bar">psike.exe — vol. 2<i>_ □ ×</i></div>
    <div class="in">
     <h1>Psiké, la que piensa con alas</h1>
     <p>Versión 2: sprite a 64×64 con luz de rampas, alas que nacen donde estarían las orejas y un mundo entero en pixel art. Su nombre es <b>Psiké</b>, del griego <i>psykhé</i>, que significa a la vez <i>alma</i> y <i>mariposa</i>.</p>
     <div class="lab">Expresión</div><div class="row" id="expBtns"></div>
-    <div class="lab">Tercer ojo</div><div class="row" id="eyeBtns"></div>
     <div class="lab">Boca</div><div class="row"><button id="talkBtn" aria-pressed="false">Hablando</button></div>
    </div></div>
   <div class="stage"><canvas class="px" id="hero" width="64" height="64" role="img" aria-label="Sprite de Psiké en pixel art"></canvas></div>
@@ -195,7 +194,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <p>Cada material tiene 5 o 6 tonos. Las sombras se desplazan hacia el violeta o el rojo, nunca hacia el gris, y las transiciones llevan un tramado de 2 píxeles como en los modelos de referencia.</p>
  <div class="ramps" id="ramps"></div>
 
- <h3 style="margin-top:36px">Tercer ojo: tres opciones de color</h3>
+ <h3 style="margin-top:36px">Tercer ojo: siempre aurora</h3>
  <div class="eyeopt" id="eyeOpts"></div>
  <p class="note">Recomendación: <b>Aurora</b> como base, porque contrasta con la piel, el verde del mundo y la ropa gris. <b>Ópalo</b> para momentos de revelación, con ciclo de paleta (rotar colores sin redibujar).</p>
 </div></section>
@@ -212,7 +211,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <p>Psiké vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, ojos enormes y translúcidos en el cielo, lotos en el lago y destellos de 4 puntas. Todos los fondos se dibujan a <b>320×180 píxeles</b>, que multiplicado por 6 da justo 1920×1080, con cielos en bandas tramadas, como en tus referencias. La cascada, el lago y los destellos están animados.</p>
  <h3 style="margin-top:26px">Pantallas del stream</h3>
  <p>Pulsa una pantalla para verla en grande, con sus animaciones. El cambio entre pantallas usa la transición “Parpadeo del tercer ojo”.</p>
- <div class="scr zv" style="margin-bottom:26px"><div class="st"><canvas class="px bg" id="zvBg" width="320" height="180" aria-label="Pantalla del stream en grande"></canvas><span class="big" id="zvTxt"></span><canvas class="px mini" id="zvChar" width="64" height="64"></canvas><div class="tr" aria-hidden="true"><i class="lt"></i><i class="lb"></i><canvas class="px te" width="10" height="7" data-k="opalo"></canvas></div></div></div>
+ <div class="scr zv" style="margin-bottom:26px"><div class="st"><canvas class="px bg" id="zvBg" width="320" height="180" aria-label="Pantalla del stream en grande"></canvas><span class="big" id="zvTxt"></span><canvas class="px mini" id="zvChar" width="64" height="64"></canvas><div class="tr" aria-hidden="true"><i class="lt"></i><i class="lb"></i><canvas class="px te" width="10" height="7" data-k="aurora"></canvas></div></div></div>
  <div class="zones" id="zones"></div>
  <h3 style="margin-top:34px">Fondos para video ensayos</h3>
  <div class="zones" id="essays"></div>
@@ -282,7 +281,6 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <div class="g2" style="margin-top:26px">
   <div class="win"><div class="bar">retrato_64.png<i>×6</i></div><div class="in">
    <canvas class="px portrait" id="portrait" width="64" height="64" role="img" aria-label="El sprite del PNGTuber con los ojos abiertos y sonrisa, delante del valle de la cascada del directo"></canvas>
-   <div class="lab">Tercer ojo</div><div class="row" id="ptEye"></div>
    <div class="lab">Como foto de perfil</div>
    <div class="avs">
     <figure><canvas id="av1" width="64" height="64" style="width:128px"></canvas><figcaption>Canal · 128 px</figcaption></figure>
@@ -603,19 +601,25 @@ function wordBase(txt,fs){const k=txt+'|'+fs;if(wCache.has(k))return wCache.get(
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(grid[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])if(grid[y+b]?.[x+a]){o[y][x]=OUTL;break}}
  const res={o,W,H,ox,oy,gw:G.w,gh:G.h};wCache.set(k,res);return res}
 const WING=['.###.....','#wwg#....','#wcvg#...','#wvwgg#..','.#wggg##.','..##gg#g#','.#wg##gg#','#wwg#.##.','.###.....'];
-const TEYE=['..###..','.#rrr#.','#r1p2r#','.#r3r#.','..###..'];
+const TEYE=['...#####...','.##r111r##.','#rr1Gpp1rr#','#rr2ppp2rr#','#rr3ppp3rr#','.##r333r##.','...#####...'];
 function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H=B.H+(mono?0:4);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const c=cv.getContext('2d');c.clearRect(0,0,W,H);const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
  const X0=mono?0:12,Y0=mono?0:4;B.o.forEach((r,y)=>r.forEach((h,x)=>h&&px(x+X0,y+Y0,h)));
- const P=EYES[idEye],ic=P.cyc?[0,1,2].map(i=>P.cyc[(f+i)%5]):P.i,cm={'#':OUTL,w:'#F4F1EA',g:'#C9C6CF',c:'#6FF3E3',v:'#A77BFF',r:P.r[1],p:P.p,1:ic[0],2:ic[1],3:ic[2]};
+ const P=EYES[idEye],ic=P.cyc?[0,1,2].map(i=>P.cyc[(f+i)%5]):P.i,cm={'#':OUTL,w:'#F4F1EA',g:'#C9C6CF',G:'#E8FFF9',c:'#6FF3E3',v:'#A77BFF',r:P.r[1],p:P.p,1:ic[0],2:ic[1],3:ic[2]};
  const spr=(S,x0,y0,flip)=>S.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')px(flip?x0+row.length-1-x:x0+x,y0+y,cm[ch])}));
  if(!mono){const bob=f%8<4?0:1,wy=Y0+B.oy+Math.round(B.gh/2)-5+bob;spr(WING,X0+B.ox-12,wy,false);spr(WING,X0+B.ox+B.gw+3,wy,true)}
- spr(TEYE,X0+B.ox+Math.round(B.gw/2)-3,Y0+B.oy-8,false);
+ if(!mono)drawEye(px,X0+B.ox+Math.floor((B.gw-11)/2),Y0+B.oy-10,f);
  if(mono)return;const sp=[[X0+B.ox+B.gw-3,Y0+B.oy-4],[X0+B.ox+4,Y0+B.oy+B.gh+3],[X0+B.ox+Math.round(B.gw*.7),Y0+B.oy+B.gh+4]];
  sp.forEach(([x,y],i)=>{const s=(f+i*3)%8<3?2:(f+i*3)%8<6?1:0;if(!s)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')})}
+function drawEye(px,x0,y0,f){const P=EYES.aurora,cm={'#':OUTL,r:P.r[1],p:P.p,G:P.g,1:P.i[0],2:P.i[1],3:P.i[2]};
+ TEYE.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')px(x0+x,y0+y,cm[ch])}));
+ const on=f%8<5;[[-2,3],[12,3]].concat(on?[[-3,3],[13,3],[5,-2]]:[]).forEach(([x,y])=>px(x0+x,y0+y,P.g))}
 function drawMono(cv,txt,f){const L=/^(ps|ψ)/i.test(txt)?'Ψ':[...txt][0]||'?',c=cv.getContext('2d');c.clearRect(0,0,48,48);c.drawImage(ptSc.canvas,-(PT_X+8),-(PT_Y+4));
- const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);c.drawImage(tmp,Math.round(24-tmp.width/2)+1,Math.round(24-tmp.height/2)+2)}
+ const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
+ const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);const B=wordBase(L.toUpperCase(),30);
+ const top=Math.round((48-(B.gh+11))/2);
+ drawEye(px,19,top,f);c.drawImage(tmp,24-B.ox-Math.floor((B.gw-1)/2),top+10-B.oy)}
 
 /* ---------- registro y bucle ---------- */
 const state={exp:'calma',eye:'aurora',talk:false};
@@ -628,7 +632,6 @@ const hero=regS($('hero'),state);
 function btns(el,items,cur,cb){el.innerHTML=items.map(([k,n])=>`<button data-k="${k}" aria-pressed="${cur===k}">${n}</button>`).join('');
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k)})}
 btns($('expBtns'),EXP.map(e=>[e.k,e.n]),'calma',k=>state.exp=k);
-btns($('eyeBtns'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'aurora',k=>state.eye=k);
 $('talkBtn').onclick=e=>{state.talk=!state.talk;e.currentTarget.setAttribute('aria-pressed',state.talk)};
 
 $('exps').innerHTML=EXP.map(e=>`<div class="win exp" data-k="${e.k}" tabindex="0" role="button" aria-label="Ver ${e.n} en grande"><canvas class="px" width="64" height="64"></canvas><b>${e.n}</b><small>${e.u}</small></div>`).join('');
@@ -639,7 +642,7 @@ $('exps').querySelectorAll('.exp').forEach(d=>{regS(d.querySelector('canvas'),{e
 const RN={skin:'Piel',hair:'Cabello',wing:'Alas',white:'Tela clara',grey:'Chaleco',ink:'Lazo'};
 $('ramps').innerHTML=Object.entries(RN).map(([k,n])=>`<div class="ramp">${n}<div>${RP[k].map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}<span style="background:${RIM[k]};flex:.6" title="luz de borde ${RIM[k]}"></span></div></div>`).join('')+'<p class="note">El último tono, más estrecho, es la luz de borde cian que viene del mundo.</p>';
 
-$('eyeOpts').innerHTML=Object.entries(EYES).map(([k,e])=>`<div class="win"><div class="in"><canvas class="px" width="10" height="7" data-k="${k}"></canvas><div><b style="font-family:var(--px)">${e.n}</b><br><small>${e.d}</small><br><code>${(e.cyc||e.i).concat(e.r[1],e.p).join(' ')}</code></div></div></div>`).join('');
+$('eyeOpts').innerHTML=Object.entries(EYES).filter(([k])=>k==='aurora').map(([k,e])=>`<div class="win"><div class="in"><canvas class="px" width="10" height="7" data-k="${k}"></canvas><div><b style="font-family:var(--px)">${e.n}</b><br><small>${e.d} Es el color fijo de Psiké en el sprite, el retrato, el logotipo y las transiciones.</small><br><code>${(e.cyc||e.i).concat(e.r[1],e.p).join(' ')}</code></div></div></div>`).join('');
 const eyeCv=[...$('eyeOpts').querySelectorAll('canvas'),document.querySelector('.tr .te')];
 function drawEyeOpt(cv,f){const c=cv.getContext('2d'),P=EYES[cv.dataset.k],cy=i=>P.cyc?P.cyc[(f+i)%5]:P.i[i];c.clearRect(0,0,10,7);const px=(x,y,col)=>{c.fillStyle=col;c.fillRect(x,y,1,1)};
  [[3,1],[4,1],[5,1],[6,1]].forEach(([x,y])=>px(x,y,P.r[0]));[[2,2],[7,2],[1,3],[8,3],[2,4],[7,4]].forEach(([x,y])=>px(x,y,P.r[1]));[[3,5],[4,5],[5,5],[6,5]].forEach(([x,y])=>px(x,y,P.r[2]));
@@ -699,12 +702,11 @@ function setTheme(k){theme=k;const t=TH[k];essayBg.v=t.v;essayBg.ex=t.x;essayBg.
 function nextLine(){const t=TH[theme];sl=(sl+1)%t.L.length;essay.exp=t.L[sl][0];$('subs').textContent=t.L[sl][1];slT=0;essay.talk=true}
 btns($('themeBtns'),Object.entries(TH).map(([k,t])=>[k,t.n]),'neuro',setTheme);
 setTheme('neuro');
-const thumb={exp:'revela',eye:'opalo'};regS($('thumbChar'),thumb);
+const thumb={exp:'revela',eye:'aurora'};regS($('thumbChar'),thumb);
 
 /* identidad */
 const ptCv=$('portrait'),avs=['av1','av2','av3'].map($),wordCv=$('word'),wsWord=$('wsWord'),monoCv=$('mono'),mono2=$('mono2');
 const idSc=regB($('wsBg'),'dawn','');let idVis=true;new IntersectionObserver(es=>es.forEach(e=>idVis=e.isIntersecting)).observe($('identidad'));
-btns($('ptEye'),Object.entries(EYES).map(([k,e])=>[k,e.n]),'aurora',k=>{idEye=k;drawId(f,false,true)});
 $('names').innerHTML=NAMES.map(([n,pr,r,d])=>`<button data-n="${n}" aria-pressed="${n===idName}"><b>${n}</b><em>${pr} · de ${r}</em>${d}</button>`).join('');
 const setName=n=>{idName=n.trim()||'Psiké';$('names').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===idName));drawId(f,false,true)};
 $('names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nameIn').value=b.dataset.n;setName(b.dataset.n)});
