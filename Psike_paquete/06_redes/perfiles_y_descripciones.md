@@ -3,19 +3,16 @@
 ## Correo
 Crea una cuenta de **Gmail** nueva, solo para el proyecto. YouTube funciona con cuentas de Google, así que todo queda en un mismo sitio.
 
-- Propuesta: **psikerefugio@gmail.com** (si está ocupado: psike.refugio.contacto@gmail.com).
+- Propuesta: **psike.vt@gmail.com**. Gmail no admite guiones bajos, pero sí puntos.
 - Activa la **verificación en dos pasos** desde el primer día.
 - Usa este correo para todas las redes. No uses tu correo personal ni el del trabajo.
 
-## Nombre de usuario (handle)
-Lo ideal es el **mismo @ en todas las redes**. Twitch solo admite letras, números y guion bajo (sin puntos), así que conviene un nombre sin símbolos:
+## Nombre de usuario
+**@psike_vt** en todas las redes. "vt" por vtuber: es corto y deja claro qué eres.
 
-1. **@psikerefugio**: el que recomiendo. Es fácil de decir en voz alta y cuenta lo que es.
-2. **@soypsike**
-3. **@psike_refugio** (si el primero está ocupado; Twitch lo admite)
-4. **@refugiopsike**
-
-Antes de crear nada, busca el nombre en Twitch, YouTube, Instagram y TikTok y elige uno que esté libre en todas.
+- Twitch no admite puntos, así que **psike.vt** no sirve allí. Con guion bajo funciona en Twitch, YouTube, Instagram y TikTok, y es el mismo @ en todas partes.
+- Alternativas si está ocupado: **@psikevt** o **@psike_vtuber**.
+- Antes de crear nada, busca el nombre en las cuatro redes.
 
 ## Descripciones
 
@@ -43,7 +40,7 @@ Antes de crear nada, busca el nombre en Twitch, YouTube, Instagram y TikTok y el
 > Un refugio dentro del caos de internet.
 
 **Firma corta para cualquier sitio**
-> Psiké · un refugio dentro del caos de internet
+> Psiké · un refugio dentro del caos de internet · @psike_vt
 
 ## Paneles de Twitch (texto bajo cada imagen)
 

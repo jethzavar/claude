@@ -29,3 +29,4 @@
 #FFF6C8  Destello
 #2B1F5C  Noche violeta
 #F7B6D2  Amanecer
+#D9FF3B  Lima marcador

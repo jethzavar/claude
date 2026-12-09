@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Biblia visual de un personaje PNGTuber en pixel art con alas de mariposa en lugar de orejas y un tercer ojo, y del mundo new age retro de un canal de video ensayos y streams. Incluye ficha de personaje con sprite iluminado y animado, expresiones, rampas de luz y paleta HEX, fondos en pixel art animados, maqueta de directo en vivo con chat y maqueta de video ensayo con miniatura. Parece un salvapantallas de 2004 en pixel art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Karla:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Karla:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700;1,800&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: director de arte hablando claro; crudo, tierno, un poco místico.
    IDEA: un salvapantallas de 2004 hecho en pixel art; la interfaz es la tela gris de su ropa y el mundo verde se ve por ventanas.
@@ -90,6 +90,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .schtag{left:50%;bottom:3%;transform:translateX(-50%);font-size:max(10px,3cqw)}
 .snds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .snd{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:12px 14px;display:grid;gap:6px}.snd b{font:700 18px var(--px)}.snd small{color:var(--sub);font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}.th{margin:0}.th figcaption{font:600 14px var(--px);margin-top:10px}
+.thT{font:700 10.5cqw/.9 var(--px);color:#F4F1EA;text-shadow:.7cqw .7cqw 0 #141216,-.45cqw .45cqw 0 #141216,.45cqw -.45cqw 0 #141216,-.45cqw -.45cqw 0 #141216,.45cqw 0 0 #141216,-.45cqw 0 0 #141216,0 .45cqw 0 #141216,0 -.45cqw 0 #141216,1.2cqw 1.2cqw 0 #5B3FA8;white-space:nowrap}
+.thT span{color:#6FF3E3}.thT.der{right:3.5cqw;top:52%;transform:translateY(-50%);text-align:right}.thT.arr{left:50%;top:4cqw;transform:translateX(-50%);text-align:center}
+.thS.arr{top:auto;bottom:4cqw}.thS{left:3cqw;top:3cqw;background:#F59AC0;color:#141216;font:700 3.2cqw var(--px);padding:.4cqw 1.4cqw;border:.4cqw solid #141216;transform:rotate(-5deg)}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.sl{position:relative;margin:0;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;border:3px solid #141216;box-shadow:6px 6px 0 #141216;background:#F4F1EA}
+.sl .bgc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.sl canvas.a{height:auto;image-rendering:pixelated}
+.sl .a{position:absolute}.k8{font:800 8cqw/1 Karla;color:#5B3FA8;letter-spacing:-.02em}.k7{font:700 6cqw/1.1 Karla;color:#5B3FA8}.ki{font-style:italic;font-family:Karla;font-weight:700;line-height:1.15}
+.sl .pxl{font-family:var(--px);font-weight:600}.sl .hl{font-family:var(--px);font-weight:700;background:#141216;color:#6FF3E3;padding:0 .12em;font-style:normal}
+.circ{position:relative;display:inline-block}.circ canvas{position:absolute;left:-16%;top:-22%;width:132%;height:150%;image-rendering:pixelated}
+.win2{background:#F4F1EA;border:.7cqw solid #141216;box-shadow:1.4cqw 1.4cqw 0 #141216}.win2 .bar{font-size:3.4cqw;padding:.6cqw 1.6cqw}.win2 canvas{display:block;width:100%;image-rendering:pixelated}
+.tagp{background:#F59AC0;color:#141216;font:700 5cqw var(--px);padding:.6cqw 2.2cqw;border:.5cqw dashed #141216;outline:.5cqw solid #F59AC0}
+.mano{font:700 11cqw var(--px);color:#D9FF3B;text-shadow:.5cqw .5cqw 0 #141216,-.3cqw .3cqw 0 #141216,.3cqw -.3cqw 0 #141216,-.3cqw -.3cqw 0 #141216}
 /* héroe */
 .hero{position:relative;overflow:hidden;min-height:560px}
 canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -180,7 +193,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#identidad">Identidad</a><a href="#twitch">Twitch</a><a href="#perfiles">Perfiles</a><a href="#youtube">YouTube</a><a href="#montaje">Montaje</a></nav>
+<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#identidad">Identidad</a><a href="#twitch">Twitch</a><a href="#perfiles">Perfiles</a><a href="#youtube">YouTube</a><a href="#redes">Redes</a><a href="#montaje">Montaje</a></nav>
 
 <header class="band hero" id="top">
  <canvas class="px bg scn" width="320" height="180" data-v="day" aria-hidden="true"></canvas>
@@ -294,7 +307,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   </div>
  </div>
  <h3 style="margin-top:34px">Miniatura</h3>
- <p>Misma receta siempre: Psiké grande en Revelación con el tercer ojo encendido, 3 o 4 palabras en Pixelify con contorno grueso y una pegatina rosa loto.</p>
+ <p>Una opción para los videos más personales: Psiké grande en Revelación. Para la mayoría de los temas, usa las <a href="#redes">miniaturas ilustradas</a>: una escena en pixel art del tema y un título enorme.</p>
  <div class="scr" style="max-width:720px">
   <div class="st">
    <canvas class="px bg scn" width="320" height="180" data-v="night" data-x="neuro"></canvas>
@@ -415,6 +428,22 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <div class="snds" id="sndList"></div>
 </div></section>
 
+<section class="band gingham" id="redes"><div class="wrap">
+ <h2>Miniaturas y redes</h2>
+ <p>Las miniaturas ya no dependen de Psiké: cada tema tiene su propia <b>ilustración en pixel art</b>, con el mismo mundo y la misma paleta, y un título <b>enorme</b> de 2 o 3 palabras. Estas ilustraciones también sirven como escenas para los video ensayos.</p>
+ <div class="thumbs" id="thumbs"></div>
+ <h3 style="margin-top:34px">Carrusel collage (1080×1350)</h3>
+ <p>Para Instagram y TikTok: papel claro o violeta liso, titulares en <b>Karla extra negrita</b> violeta, palabras subrayadas en Pixelify sobre tinta, garabatos de <b>marcador lima</b>, ventanas retro como "fotos" y pegatinas en pixel art con borde blanco. Desordenado a propósito: textos que se cruzan, cosas inclinadas, nada perfectamente centrado. Ejemplo con el ensayo de videojuegos; los textos son de ejemplo.</p>
+ <div class="slides" id="slides"></div>
+ <h3 style="margin-top:34px">Reglas del collage</h3>
+ <ul>
+  <li><b>Una idea por diapositiva</b>, con una sola frase grande. El resto, pequeño o inclinado.</li>
+  <li><b>Tres capas:</b> fondo (papel o violeta), "fotos" en ventanas retro, y encima pegatinas y garabatos.</li>
+  <li><b>Color de texto:</b> violeta hondo sobre papel; lima o hueso sobre violeta. El aurora solo para resaltar una palabra.</li>
+  <li><b>Pegatinas:</b> los mismos sprites del mundo (mariposas, loto, ojo, oruga, Psiké) con borde blanco y contorno tinta.</li>
+  <li><b>Garabatos:</b> en lima marcador <code>#D9FF3B</code>, a mano alzada, rodeando o tachando una palabra.</li>
+ </ul>
+</div></section>
 <section class="band" id="montaje"><div class="wrap">
  <h2>Cómo montarlo</h2>
  <div class="g2">
@@ -835,7 +864,8 @@ function drawEyeOpt(cv,f){const c=cv.getContext('2d'),P=EYES[cv.dataset.k],cy=i=
 const PAL=[['Vestuario monocromo',[['Tinta','#141216'],['Grafito','#3A3740'],['Niebla','#8C8994'],['Perla','#C9C6CF'],['Hueso','#F4F1EA']]],
  ['Personaje',[['Piel media','#EDB496'],['Piel luz','#FFE9D6'],['Piel sombra','#B86F5E'],['Contorno piel','#4A2228'],['Labio','#9C4A4A'],['Cabello','#1E1829'],['Brillo cabello','#6A5C8C'],['Iris','#3A2418'],['Rubor','#F7B9CF']]],
  ['Místico: tercer ojo y alas',[['Aurora','#6FF3E3'],['Aurora sombra','#24A8B8'],['Violeta astral','#A77BFF'],['Violeta hondo','#5B3FA8'],['Pupila','#2A0F4A'],['Halo','#E8FFF9'],['Polvo de loto','#F59AC0'],['Sol interior','#FFD86B']]],
- ['Mundo',[['Cielo Y2K','#3D8FE0'],['Cielo claro','#9FD8FF'],['Cascada','#C8F4FF'],['Helecho','#2F8F4E'],['Musgo','#7FD08A'],['Bosque hondo','#1E5A3A'],['Destello','#FFF6C8'],['Noche violeta','#2B1F5C'],['Amanecer','#F7B6D2']]]];
+ ['Mundo',[['Cielo Y2K','#3D8FE0'],['Cielo claro','#9FD8FF'],['Cascada','#C8F4FF'],['Helecho','#2F8F4E'],['Musgo','#7FD08A'],['Bosque hondo','#1E5A3A'],['Destello','#FFF6C8'],['Noche violeta','#2B1F5C'],['Amanecer','#F7B6D2']]],
+ ['Editorial (redes)',[['Lima marcador','#D9FF3B']]]];
 $('pals').innerHTML=PAL.map(([t,cs])=>`<h3>${t}</h3><div class="pal">${cs.map(([n,h])=>`<button class="sw" data-h="${h}" aria-label="Copiar ${n} ${h}"><span style="background:${h}"></span><b>${n}</b><code>${h}</code></button>`).join('')}</div>`).join('');
 let tt;$('pals').addEventListener('click',async e=>{const b=e.target.closest('.sw');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(b.dataset.h)}catch(_){ok=false}
  const t=$('toast');t.textContent=ok?`${b.dataset.h} copiado`:`${b.dataset.h} (cópialo a mano)`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)});
@@ -1081,8 +1111,140 @@ function tick(){f++;const bl=f===blinkAt||f===blinkAt+1;if(f>blinkAt+1)blinkAt=f
  slT++;if(slT===22)essay.talk=false;if(slT>34)nextLine();
  $('prog').style.width=((f%600)/6)+'%'}
 tick();setInterval(tick,reduce?1500:160);
+/* ---------- miniaturas ilustradas y collage para redes ---------- */
+const IK='#141216',LIMA='#D9FF3B';
+const lyr=(w,h)=>mk(w,h);
+const R1=(x,c,X,Y,W,H)=>{x.fillStyle=c;x.fillRect(Math.round(X),Math.round(Y),Math.round(W??1),Math.round(H??1))};
+function elli(x,cx,cy,rx,ry,c,f){for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));for(let X=-w;X<=w;X++){if(f&&!f(cx+X,cy+y,X/rx,y/ry))continue;R1(x,c,cx+X,cy+y)}}}
+function rrect(x,X,Y,W,H,r,c){for(let y=0;y<H;y++){const d=y<r?r-y:y>=H-r?y-(H-r-1):0,i=d?Math.round(r-Math.sqrt(Math.max(0,r*r-d*d))):0;R1(x,c,X+i,Y+y,W-2*i,1)}}
+function outl(src,col,n){n=n||1;const w=src.canvas.width,h=src.canvas.height,d=src.getImageData(0,0,w,h).data,o=lyr(w,h);o.fillStyle=col;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(d[(y*w+x)*4+3])continue;let hit=false;for(let b=-n;b<=n&&!hit;b++)for(let a=-n;a<=n&&!hit;a++){if(Math.abs(a)+Math.abs(b)>n)continue;const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<w&&Y<h&&d[(Y*w+X)*4+3])hit=true}if(hit)o.fillRect(x,y,1,1)}
+ o.drawImage(src.canvas,0,0);return o}
+const spk2=(x,X,Y,s,c)=>{c=c||'#FFF6C8';for(let k=-s;k<=s;k++){R1(x,c,X+k,Y);R1(x,c,X,Y+k)}R1(x,'#FFFFFF',X,Y)};
+function bands(x,cols,y0,y1,w){const n=cols.length-1;for(let y=y0;y<y1;y++){const t=(y-y0)/(y1-y0)*n,i=Math.min(n-1,Math.floor(t)),fr=t-i;for(let X=0;X<w;X++)R1(x,fr>bay(X,y)?cols[i+1]:cols[i],X,y)}}
+function ojo(x,X,Y,S){const P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};TEYE.forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch!=='.')R1(x,cm[ch],X+i*S,Y+y*S,S,S)}))}
+function halo(x,cx,cy,r,c,a){for(let y=-r;y<=r;y++)for(let X=-r;X<=r;X++){const d=Math.sqrt(X*X+y*y)/r;if(d<=1&&(1-d)*a>bay(cx+X,cy+y))R1(x,c,cx+X,cy+y)}}
+/* piezas sueltas (se reutilizan como pegatinas) */
+function pzMando(){const x=lyr(120,70);
+ rrect(x,8,10,104,34,14,'#C9C6CF');elli(x,26,44,18,20,'#C9C6CF');elli(x,94,44,18,20,'#C9C6CF');
+ rrect(x,12,12,96,6,5,'#F4F1EA');elli(x,26,52,12,8,'#8C8994',(a,b,u,v)=>v>0);elli(x,94,52,12,8,'#8C8994',(a,b,u,v)=>v>0);
+ R1(x,'#3A3740',21,22,4,14);R1(x,'#3A3740',16,27,14,4);R1(x,'#141216',22,23,2,2);
+ [[90,22,'#6FF3E3'],[98,29,'#F59AC0'],[82,29,'#FFD86B'],[90,36,'#A77BFF']].forEach(([a,b,c])=>{elli(x,a,b,3,3,IK);elli(x,a,b,2,2,c);R1(x,'#FFFFFF',a-1,b-1)});
+ R1(x,'#3A3740',50,28,7,2);R1(x,'#3A3740',63,28,7,2);elli(x,46,40,5,5,'#3A3740');elli(x,74,40,5,5,'#3A3740');elli(x,46,40,3,3,'#8C8994');elli(x,74,40,3,3,'#8C8994');
+ return outl(x,IK)}
+function pzLoto(){const x=lyr(48,40);
+ const pet=(cx,cy,rx,ry)=>{elli(x,cx,cy,rx,ry,'#D9709F');elli(x,cx,cy-1,rx-1,ry-1,'#F59AC0');elli(x,cx-1,cy-2,Math.max(1,rx-3),Math.max(1,ry-4),'#F7B6D2')};
+ pet(10,28,8,5);pet(38,28,8,5);pet(15,24,7,9);pet(33,24,7,9);pet(24,19,6,13);
+ elli(x,24,32,16,4,'#2F8F4E');elli(x,24,31,14,2,'#6CC47A');R1(x,'#FFD86B',22,27,5,3);R1(x,'#FFF6C8',23,27,2,1);
+ return outl(x,IK)}
+function pzCerebro(){const x=lyr(150,110),sh=(a,b,u,v)=>true;
+ elli(x,72,52,64,42,'#D9709F');elli(x,70,49,61,39,'#F59AC0');elli(x,64,42,44,26,'#F7B9CF');elli(x,56,34,20,10,'#FFE6F0');
+ elli(x,108,82,22,13,'#A8487A');elli(x,107,80,20,11,'#D9709F');for(let k=0;k<5;k++)R1(x,'#A8487A',92,74+k*3,30,1);
+ R1(x,'#A8487A',88,88,10,20);R1(x,'#D9709F',90,88,6,20);
+ const Rn=rng(11);for(let s=0;s<26;s++){let X=20+Rn()*100,Y=18+Rn()*62,dx=Rn()<.5?1:-1;for(let k=0;k<16+Rn()*14;k++){const u=(X-72)/62,v=(Y-52)/40;if(u*u+v*v>.85)break;R1(x,'#C25C8C',X,Y);X+=dx*(Rn()<.7?1:0);Y+=Rn()<.5?1:(Rn()<.5?-1:0)}}
+ halo(x,74,56,24,'#6FF3E3',.9);elli(x,74,58,7,9,'#7A4A1E');for(let k=0;k<5;k++)for(let j=0;j<3;j++)R1(x,'#B8782A',70+j*3+(k%2),51+k*3,2,1);
+ return outl(x,IK)}
+function pzOruga(){const x=lyr(70,34);const seg=[[8,22],[18,18],[28,22],[38,18],[48,22]];
+ seg.forEach(([a,b])=>{elli(x,a,b,7,7,'#2F8F4E');elli(x,a,b-1,6,6,'#6CC47A');elli(x,a-2,b-3,2,2,'#C0E8A8');R1(x,'#2F8F4E',a-2,b+6,2,3);R1(x,'#2F8F4E',a+1,b+6,2,3)});
+ elli(x,58,15,9,9,'#2F8F4E');elli(x,58,14,8,8,'#9FE09A');R1(x,IK,55,12,2,3);R1(x,IK,61,12,2,3);R1(x,'#F7B9CF',53,17,2,1);R1(x,'#F7B9CF',63,17,2,1);R1(x,IK,57,19,3,1);
+ R1(x,IK,54,2,1,5);R1(x,IK,62,2,1,5);R1(x,'#FFD86B',53,1,3,2);R1(x,'#FFD86B',61,1,3,2);return outl(x,IK)}
+function pzMariposa(c1,c2){const x=lyr(64,52);c1=c1||'#A77BFF';c2=c2||'#6FF3E3';
+ [[-1],[1]].forEach(([s])=>{elli(x,32+s*16,16,15,13,'#5B3FA8',(a,b,u,v)=>s*u>-.75);elli(x,32+s*16,15,13,11,c1,(a,b,u,v)=>s*u>-.7);
+  elli(x,32+s*17,10,6,4,c2);elli(x,32+s*24,9,2,2,'#2A0F4A');R1(x,'#FFFFFF',32+s*24,8);
+  elli(x,32+s*10,36,9,11,'#5B3FA8',(a,b,u,v)=>s*u>-.6);elli(x,32+s*10,35,7,9,'#F59AC0',(a,b,u,v)=>s*u>-.55);elli(x,32+s*11,38,2,2,'#FFF6C8');
+  for(let k=0;k<6;k++)R1(x,'#F4F1EA',32+s*(19+k*2),3+k*2+(k%2))});
+ R1(x,IK,31,8,3,36);R1(x,'#3A3740',32,10,1,30);R1(x,IK,29,2,1,7);R1(x,IK,35,2,1,7);return outl(x,IK)}
+function pzCascos(){const x=lyr(110,96);
+ for(let a=Math.PI;a<=2*Math.PI;a+=.006){for(let r=40;r<48;r++)R1(x,r<43?'#6A5C8C':'#3A3740',55+Math.cos(a)*r,56+Math.sin(a)*r)}
+ [[10,50],[82,50]].forEach(([X,Y])=>{rrect(x,X,Y,20,36,7,'#A8487A');rrect(x,X+2,Y+2,16,32,6,'#F59AC0');rrect(x,X+3,Y+3,6,20,3,'#F7B6D2')});
+ return outl(x,IK)}
+function pzNota(c){const x=lyr(16,22);R1(x,c,9,1,2,15);R1(x,c,11,1,4,2);R1(x,c,13,3,2,2);elli(x,6,16,5,4,c);R1(x,'#FFFFFF',4,15,2,1);return outl(x,IK)}
+function pzOjo(S){const x=lyr(8*S+6,5*S+6);ojo(x,3,3,S);return outl(x,IK)}
+function sticker(c){return outl(outl(c,'#FFFFFF',2),IK)}
+/* fondos de las miniaturas, 320x180 */
+const THUMBS=[
+ {k:'videojuegos',t:['<span>PAZ</span> EN','EL CAOS'],s:'videojuegos ✦',lado:'der',d(x){
+  bands(x,['#2B1F5C','#5B3FA8','#A8487A','#F59AC0','#FFD86B'],0,128,320);
+  elli(x,92,118,40,40,'#FFD86B',(a,b,u,v)=>v<.2);elli(x,92,118,40,40,'#F59AC0',(a,b,u,v)=>v>=.2&&v<.6);for(let k=0;k<5;k++)R1(x,'#F59AC0',52,96+k*6,80,2);
+  const Rn=rng(4);let X=0;while(X<320){const w=10+Rn()*22|0,h=18+Rn()*48|0;R1(x,'#2B1F5C',X,128-h,w,h);for(let a=X+2;a<X+w-2;a+=3)for(let b=128-h+3;b<126;b+=4)if(Rn()<.35)R1(x,Rn()<.6?'#FFD86B':'#6FF3E3',a,b);X+=w+(Rn()*4|0)}
+  [[18,128],[150,128],[300,128]].forEach(([a,b])=>{for(let k=0;k<38;k++)R1(x,'#1E1829',a+Math.round(Math.sin(k/9)*3),b-k,2,1);for(let f=0;f<5;f++){const an=-2.6+f*.55;for(let r=0;r<12;r++)R1(x,'#1E1829',a+Math.cos(an)*r,b-38+Math.sin(an)*r+r*r/40,2,1)}});
+  R1(x,'#1E1829',0,128,320,52);for(let y=130;y<180;y+=3){const w=Math.max(2,60-(y-130)*1.1);R1(x,(y/3)%2?'#F59AC0':'#FFD86B',92-w/2,y,w,1)}
+  halo(x,92,112,46,'#6FF3E3',.55);x.drawImage(pzMando().canvas,32,108);x.drawImage(pzLoto().canvas,68,82);
+  [[56,78,2],[132,86,1],[80,62,1],[112,70,2],[40,100,1]].forEach(([a,b,s])=>spk2(x,a,b,s))}},
+ {k:'tercer_ojo',t:['¿TERCER','<span>OJO?</span>'],s:'glándula pineal',lado:'der',d(x){
+  x.drawImage(sceneNow('night','',3),0,0);x.fillStyle='rgba(20,18,22,.35)';x.fillRect(0,0,320,180);
+  const c=pzCerebro();x.drawImage(c.canvas,8,40);
+  for(let a=0;a<16;a++){const an=a/16*6.283;for(let r=16;r<46;r+=3)if((r+a)%2)R1(x,'#6FF3E3',82+Math.cos(an)*r,96+Math.sin(an)*r*.8)}
+  x.drawImage(pzOjo(3).canvas,68,56);[[40,36,2],[150,40,1],[30,150,1],[150,140,2]].forEach(([a,b,s])=>spk2(x,a,b,s,'#E8FFF9'))}},
+ {k:'metamorfosis',t:['¿RECUERDA','<span>SER ORUGA?</span>'],s:'metamorfosis',lado:'arr',d(x){
+  x.drawImage(sceneNow('dawn','',2),0,0);
+  for(let X=0;X<320;X++){const y=Math.round(150+Math.sin(X/30)*4);R1(x,'#3A2418',X,y,1,4);R1(x,'#6A4A2A',X,y,1,1)}
+  [[40,140],[120,146],[230,142],[290,150]].forEach(([a,b])=>{elli(x,a,b,12,5,'#2F8F4E');elli(x,a,b-1,10,3,'#7FD08A')});
+  x.drawImage(pzOruga().canvas,24,118);
+  for(let k=0;k<10;k++)R1(x,'#F4F1EA',104+k*8,132-Math.round(Math.sin(k/3)*8),4,2);
+  x.drawImage(pzMariposa().canvas,196,90);
+  elli(x,262,80,26,16,'#F4F1EA');elli(x,262,80,24,14,'#FFFFFF');[[236,96,4],[230,104,3],[226,110,2]].forEach(([a,b,r])=>{elli(x,a,b,r,r,'#F4F1EA')});
+  const mini=pzOruga();x.drawImage(mini.canvas,0,0,70,34,246,72,35,17);halo(x,262,80,30,'#FFF6C8',.3)}},
+ {k:'musica',t:['¿POR QUÉ','ME <span>ERIZA?</span>'],s:'música y cerebro',lado:'der',d(x){
+  x.drawImage(sceneNow('night','neuro',5),0,0);x.fillStyle='rgba(20,18,22,.3)';x.fillRect(0,0,320,180);
+  halo(x,80,96,60,'#A77BFF',.5);x.drawImage(pzCascos().canvas,26,44);
+  const N=[['#FFD86B',58,84],['#6FF3E3',84,70],['#F59AC0',70,104],['#FFD86B',96,96]];N.forEach(([c,a,b])=>x.drawImage(pzNota(c).canvas,a,b));
+  for(let z=0;z<6;z++){const y0=30+z*24,x0=z%2?150:4;for(let k=0;k<12;k++)R1(x,'#6FF3E3',x0+k*2,y0+(k%2?2:0),2,1)}
+  [[30,30,2],[140,150,1],[150,40,2]].forEach(([a,b,s])=>spk2(x,a,b,s,'#E8FFF9'))}}];
+function thumbBg(T){const x=lyr(320,180);x.imageSmoothingEnabled=false;T.d(x);return x.canvas}
+/* collage 1080x1350: fondos a 180x225 (x6) */
+function papel(){const x=lyr(180,225);R1(x,'#F4F1EA',0,0,180,225);const Rn=rng(3);for(let i=0;i<900;i++)R1(x,Rn()<.7?'#E6E2DC':'#FFFFFF',Rn()*180,Rn()*225);return x.canvas}
+function garabato(seed,x0,y0,w,h,n,col){const x=lyr(180,225),Rn=rng(seed);let X=x0+w/2,Y=y0+h/2,a=Rn()*6.28,da=0;for(let i=0;i<n;i++){da=da*.92+(Rn()-.5)*.09;a+=da;X+=Math.cos(a)*1.2;Y+=Math.sin(a)*1.2;if(X<x0||X>x0+w)a=Math.PI-a;if(Y<y0||Y>y0+h)a=-a;R1(x,col||LIMA,X,Y,2,2)}return x.canvas}
+function circulo(seed,cx,cy,rx,ry,col){const x=lyr(180,225),Rn=rng(seed);for(let t=0;t<7.4;t+=.02){const j=1+(Rn()-.5)*.06+t*.012;R1(x,col||LIMA,cx+Math.cos(t)*rx*j,cy+Math.sin(t)*ry*j,2,2)}return x.canvas}
+function subraya(seed,x0,y0,w){const x=lyr(180,225),Rn=rng(seed);for(let p=0;p<3;p++){let Y=y0+p*3;for(let X=x0+p*4;X<x0+w-p*6;X++){Y+=(Rn()-.5)*.8;R1(x,LIMA,X,Y,2,2)}}return x.canvas}
+function circ2(seed,w,h,col){const x=lyr(w,h),Rn=rng(seed),cx=w/2,cy=h/2;for(let t=0;t<7.6;t+=.01){const j=.92+(Rn()-.5)*.04+t*.01;R1(x,col||LIMA,cx+Math.cos(t-.3)*(w/2-3)*j,cy+Math.sin(t-.3)*(h/2-3)*j,2,2)}return x.canvas}
+function solido(c){const x=lyr(180,225);R1(x,c,0,0,180,225);const Rn=rng(8);for(let i=0;i<500;i++)R1(x,'#4D348F',Rn()*180,Rn()*225);return x.canvas}
+function recorte(v,ex,af,sx,sy,w,h){const x=lyr(w,h);x.drawImage(sceneNow(v,ex,af),-sx,-sy);return x.canvas}
+const PZ={mando:()=>sticker(pzMando()).canvas,loto:()=>sticker(pzLoto()).canvas,mariposa:()=>sticker(pzMariposa()).canvas,mariposa2:()=>sticker(pzMariposa('#FFD86B','#F59AC0')).canvas,mariposa3:()=>sticker(pzMariposa('#9FE09A','#6FF3E3')).canvas,
+ ojo:()=>sticker(pzOjo(2)).canvas,oruga:()=>sticker(pzOruga()).canvas,psike:()=>{const s=lyr(64,64);s.putImageData(sprite('alegria','aurora',0,false,false),0,0);return sticker(s).canvas},
+ juego:()=>thumbBg(THUMBS[0]),atardecer:()=>recorte('dawn','',4,60,40,200,150),lago:()=>recorte('night','end',6,40,70,240,110),
+ papel,violeta:()=>solido('#5B3FA8'),garabato1:()=>garabato(21,112,4,64,90,700),garabato2:()=>subraya(5,10,121,140),
+ circ:()=>circ2(7,60,26),circ2:()=>circ2(12,90,30),logo:()=>{const c=document.createElement('canvas');drawWord(c,'Psiké',24,0);return c}};
+const SLIDES=[
+ `<canvas data-c="papel" class="bgc"></canvas>
+  <div class="a k8" style="left:7cqw;top:7cqw;width:86cqw;font-size:10.5cqw">¿Y si el <span class="circ">caos<canvas data-c="circ"></canvas></span> también tuviera un <span class="hl">rincón tranquilo</span>?</div>
+  <div class="a win2" style="left:9cqw;top:54cqw;width:72cqw;transform:rotate(-4deg)"><div class="bar">refugio.exe<i>_ □ ×</i></div><canvas data-c="juego"></canvas></div>
+  <canvas data-c="mariposa" class="a" style="right:5cqw;top:50cqw;width:18cqw;transform:rotate(12deg)"></canvas>
+  <canvas data-c="mariposa2" class="a" style="left:3cqw;bottom:13cqw;width:13cqw;transform:rotate(-14deg)"></canvas>
+  <div class="a tagp" style="right:6cqw;bottom:6cqw;transform:rotate(-5deg)">desliza →</div>`,
+ `<canvas data-c="violeta" class="bgc"></canvas><canvas data-c="garabato1" class="bgc"></canvas>
+  <div class="a pxl" style="left:8cqw;top:10cqw;width:52cqw;font-size:5cqw;color:#F4F1EA;line-height:1.5">– pescar<br>– mirar el atardecer<br>– pasear sin misión</div>
+  <div class="a ki" style="left:8cqw;right:8cqw;top:64cqw;font-size:6.2cqw;color:${LIMA};text-align:center">En los mundos más ruidosos de los videojuegos, mucha gente hace algo curioso:</div>
+  <div class="a k8" style="left:0;right:0;top:96cqw;text-align:center;font-size:15cqw;color:#F4F1EA">se detiene.</div>
+  <canvas data-c="loto" class="a" style="left:6cqw;bottom:4cqw;width:18cqw;transform:rotate(-8deg)"></canvas>`,
+ `<canvas data-c="papel" class="bgc"></canvas>
+  <div class="a win2" style="left:6cqw;top:8cqw;width:62cqw;transform:rotate(3deg)"><div class="bar">atardecer.png<i>_ □ ×</i></div><canvas data-c="atardecer"></canvas></div>
+  <div class="a k7" style="right:7cqw;top:76cqw;width:86cqw;text-align:right;font-size:7.4cqw">No es perder el tiempo.</div>
+  <div class="a ki k8" style="right:7cqw;top:88cqw;width:74cqw;text-align:right;font-size:8.4cqw">Es buscar un <span class="hl">respiro</span> dentro del juego.</div>
+  <canvas data-c="ojo" class="a" style="right:8cqw;top:12cqw;width:20cqw;transform:rotate(8deg)"></canvas>
+  <canvas data-c="mariposa3" class="a" style="left:6cqw;bottom:6cqw;width:16cqw;transform:rotate(-10deg)"></canvas>`,
+ `<canvas data-c="papel" class="bgc"></canvas><canvas data-c="garabato2" class="bgc"></canvas>
+  <div class="a k7" style="left:7cqw;top:12cqw;width:70cqw;font-size:6.4cqw">A veces, lo más valiente en un mundo que corre es…</div>
+  <div class="a k8" style="left:5cqw;top:40cqw;font-size:27cqw;letter-spacing:-.06em">PAUSA</div>
+  <div class="a tagp" style="right:9cqw;top:80cqw;transform:rotate(-8deg);font-size:6cqw">$0,00 · gratis</div>
+  <div class="a ki" style="left:7cqw;top:102cqw;width:60cqw;font-size:5.6cqw;color:#5B3FA8">y no hace falta ganarse el descanso.</div>
+  <canvas data-c="oruga" class="a" style="right:6cqw;bottom:6cqw;width:30cqw;transform:rotate(-4deg)"></canvas>`,
+ `<canvas data-c="papel" class="bgc"></canvas>
+  <div class="a k8" style="left:7cqw;top:8cqw;width:84cqw;font-size:9.5cqw">El ensayo completo, ya en <span class="hl">YouTube</span> ✦</div>
+  <div class="a ki" style="left:7cqw;top:44cqw;width:52cqw;font-size:6.4cqw;color:#5B3FA8">¿Cuál es tu rincón tranquilo dentro de un juego?</div>
+  <div class="a mano" style="left:6cqw;top:74cqw;font-size:9cqw;transform:rotate(-9deg)">te leo &lt;3</div>
+  <canvas data-c="psike" class="a" style="right:-4cqw;bottom:-3cqw;width:60cqw"></canvas>
+  <canvas data-c="logo" class="a" style="left:6cqw;bottom:6cqw;width:30cqw"></canvas>
+  <div class="a pxl" style="left:8cqw;bottom:2.5cqw;font-size:3.6cqw;color:#141216">@psike_vt</div>`];
+function drawRedes(){
+ $('thumbs').innerHTML=THUMBS.map((T,i)=>`<figure class="th"><div class="scr"><div class="st"><canvas class="px bg" data-th="${i}" width="320" height="180"></canvas><div class="ol thS ${T.lado}">${T.s}</div><div class="ol thT ${T.lado}">${T.t.join('<br>')}</div></div></div><figcaption>${['Videojuegos: paz en el caos','El tercer ojo y la glándula pineal','¿La mariposa recuerda?','Escalofríos con la música'][i]}</figcaption></figure>`).join('');
+ document.querySelectorAll('[data-th]').forEach(cv=>{const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(thumbBg(THUMBS[+cv.dataset.th]),0,0)});
+ $('slides').innerHTML=SLIDES.map((s,i)=>`<figure class="sl" aria-label="Diapositiva ${i+1} del carrusel">${s}</figure>`).join('');
+ document.querySelectorAll('#slides canvas[data-c]').forEach(cv=>{const src=PZ[cv.dataset.c]();cv.width=src.width;cv.height=src.height;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(src,0,0);cv.classList.add('px')})}
+document.fonts?.ready.then(drawRedes);
+
 /* acceso para el exportador de assets */
-window.PSK={EXP,EMOTES,PANELS,ZONES,ESS,TEYE,EYES,AL,get alK(){return alK},get alT(){return alT}};
+window.PSK={EXP,EMOTES,PANELS,ZONES,ESS,TEYE,EYES,AL,THUMBS,PZ,get alK(){return alK},get alT(){return alT}};
 }
 </script>
 </body>
