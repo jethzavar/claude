@@ -358,8 +358,8 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <h2>Perfiles, paneles y alertas</h2>
  <p>Todo usa el fondo del directo, el sprite y el logotipo, sin elementos nuevos. Los banners se dibujan a la misma escala de píxel que el mundo y se exportan con vecino más próximo.</p>
  <h3 style="margin-top:24px">Banner de Twitch · 1200×480</h3>
- <div class="ban"><canvas class="px" id="tbBan" width="300" height="120" role="img" aria-label="Banner de Twitch: el valle de día, el logotipo Psiké a la izquierda y Psiké sonriendo a la derecha"></canvas><span class="ol tag" style="left:8%;top:62%">un refugio dentro del caos de internet</span></div>
- <p class="note">Lienzo de 300×120 exportado a ×4. Deja libre la esquina inferior izquierda: en el perfil de Twitch ahí va tu foto.</p>
+ <div class="ban"><canvas class="px" id="tbBan" width="150" height="60" role="img" aria-label="Banner de Twitch: el valle de día, el logotipo Psiké a la izquierda y Psiké sonriendo a la derecha"></canvas><span class="ol tag" style="left:3%;top:64%">un refugio dentro del caos de internet</span></div>
+ <p class="note">Lienzo de 150×60 exportado a ×8: el valle se recorta más cerca para que Psiké se vea grande sin cambiar el tamaño del píxel. Deja libre la esquina inferior izquierda: en el perfil de Twitch ahí va tu foto.</p>
  <h3 style="margin-top:28px">Banner de YouTube · 2560×1440</h3>
  <div class="row" style="margin-bottom:10px"><button id="ytZones" aria-pressed="false">Ver zonas seguras</button></div>
  <div class="ban yt" id="ytBox"><canvas class="px" id="ytBan" width="320" height="180" role="img" aria-label="Banner de YouTube: el valle completo con el logotipo y Psiké dentro de la zona segura"></canvas>
@@ -367,8 +367,8 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   <i class="z ztv">TV</i><i class="z zpc">ordenador</i><i class="z zmo">móvil (zona segura)</i></div>
  <p class="note">Lienzo de 320×180 exportado a ×8. El logotipo, el lema y la cara de Psiké caben en la zona segura de 1546×423, la única que se ve en todos los dispositivos. El resto del valle solo aparece en la tele.</p>
  <h3 style="margin-top:28px">Pantalla sin conexión · 1920×1080</h3>
- <div class="ban"><canvas class="px" id="offBan" width="320" height="180" role="img" aria-label="Pantalla sin conexión: el lago de noche con luciérnagas y Psiké dormida"></canvas><span class="ol tag" style="left:50%;top:24%;transform:translateX(-50%)">Psiké está descansando · vuelve pronto</span></div>
- <p class="note">El lago nocturno del final del directo, con Psiké dormida. Exporta un bucle de 8 fotogramas como vídeo o GIF.</p>
+ <div class="ban"><canvas class="px" id="offBan" width="160" height="90" role="img" aria-label="Pantalla sin conexión: el lago de noche con luciérnagas y Psiké dormida"></canvas><span class="ol tag" style="left:3%;top:56%">Psiké está descansando<br>vuelve pronto</span></div>
+ <p class="note">El lago nocturno del final del directo, recortado a 160×90 (×12 = 1920×1080), con Psiké dormida y apoyada en el borde inferior. Exporta un bucle de 8 fotogramas como vídeo o GIF.</p>
  <h3 style="margin-top:28px">Paneles · 320 de ancho</h3>
  <div class="panels" id="panels"></div>
  <p class="note">Cabeceras de 160×32 exportadas a ×2. Textos de ejemplo.</p>
@@ -887,18 +887,19 @@ document.querySelectorAll('.badge .sz').forEach(el=>{const s=bdC[+el.dataset.i];
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d');
 const scBuf={};function sceneNow(v,ex,af){const k=v+ex;const c=scBuf[k]||(scBuf[k]=mk(320,180));c.putImageData(buildScene(v,ex),0,0);anim(c,v,ex,af);return c.canvas}
 const spBuf=mk(64,64);function spNow(exp,af,bl){spBuf.putImageData(sprite(exp,'aurora',af,bl,false),0,0);return spBuf.canvas}
-const wordBuf=document.createElement('canvas');
+const wordBuf=document.createElement('canvas'),wordSm=document.createElement('canvas');
 let pfVis=false;new IntersectionObserver(es=>es.forEach(e=>pfVis=e.isIntersecting),{rootMargin:'200px'}).observe($('perfiles'));
 function drawProfiles(af,bl,force){if(!pfVis&&!force)return;
  drawWord(wordBuf,'Psiké',24,af);const ww=wordBuf.width,wh=wordBuf.height;
- // twitch 300×120
- let c=$('tbBan').getContext('2d');c.drawImage(sceneNow('day','',af),-10,-44);c.drawImage(spNow('sonrisa',af,bl),200,58);c.drawImage(wordBuf,24,26);
+ drawWord(wordSm,'Psiké',16,af);
+ // twitch 150×60 (×8)
+ let c=$('tbBan').getContext('2d');c.drawImage(sceneNow('day','',af),-86,-34);c.drawImage(spNow('sonrisa',af,bl),84,-4);c.drawImage(wordSm,0,10);
  // youtube 320×180
  c=$('ytBan').getContext('2d');c.drawImage(sceneNow('day','',af),0,0);c.drawImage(spNow('sonrisa',af,bl),178,54);c.drawImage(wordBuf,Math.round(130-ww/2),64);
- // sin conexión
- c=$('offBan').getContext('2d');c.drawImage(sceneNow('night','end',af),0,0);c.drawImage(spNow('calma',af,true),128,100);c.drawImage(wordBuf,Math.round(160-ww/2),8);
- const zz=[[198,108],[204,100],[211,91]];zz.forEach(([x,y],i)=>{if((af>>1)%4<i)return;c.fillStyle=INK;c.fillRect(x-1,y-1,6,7);c.fillStyle='#F4F1EA';[[0,0],[1,0],[2,0],[3,0],[2,1],[1,2],[0,3],[1,3],[2,3],[3,3]].forEach(([a,b])=>c.fillRect(x+a,y+b+1,1,1))});
- drawAlert(af)}
+ // sin conexión 160×90 (×12)
+ c=$('offBan').getContext('2d');c.drawImage(sceneNow('night','end',af),-80,-60);c.drawImage(spNow('calma',af,true),90,26);c.drawImage(wordSm,2,16);
+ const zz=[[150,30],[143,22],[150,14]];zz.forEach(([x,y],i)=>{if((af>>1)%4<i)return;c.fillStyle=INK;c.fillRect(x-1,y-1,6,7);c.fillStyle='#F4F1EA';[[0,0],[1,0],[2,0],[3,0],[2,1],[1,2],[0,3],[1,3],[2,3],[3,3]].forEach(([a,b])=>c.fillRect(x+a,y+b+1,1,1))});
+}
 
 /* paneles 160×32 */
 function pixTitle(txt,fs){const G=glyphMask(txt,fs),g=blank(G.w+3,G.h+3);G.m.forEach(([x,y])=>g[y+1][x+1]='#F4F1EA');
@@ -918,18 +919,25 @@ function panelHead(t,ic){const c=mk(160,32);c.drawImage(sceneNow('dawn','',0),-8
 const AL={follow:{n:'Seguir',t:n=>`✦ Nueva mariposa ✦<br><b>${n}</b> ahora sigue el refugio`,s:'Campanita de cristal y un aleteo suave'},
  sub:{n:'Suscripción',t:n=>`El tercer ojo se abre<br><b>${n}</b> se queda · 6 meses`,s:'Cuenco tibetano corto, con eco'},
  bits:{n:'Bits',t:n=>`Lluvia de polvo de loto<br><b>${n}</b> soltó 500 bits`,s:'Tintineo de cascabeles y agua'},
- raid:{n:'Raid',t:n=>`¡Raid!<br><b>${n}</b> llega con 42 almas`,s:'Muchas alas a la vez y un acorde mayor'}};
-let alK=null,alT=0;const alNames=['hada_gris','musgo_lunar','loto404','neurona_exe'];
-function startAlert(k){alK=k;alT=0;const b=$('alBox');b.innerHTML=AL[k].t(alNames[Object.keys(AL).indexOf(k)]);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-function drawAlert(af){const cv=$('alFx'),c=cv.getContext('2d');c.drawImage(sceneNow('day','',af),0,0);c.drawImage(spNow(alK==='sub'?'revela':alK?'alegria':'calma',af,false),14,116);
- if(!alK)return;alT++;const t=alT;if(t>46){alK=null;$('alBox').classList.remove('on');return}
- const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x|0,y|0,1,1)},spk=(x,y,s)=>{for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')};
- if(alK==='follow'){const B=big(badge(3),2),x=-40+t*8,y=50+Math.sin(t/2)*14;c.drawImage(B,x,y);for(let i=1;i<6;i++)spk(x+18-i*9,y+18+Math.sin((t-i)/2)*6,(t+i)%3?0:1)}
- if(alK==='sub'){const P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p},o=Math.min(1,t/10),S=6,x0=160-24,y0=56;
-  TEYE.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;const yy=y0+15+(y*S-15)*o;c.fillStyle=cm[ch];c.fillRect(x0+x*S,yy,S,Math.max(1,S*o))}));
-  if(o>=1)for(let a=0;a<12;a++){const r=34+(t%6)*3,an=a/12*6.283;spk(160+Math.cos(an)*r,71+Math.sin(an)*r*.6,a%2)}}
- if(alK==='bits'){const L=lotus(),R=rng(9);for(let i=0;i<14;i++){const x=R()*300,sp=2+R()*3,y=(t*sp*2+R()*180)%220-30;if(i<5)c.drawImage(L,x,y);else spk(x,y,i%3?0:1)}}
- if(alK==='raid'){const B=big(badge(2),1);for(let i=0;i<14;i++){const row=Math.abs(i-7),x=-60+t*9-row*12+(i%2)*4,y=40+i*6+Math.sin((t+i)/2)*3;c.drawImage(B,x,y)}}}
+ raid:{n:'Raid',t:(n,v)=>`¡Raid!<br><b>${n}</b> llega con <b>${v}</b> ${v===1?'alma':'almas'}`,s:'Muchas alas a la vez y un acorde mayor'}};
+/* alertas a 12 fps, fotograma a fotograma */
+let alK=null,alT=0,alN=0,raidI=0;const alNames=['hada_gris','musgo_lunar','loto404','neurona_exe'],RAIDS=[5,18,42,120];
+function startAlert(k){alK=k;alT=0;if(k==='raid')alN=RAIDS[raidI++%RAIDS.length];const b=$('alBox');b.innerHTML=AL[k].t(alNames[Object.keys(AL).indexOf(k)],alN);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+let lotusC=null;const BF=[1,.6,.25,.6],bfBig=big(badge(3),2),bfSm=badge(2);
+function flap(c,B,x,y,t){const s=BF[t%4],w=Math.max(2,Math.round(B.width*s/2)*2);c.drawImage(B,Math.round(x+(B.width-w)/2),Math.round(y),w,B.height)}
+function drawAlert(){if(!pfVis&&!alK)return;const c=$('alFx').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('day','',f),0,0);
+ const t=alK?alT++:0;c.drawImage(spNow(alK==='sub'&&t>4?'revela':alK?'alegria':'calma',f,false),14,116);
+ if(!alK)return;if(t>48){alK=null;$('alBox').classList.remove('on');return}
+ const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x|0,y|0,1,1)},spk=(x,y,s)=>{if(s<0)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')};
+ const BOB=[0,-2,-4,-4,-2,0,2,2];
+ if(alK==='follow'){const x=-40+t*10,y=46+BOB[t%8];flap(c,bfBig,x,y,t);for(let i=1;i<=4;i++){const age=i*2;spk(x+18-age*10,46+BOB[(t-age)%8&7]+18,2-(i>>1))}}
+ if(alK==='sub'){const P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p},S=t===5?7:6,W=8*S,x0=160-W/2,y0=72-2.5*S;
+  const rows=t<2?[2]:t<4?[1,2,3]:[0,1,2,3,4];
+  TEYE.forEach((r,y)=>{if(!rows.includes(y))return;[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=t<2?P.r[1]:cm[ch];c.fillRect(x0+x*S,y0+y*S,S,S)})});
+  if(t>=5){const ring=[30,38,46][Math.floor((t-5)/3)%3];for(let a=0;a<12;a++){const an=a/12*6.283;spk(Math.round(160+Math.cos(an)*ring),Math.round(72+Math.sin(an)*ring*.6),(a+t)%2)}}}
+ if(alK==='bits'){const L=lotusC||(lotusC=lotus()),R=rng(9);for(let i=0;i<16;i++){const x=Math.round(R()*290)&~1,y=((t*6+Math.round(R()*200))%230)-30;if(i<6)c.drawImage(L,x,y&~1);else spk(x,y,(t+i)%3===0?1:0)}}
+ if(alK==='raid'){const n=Math.min(alN,40);for(let i=0;i<n;i++){const row=Math.floor(i/2)+1,side=i%2?1:-1,x=-30+t*9-row*9,y=74+side*row*5+BOB[(t+i)%8]/2;flap(c,bfSm,x,y,t+i)}}}
+setInterval(drawAlert,reduce?1500:83);
 
 $('alBtns').innerHTML=Object.entries(AL).map(([k,a])=>`<button data-k="${k}">${a.n}</button>`).join('');
 $('alBtns').onclick=e=>{const b=e.target.closest('button');if(b)startAlert(b.dataset.k)};
