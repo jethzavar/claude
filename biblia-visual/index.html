@@ -147,7 +147,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
   <div class="win"><div class="bar">vestuario.txt</div><div class="in">
    <table class="stack"><thead><tr><th>Capa</th><th>Pieza</th></tr></thead><tbody>
     <tr><td>1 · base</td><td>Blusa hueso con cuello bebé y mangas abullonadas de cuadros perla y niebla, con sombra en el pliegue.</td></tr>
-    <tr><td>2 · encima</td><td>Chaleco gris con ribete de encaje en festón (tinta y hueso).</td></tr>
+    <tr><td>2 · encima</td><td>Chaleco gris con escote en V que deja ver la blusa, con ribete de encaje (tinta y hueso) a lo largo de la V.</td></tr>
     <tr><td>3 · acento</td><td>Lazo negro con brillo grafito y colas de cuadros.</td></tr>
     <tr><td>4 · detalle</td><td>Cadena plateada con un colgante de ojo aurora.</td></tr>
    </tbody></table>
@@ -318,7 +318,7 @@ function build(exp,ek,f,blink,talk){
  // cuerpo
  E(32,67,25,18,(x,y,u,v,r)=>{const dx=x+.5-32,ax=Math.abs(dx),b=lt(u*1.3,v,r);
   if(ax>14){if(ax<15.2)return T('white',.15,x,y);return T(((x>>1)+(y>>1))&1?'white':'grey',b+.15,x,y)}
-  if(ax<=11&&y>=53){if(y===53)return x%3===1?{c:OUT,o:OUT,m:'ink'}:T('white',.9,x,y);if(y===54&&x%3===1)return{c:OUT,o:OUT,m:'ink'};return T('grey',b+.1,x,y)}
+  if(ax<=11.5&&y>=52){const vo=Math.max(0,(61-y)*.75);if(ax<vo)return T('white',b-.05,x,y);if(ax<vo+1.2)return(y%2)?T('white',.95,x,y):{c:OUT,o:OUT,m:'ink'};if(ax>10.5)return T('grey',b-.25,x,y);return T('grey',b+.1-(ax<vo+3?.08:0),x,y)}
   return T('white',b-.12,x,y)});
  for(let y=42;y<=50;y++)for(let x=28;x<=35;x++){const b=y<=44?.18:x>=34?.35:.6;S(x,y,{...T('skin',b,x,y),m:'skin'})}
  E(25.5,50,4.6,2.8,(x,y,u,v,r)=>T('white',lt(u,v,r)+.35,x,y));E(38.5,50,4.6,2.8,(x,y,u,v,r)=>T('white',lt(u,v,r)+.15,x,y));
@@ -339,7 +339,7 @@ function build(exp,ek,f,blink,talk){
  [[18,33,'#F4F1EA'],[19,33,'#C9C6CF'],[17,34,'#E6E2DC'],[18,34,'#3A3740'],[19,34,'#C9C6CF'],[18,35,'#C9C6CF'],[19,35,'#8C8994'],[17,32,'#FFFFFF']].forEach(([x,y,c])=>{S(x,y,{c,o:OUT,m:'wing'});S(63-x,y,{c:RP.wing[Math.max(1,RP.wing.indexOf(c)-1)]||c,o:OUT,m:'wing'})});
  // cejas
  const by=exp==='revela'?29:30;
- [[22,1],[23,0],[24,0],[25,0],[26,0]].forEach(([x,o])=>{S(x,by+o,T('hair',.6,x,0));const ry=exp==='duda'?by-1:by;S(63-x,ry+o,T('hair',.4,x,0))});
+ [[24,1],[25,0],[26,0],[27,0],[28,0]].forEach(([x,o])=>{S(x,by+o,T('hair',.6,x,0));const ry=exp==='duda'?by-1:by;S(63-x,ry+o,T('hair',.4,x,0))});
  // ojos
  const L=(pts,c)=>pts.forEach(([x,y])=>S(x,y,c));
  const eye=(ox,right,mode,gz)=>{const fx=right?ox+5:ox-1;
@@ -355,10 +355,10 @@ function build(exp,ek,f,blink,talk){
   S(ix+1,top+2,OUT);S(ix,top+1,'#FFFFFF');if(wide){S(ix+2,top+3,'#FFFFFF');for(let i=1;i<4;i++)S(ox+i,35,'#C9C6CF')}};
  let m={calma:'open',alegria:'happy',revela:'wide',duda:'open',trance:'closed',ups:'gt'}[exp];
  if(blink&&(m==='open'||m==='wide'))m='blink';
- const gz=exp==='duda'?1:0;eye(22,false,m,gz);eye(37,true,m,gz);
+ const gz=exp==='duda'?1:0;eye(24,false,m,gz);eye(35,true,m,gz);
  S(31,36,'#FFE9D6');S(33,37,'#D9927A');S(33,38,'#B86F5E');S(32,38,'#D9927A');
  // rubor
- for(let y=37;y<=38;y++)for(let x=23;x<=27;x++){const k=exp==='alegria'||exp==='trance'?.25:.62;if(bay(x,y)>k){S(x,y,'#F7B9CF');S(63-x,y,'#EBA0B8')}}
+ for(let y=37;y<=38;y++)for(let x=24;x<=28;x++){const k=exp==='alegria'||exp==='trance'?.25:.62;if(bay(x,y)>k){S(x,y,'#F7B9CF');S(63-x,y,'#EBA0B8')}}
  // boca
  const lp='#9C4A4A',lL='#E59A92',mo='#5A1F2A',tn='#E8838F';
  if(talk&&exp!=='revela'){if(exp==='alegria'){L([[29,40],[34,40]],mo);L([[30,40],[31,40],[32,40],[33,40]],'#F4F1EA');L([[30,41],[33,41]],mo);L([[31,41],[32,41]],tn);L([[31,42],[32,42]],mo)}
