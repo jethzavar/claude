@@ -71,6 +71,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .ban{position:relative;container-type:inline-size;border:3px solid #141216;box-shadow:6px 6px 0 #141216;overflow:hidden}.ban canvas{width:100%;height:auto}
 .tag{font:600 max(11px,2.1cqw) var(--px);color:#F4F1EA;background:#141216;padding:.2cqw 1cqw;white-space:nowrap}
 .yt .tag{font-size:max(10px,1.5cqw)}
+#tbTag,#offTag{text-align:center}
 .z{display:none;position:absolute;font:600 max(10px,1.3cqw) var(--px);font-style:normal;color:#141216;border:2px dashed;padding:2px 6px;align-items:flex-start}
 .showz .z{display:flex}.ztv{inset:0;border-color:#F4F1EA!important;color:#F4F1EA}.zpc{left:0;right:0;top:35.2%;height:29.4%;border-color:#FFE680!important;color:#FFE680;background:rgba(255,230,128,.08)}
 .zmo{left:19.8%;width:60.4%;top:35.2%;height:29.4%;border-color:#6FF3E3!important;color:#6FF3E3;justify-content:flex-end;background:rgba(111,243,227,.12)}
@@ -888,17 +889,21 @@ const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h
 const scBuf={};function sceneNow(v,ex,af){const k=v+ex;const c=scBuf[k]||(scBuf[k]=mk(320,180));c.putImageData(buildScene(v,ex),0,0);anim(c,v,ex,af);return c.canvas}
 const spBuf=mk(64,64);function spNow(exp,af,bl){spBuf.putImageData(sprite(exp,'aurora',af,bl,false),0,0);return spBuf.canvas}
 const wordBuf=document.createElement('canvas'),wordSm=document.createElement('canvas');
-const placeTag=(id,x,y,W,H)=>{const e=$(id);e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%'};
+/* logotipo + lema centrados juntos en la zona libre a la izquierda de Psiké, con el mismo margen arriba/abajo y a los lados */
+function groupLogo(c,cvId,tagId,freeR,gap){const cv=$(cvId),tag=$(tagId),W=cv.width,H=cv.height,gh=wordBase('Psiké',24).gh,gw=wordBase('Psiké',24).gw;
+ const L={l:15,r:39+gw,t:2,b:18+gh},ww=L.r-L.l,wh=L.b-L.t,cr=cv.getBoundingClientRect(),tr=tag.getBoundingClientRect(),k=cr.width?W/cr.width:1,tw=tr.width*k,th=tr.height*k;
+ const cx=freeR/2,top=(H-(wh+gap+th))/2;c.drawImage(wordBuf,Math.round(cx-ww/2)-L.l,Math.round(top)-L.t);
+ tag.style.left=((cx-tw/2)/W*100)+'%';tag.style.top=((top+wh+gap)/H*100)+'%'}
 let pfVis=false;new IntersectionObserver(es=>es.forEach(e=>pfVis=e.isIntersecting),{rootMargin:'200px'}).observe($('perfiles'));
 function drawProfiles(af,bl,force){if(!pfVis&&!force)return;
  drawWord(wordBuf,'Psiké',24,af);const ww=wordBuf.width,wh=wordBuf.height;
  const LX=27,LB=15+wordBase('Psiké',24).gh;
  // twitch 300×120 (×4): valle y Psiké a ×2, logotipo estándar a ×1
- let c=$('tbBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('day','',af),86,34,150,60,0,0,300,120);c.drawImage(spNow('sonrisa',af,bl),0,0,64,64,168,-8,128,128);c.drawImage(wordBuf,4,22);placeTag('tbTag',4+LX,22+LB+6,300,120);
+ let c=$('tbBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('day','',af),86,34,150,60,0,0,300,120);c.drawImage(spNow('sonrisa',af,bl),0,0,64,64,168,-8,128,128);groupLogo(c,'tbBan','tbTag',172,6);
  // youtube 320×180
  c=$('ytBan').getContext('2d');c.drawImage(sceneNow('day','',af),0,0);c.drawImage(spNow('sonrisa',af,bl),178,54);c.drawImage(wordBuf,Math.round(130-ww/2),64);
  // sin conexión 320×180: valle y Psiké a ×2, logotipo estándar a ×1
- c=$('offBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('night','end',af),80,60,160,90,0,0,320,180);c.drawImage(spNow('calma',af,true),0,0,64,64,180,52,128,128);c.drawImage(wordBuf,6,40);placeTag('offTag',6+LX,40+LB+6,320,180);
+ c=$('offBan').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sceneNow('night','end',af),80,60,160,90,0,0,320,180);c.drawImage(spNow('calma',af,true),0,0,64,64,180,52,128,128);groupLogo(c,'offBan','offTag',186,8);
  const zz=[[300,60],[286,44],[300,28]];zz.forEach(([x,y],i)=>{if((af>>1)%4<i)return;c.fillStyle=INK;c.fillRect(x-2,y-2,12,14);c.fillStyle='#F4F1EA';[[0,0],[1,0],[2,0],[3,0],[2,1],[1,2],[0,3],[1,3],[2,3],[3,3]].forEach(([a,b])=>c.fillRect(x+a*2,y+b*2+2,2,2))});
 }
 
