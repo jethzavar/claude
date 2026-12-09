@@ -601,7 +601,8 @@ function wordBase(txt,fs){const k=txt+'|'+fs;if(wCache.has(k))return wCache.get(
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(grid[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])if(grid[y+b]?.[x+a]){o[y][x]=OUTL;break}}
  const res={o,W,H,ox,oy,gw:G.w,gh:G.h};wCache.set(k,res);return res}
 const WING=['.###.....','#wwg#....','#wcvg#...','#wvwgg#..','.#wggg##.','..##gg#g#','.#wg##gg#','#wwg#.##.','.###.....'];
-const TEYE=['...#####...','.##r111r##.','#rr1Gpp1rr#','#rr2ppp2rr#','#rr3ppp3rr#','.##r333r##.','...#####...'];
+/* el mismo tercer ojo del sprite (8×5), dibujado a ×2 */
+const TEYE=['..aaaa..','.bGiiib.','bmmppmmb','.bddddb.','..cccc..'];
 function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H=B.H+(mono?0:4);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const c=cv.getContext('2d');c.clearRect(0,0,W,H);const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
@@ -609,17 +610,18 @@ function drawWord(cv,txt,fs,f,mono){const B=wordBase(txt,fs),W=B.W+(mono?0:24),H
  const P=EYES[idEye],ic=P.cyc?[0,1,2].map(i=>P.cyc[(f+i)%5]):P.i,cm={'#':OUTL,w:'#F4F1EA',g:'#C9C6CF',G:'#E8FFF9',c:'#6FF3E3',v:'#A77BFF',r:P.r[1],p:P.p,1:ic[0],2:ic[1],3:ic[2]};
  const spr=(S,x0,y0,flip)=>S.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')px(flip?x0+row.length-1-x:x0+x,y0+y,cm[ch])}));
  if(!mono){const bob=f%8<4?0:1,wy=Y0+B.oy+Math.round(B.gh/2)-5+bob;spr(WING,X0+B.ox-12,wy,false);spr(WING,X0+B.ox+B.gw+3,wy,true)}
- if(!mono)drawEye(px,X0+B.ox+Math.floor((B.gw-11)/2),Y0+B.oy-10,f);
+ if(!mono)drawEye(px,X0+B.ox+Math.floor((B.gw-16)/2),Y0+B.oy-13,f);
  if(mono)return;const sp=[[X0+B.ox+B.gw-3,Y0+B.oy-4],[X0+B.ox+4,Y0+B.oy+B.gh+3],[X0+B.ox+Math.round(B.gw*.7),Y0+B.oy+B.gh+4]];
  sp.forEach(([x,y],i)=>{const s=(f+i*3)%8<3?2:(f+i*3)%8<6?1:0;if(!s)return;for(let k=-s;k<=s;k++){px(x+k,y,'#E8FFF9');px(x,y+k,'#E8FFF9')}px(x,y,'#FFFFFF')})}
-function drawEye(px,x0,y0,f){const P=EYES.aurora,cm={'#':OUTL,r:P.r[1],p:P.p,G:P.g,1:P.i[0],2:P.i[1],3:P.i[2]};
- TEYE.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')px(x0+x,y0+y,cm[ch])}));
- const on=f%8<5;[[-2,3],[12,3]].concat(on?[[-3,3],[13,3],[5,-2]]:[]).forEach(([x,y])=>px(x0+x,y0+y,P.g))}
+function drawEye(px,x0,y0,f){const P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};
+ const q=(x,y,h)=>{px(x0+x*2,y0+y*2,h);px(x0+x*2+1,y0+y*2,h);px(x0+x*2,y0+y*2+1,h);px(x0+x*2+1,y0+y*2+1,h)};
+ TEYE.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')q(x,y,cm[ch])}));
+ [[-1,1],[-1,2],[8,1],[8,2]].forEach(([x,y])=>q(x,y,P.g));if(f%8<5)[[-2,2],[9,2]].forEach(([x,y])=>q(x,y,P.g))}
 function drawMono(cv,txt,f){const L=/^(ps|ψ)/i.test(txt)?'Ψ':[...txt][0]||'?',c=cv.getContext('2d');c.clearRect(0,0,48,48);c.drawImage(ptSc.canvas,-(PT_X+8),-(PT_Y+4));
  const px=(x,y,h)=>{c.fillStyle=h;c.fillRect(x,y,1,1)};
  const tmp=document.createElement('canvas');drawWord(tmp,L.toUpperCase(),30,f,true);const B=wordBase(L.toUpperCase(),30);
- const top=Math.round((48-(B.gh+11))/2);
- drawEye(px,19,top,f);c.drawImage(tmp,24-B.ox-Math.floor((B.gw-1)/2),top+10-B.oy)}
+ const top=Math.round((48-(B.gh+13))/2);
+ drawEye(px,16,top,f);c.drawImage(tmp,24-B.ox-Math.floor(B.gw/2),top+13-B.oy)}
 
 /* ---------- registro y bucle ---------- */
 const state={exp:'calma',eye:'aurora',talk:false};
