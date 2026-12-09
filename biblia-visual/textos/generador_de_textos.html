@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psiké · generador de textos</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Karla:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#E6E2DC;color:#141216;font:15px/1.4 Karla,sans-serif;display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+aside{background:#F4F1EA;border-right:4px solid #141216;padding:16px;overflow:auto}
+h1{font:700 22px 'Pixelify Sans';margin:0 0 4px}h1+p{margin:0 0 14px;color:#3A3740}
+label{display:block;font:600 14px 'Pixelify Sans';margin:12px 0 4px}
+input,textarea,select{width:100%;font:15px Karla;padding:6px 8px;border:2px solid #141216;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button,.acc button{font:600 14px 'Pixelify Sans';padding:7px 10px;border:2px solid #141216;background:#fff;box-shadow:3px 3px 0 #141216;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#141216;color:#F4F1EA}
+.acc{display:flex;flex-direction:column;gap:10px;margin-top:18px}.acc button{background:#6FF3E3}
+.grupo{display:none}.grupo.on{display:block}
+main{padding:20px;display:flex;flex-direction:column;gap:10px}
+#vista{position:relative;width:100%;aspect-ratio:16/9;border:4px solid #141216;box-shadow:8px 8px 0 #141216;background:repeating-conic-gradient(#C9C6CF 0 25%,#F4F1EA 0 50%) 0 0/24px 24px;background-size:cover}
+#vista canvas{position:absolute;inset:0;width:100%;height:100%}
+small{color:#3A3740}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{border-right:0;border-bottom:4px solid #141216}}
+</style></head><body>
+<aside>
+ <h1>Generador de textos</h1>
+ <p>Escribe, mira cómo queda y descarga un PNG transparente para tu editor de video o para OBS.</p>
+ <div class="tabs" id="tabs">
+  <button data-t="concepto" aria-pressed="true">Concepto</button><button data-t="capitulo">Capítulo</button><button data-t="subtitulo">Subtítulo</button><button data-t="progreso">Progreso</button><button data-t="alerta">Alerta</button>
+ </div>
+ <div class="grupo on" data-g="concepto">
+  <label>Barra de la ventana</label><input id="c_barra" value="concepto.txt">
+  <label>Palabra</label><input id="c_titulo" value="Pareidolia">
+  <label>Definición</label><textarea id="c_texto">Ver caras donde no las hay. El área fusiforme de las caras prefiere un falso positivo a perderse a alguien.</textarea>
+  <label>Lado</label><select id="c_lado"><option value="izq">Izquierda</option><option value="der">Derecha</option></select>
+ </div>
+ <div class="grupo" data-g="capitulo">
+  <label>Texto del capítulo</label><input id="k_texto" value="Cap. 2 · El detector de caras">
+ </div>
+ <div class="grupo" data-g="subtitulo">
+  <label>Frase</label><textarea id="s_texto">Tu cerebro prefiere ver una cara de más que perderse una de verdad.</textarea>
+ </div>
+ <div class="grupo" data-g="progreso">
+  <label>Avance (%)</label><input id="p_avance" type="number" min="0" max="100" value="35">
+  <label>Marcas de capítulo (%) separadas por coma</label><input id="p_marcas" value="22,48,74">
+  <small>Para el video completo, exporta una imagen por capítulo o usa la barra del editor.</small>
+ </div>
+ <div class="grupo" data-g="alerta">
+  <label>Primera línea</label><input id="a_l1" value="El tercer ojo se abre">
+  <label>Nombre (en violeta)</label><input id="a_nom" value="musgo_lunar">
+  <label>Resto de la segunda línea</label><input id="a_l2" value="se queda · 6 meses">
+ </div>
+ <label>Fondo de la vista previa (no se exporta)</label>
+ <select id="fondo"><option value="">Cuadros (transparente)</option><option value="../05_youtube/fondos_video_ensayo/neurociencia.png">Neurociencia</option><option value="../05_youtube/fondos_video_ensayo/espiritualidad.png">Espiritualidad</option><option value="../05_youtube/fondos_video_ensayo/analogias.png">Analogías</option><option value="../05_youtube/fondos_video_ensayo/curiosidades.png">Curiosidades</option><option value="../04_escenas_obs/02_charla.png">Charla del directo</option></select>
+ <div class="acc">
+  <button id="bajarPantalla">Descargar PNG 1920×1080 (en su sitio)</button>
+  <button id="bajarRecorte">Descargar PNG recortado</button>
+ </div>
+ <p><small>El PNG "en su sitio" se coloca encima del video sin moverlo: ya está en la posición correcta.</small></p>
+</aside>
+<main><div id="vista"><canvas id="lienzo" width="1920" height="1080"></canvas></div></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('lienzo'),x=cv.getContext('2d');
+const U=19.2; /* 1cqw a 1920 px */
+const INK='#141216',HUESO='#F4F1EA',VIO='#5B3FA8',AUR='#6FF3E3';
+let tipo='concepto',caja=null;
+function lineas(txt,max){const out=[];for(const par of txt.split('\n')){let l='';for(const w of par.split(' ')){const p=l?l+' '+w:w;if(x.measureText(p).width>max&&l){out.push(l);l=w}else l=p}out.push(l)}return out}
+function sombra(X,Y,W,H,o){x.fillStyle=INK;x.fillRect(X+o,Y+o,W,H)}
+function marco(X,Y,W,H,b,col){x.fillStyle=col;x.fillRect(X,Y,W,b);x.fillRect(X,Y+H-b,W,b);x.fillRect(X,Y,b,H);x.fillRect(X+W-b,Y,b,H)}
+function dibujar(){x.clearRect(0,0,1920,1080);x.textBaseline='alphabetic';
+ if(tipo==='concepto'){const W=Math.round(36*U),b=Math.round(.35*U),sh=Math.round(.6*U),pad=Math.round(1.4*U);
+  x.font=`${Math.round(1.6*U)}px Karla`;const L=lineas($('c_texto').value,W-2*b-2*pad),lh=Math.round(1.6*U*1.3);
+  const barH=Math.round(1.4*U*1.45+.6*U),tit=Math.round(3.4*U);
+  const H=b+barH+Math.round(1*U)+tit+Math.round(.5*U)+(L[0]?L.length*lh:0)+pad+b;
+  const X=$('c_lado').value==='der'?1920-Math.round(4*U)-W-sh:Math.round(4*U),Y=Math.round(1080*.18);
+  sombra(X,Y,W,H,sh);x.fillStyle=HUESO;x.fillRect(X,Y,W,H);marco(X,Y,W,H,b,INK);
+  x.fillStyle=INK;x.fillRect(X,Y,W,b+barH);x.fillStyle=HUESO;x.font=`${Math.round(1.4*U)}px 'Pixelify Sans'`;
+  x.fillText($('c_barra').value,X+b+Math.round(.8*U),Y+b+barH*.7);x.textAlign='right';x.fillText('_  □  ×',X+W-b-Math.round(.8*U),Y+b+barH*.7);x.textAlign='left';
+  const ty=Y+b+barH+Math.round(1*U)+tit*.82;x.font=`700 ${tit}px 'Pixelify Sans'`;
+  x.save();x.beginPath();x.rect(X,Y+b+barH,W,Math.round(1*U)+tit*.55);x.clip();x.fillStyle=INK;x.fillText($('c_titulo').value,X+b+pad,ty);x.restore();
+  x.save();x.beginPath();x.rect(X,Y+b+barH+Math.round(1*U)+tit*.55,W,tit);x.clip();x.fillStyle='#3A3740';x.fillText($('c_titulo').value,X+b+pad,ty);x.restore();
+  x.fillStyle=INK;x.font=`${Math.round(1.6*U)}px Karla`;let yy=Y+b+barH+Math.round(1*U)+tit+Math.round(.5*U)+lh*.8;L.forEach(l=>{if(l)x.fillText(l,X+b+pad,yy);yy+=lh});
+  caja=[X,Y,W+sh,H+sh]}
+ if(tipo==='capitulo'){const fs=Math.round(1.6*U);x.font=`600 ${fs}px 'Pixelify Sans'`;const t=$('k_texto').value,b=Math.round(.25*U),px=Math.round(1*U),py=Math.round(.3*U);
+  const W=Math.ceil(x.measureText(t).width)+2*px+2*b,H=Math.round(fs*1.25)+2*py+2*b,X=Math.round(2*U),Y=Math.round(2*U);
+  x.fillStyle=INK;x.fillRect(X,Y,W,H);marco(X,Y,W,H,b,HUESO);x.fillStyle=HUESO;x.fillText(t,X+b+px,Y+b+py+fs*.95);caja=[X,Y,W,H]}
+ if(tipo==='subtitulo'){const fs=Math.round(2.6*U);x.font=`${fs}px VT323`;const L=lineas($('s_texto').value,Math.round(58*U)-2*U),lh=Math.round(fs*1.1),px=Math.round(1*U),py=Math.round(.2*U);
+  const W=Math.ceil(Math.max(...L.map(l=>x.measureText(l).width)))+2*px,H=L.length*lh+2*py,X=Math.round(960-W/2),Y=1080-Math.round(4.5*U)-H;
+  x.fillStyle=INK;x.fillRect(X,Y,W,H);x.fillStyle=HUESO;x.textAlign='center';L.forEach((l,i)=>x.fillText(l,960,Y+py+lh*(i+.8)));x.textAlign='left';caja=[X,Y,W,H]}
+ if(tipo==='progreso'){const H=Math.max(4,Math.round(.8*U)),Y=1080-H,p=Math.max(0,Math.min(100,+$('p_avance').value||0));
+  x.fillStyle='rgba(20,18,22,.6)';x.fillRect(0,Y,1920,H);x.fillStyle=AUR;x.fillRect(0,Y,Math.round(1920*p/100),H);
+  x.fillStyle=INK;$('p_marcas').value.split(',').map(Number).filter(v=>v>0&&v<100).forEach(v=>x.fillRect(Math.round(1920*v/100),Y,2,H));caja=[0,Y,1920,H]}
+ if(tipo==='alerta'){const fs=Math.round(2*U),b=Math.round(.3*U),sh=Math.round(.5*U),px=Math.round(2*U),py=Math.round(.8*U),lh=Math.round(fs*1.25);
+  const l1=$('a_l1').value,n=$('a_nom').value,l2=' '+$('a_l2').value;x.font=`600 ${fs}px 'Pixelify Sans'`;const w1=x.measureText(l1).width;
+  x.font=`700 ${fs}px 'Pixelify Sans'`;const wn=x.measureText(n).width;x.font=`600 ${fs}px 'Pixelify Sans'`;const w2=x.measureText(l2).width;
+  const W=Math.ceil(Math.max(w1,wn+w2))+2*px+2*b,H=2*lh+2*py+2*b,X=Math.round(1920*.58-W/2),Y=1080-Math.round(4*U)-H;
+  sombra(X,Y,W,H,sh);x.fillStyle=HUESO;x.fillRect(X,Y,W,H);marco(X,Y,W,H,b,INK);x.fillStyle=INK;x.textAlign='center';x.fillText(l1,X+W/2,Y+b+py+lh*.8);x.textAlign='left';
+  const sx=X+W/2-(wn+w2)/2,sy=Y+b+py+lh*1.8;x.font=`700 ${fs}px 'Pixelify Sans'`;x.fillStyle=VIO;x.fillText(n,sx,sy);x.font=`600 ${fs}px 'Pixelify Sans'`;x.fillStyle=INK;x.fillText(l2,sx+wn,sy);
+  caja=[X,Y,W+sh,H+sh]}}
+function bajar(c,nombre){c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
+const nombre=()=>`psike_${tipo}_${Date.now().toString(36)}.png`;
+$('bajarPantalla').onclick=()=>bajar(cv,nombre());
+$('bajarRecorte').onclick=()=>{const[X,Y,W,H]=caja.map(Math.round),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(cv,X,Y,W,H,0,0,W,H);bajar(c,nombre())};
+$('tabs').onclick=e=>{const bt=e.target.closest('button');if(!bt)return;tipo=bt.dataset.t;document.querySelectorAll('#tabs button').forEach(q=>q.setAttribute('aria-pressed',q===bt));document.querySelectorAll('.grupo').forEach(g=>g.classList.toggle('on',g.dataset.g===tipo));dibujar()};
+document.querySelectorAll('input,textarea,select').forEach(el=>el.addEventListener('input',dibujar));
+$('fondo').onchange=e=>{$('vista').style.backgroundImage=e.target.value?`url("${e.target.value}")`:'';dibujar()};
+document.fonts.load("700 20px 'Pixelify Sans'").then(()=>Promise.all([document.fonts.load('20px VT323'),document.fonts.load('20px Karla'),document.fonts.load("600 20px 'Pixelify Sans'")])).then(dibujar);dibujar();
+</script></body></html>

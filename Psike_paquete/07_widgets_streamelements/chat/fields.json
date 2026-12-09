@@ -1,0 +1,12 @@
+{
+  "maxMensajes": {"type": "number", "label": "Mensajes visibles", "value": 12, "min": 3, "max": 40},
+  "ocultarTras": {"type": "number", "label": "Ocultar mensajes tras (segundos, 0 = nunca)", "value": 0, "min": 0},
+  "tamLetra": {"type": "number", "label": "Tamaño de letra", "value": 22, "min": 12, "max": 48},
+  "tamBarra": {"type": "number", "label": "Tamaño del título", "value": 18, "min": 10, "max": 40},
+  "titulo": {"type": "text", "label": "Título de la ventana", "value": "chat.exe"},
+  "fondo": {"type": "colorpicker", "label": "Fondo de la ventana", "value": "rgba(20,18,22,0.35)"},
+  "estilo": {"type": "dropdown", "label": "Estilo", "value": "ventana", "options": {"ventana": "Ventana retro", "sinFondo": "Solo los mensajes"}},
+  "colores": {"type": "dropdown", "label": "Color de los nombres", "value": "paleta", "options": {"paleta": "Paleta de Psiké", "twitch": "Color de Twitch de cada persona"}},
+  "ocultarComandos": {"type": "dropdown", "label": "Ocultar comandos (!)", "value": "si", "options": {"si": "Sí", "no": "No"}},
+  "ignorar": {"type": "text", "label": "Ignorar a (separados por coma)", "value": "streamelements,nightbot,streamlabs"}
+}

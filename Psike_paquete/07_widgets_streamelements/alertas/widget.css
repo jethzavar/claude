@@ -1,0 +1,8 @@
+/* Psiké · alertas: el recuadro de texto con la fuente pixelada */
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+#cielo{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#caja{position:absolute;left:{{posicion}}%;bottom:7.7vw;transform:translate(-50%,170%);visibility:hidden;text-align:center;
+ background:#F4F1EA;color:#141216;border:.3vw solid #141216;box-shadow:.5vw .5vw 0 #141216;padding:.8vw 2vw;
+ font:600 {{tamLetra}}vw/1.25 'Pixelify Sans',monospace;transition:transform .3s steps(4),visibility .3s;white-space:nowrap}
+#caja b{color:#5B3FA8;font-weight:700}
+#caja.on{transform:translate(-50%,0);visibility:visible}

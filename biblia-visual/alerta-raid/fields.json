@@ -1,9 +1,0 @@
-{
-  "maxMariposas": {"type": "number", "label": "Máximo de mariposas en pantalla", "value": 40, "min": 1, "max": 80},
-  "minRaid": {"type": "number", "label": "Raid mínima para mostrar la alerta", "value": 1, "min": 1},
-  "duracion": {"type": "number", "label": "Duración (segundos)", "value": 5, "min": 3, "max": 15},
-  "sonido": {"type": "dropdown", "label": "Sonido", "value": "si", "options": {"si": "Sí", "no": "No"}},
-  "volumen": {"type": "slider", "label": "Volumen", "value": 0.8, "min": 0, "max": 1, "step": 0.05},
-  "palabra": {"type": "text", "label": "Plural (personas)", "value": "almas"},
-  "palabraUna": {"type": "text", "label": "Singular (persona)", "value": "alma"}
-}

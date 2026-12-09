@@ -1,7 +1,0 @@
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-#cielo{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-#caja{position:absolute;left:50%;bottom:6vh;transform:translate(-50%,170%);visibility:hidden;text-align:center;
- background:#F4F1EA;color:#141216;border:.35vw solid #141216;box-shadow:.6vw .6vw 0 #141216;padding:.9vw 2.4vw;
- font:600 2.6vw/1.25 'Pixelify Sans',monospace;transition:transform .3s steps(4),visibility .3s;white-space:nowrap}
-#caja b{color:#5B3FA8}
-#caja.on{transform:translate(-50%,0);visibility:visible}

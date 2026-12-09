@@ -1,0 +1,100 @@
+{
+  "posicion": {
+    "type": "number",
+    "label": "Posición horizontal del recuadro (%)",
+    "value": 50,
+    "min": 10,
+    "max": 90
+  },
+  "tamLetra": {
+    "type": "number",
+    "label": "Tamaño de letra (% del ancho)",
+    "value": 2,
+    "min": 1,
+    "max": 5,
+    "step": 0.1
+  },
+  "volumen": {
+    "type": "slider",
+    "label": "Volumen",
+    "value": 0.8,
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+  },
+  "duracion": {
+    "type": "number",
+    "label": "Duración de cada alerta (segundos)",
+    "value": 5,
+    "min": 3,
+    "max": 15
+  },
+  "maxMariposas": {
+    "type": "number",
+    "label": "Raid: máximo de mariposas",
+    "value": 40,
+    "min": 1,
+    "max": 80
+  },
+  "seguir1": {
+    "type": "text",
+    "label": "Seguir · línea 1",
+    "value": "✦ Nueva mariposa ✦"
+  },
+  "seguir2": {
+    "type": "text",
+    "label": "Seguir · línea 2",
+    "value": "{nombre} ahora sigue el refugio"
+  },
+  "sub1": {
+    "type": "text",
+    "label": "Suscripción · línea 1",
+    "value": "El tercer ojo se abre"
+  },
+  "sub2": {
+    "type": "text",
+    "label": "Suscripción · línea 2 (1er mes)",
+    "value": "{nombre} se une al refugio"
+  },
+  "subMeses": {
+    "type": "text",
+    "label": "Suscripción · línea 2 (renovación)",
+    "value": "{nombre} se queda · {cantidad} meses"
+  },
+  "regalo2": {
+    "type": "text",
+    "label": "Sub regalada · línea 2",
+    "value": "{remitente} le regala una sub a {nombre}"
+  },
+  "regaloVarias": {
+    "type": "text",
+    "label": "Varias subs regaladas · línea 2",
+    "value": "{nombre} regala {cantidad} subs"
+  },
+  "bits1": {
+    "type": "text",
+    "label": "Bits · línea 1",
+    "value": "Lluvia de polvo de loto"
+  },
+  "bits2": {
+    "type": "text",
+    "label": "Bits · línea 2",
+    "value": "{nombre} soltó {cantidad} bits"
+  },
+  "raid1": {
+    "type": "text",
+    "label": "Raid · línea 1",
+    "value": "¡Raid!"
+  },
+  "raid2": {
+    "type": "text",
+    "label": "Raid · línea 2",
+    "value": "{nombre} llega con {cantidad} almas"
+  },
+  "raidMin": {
+    "type": "number",
+    "label": "Raid mínima para mostrar la alerta",
+    "value": 1,
+    "min": 1
+  }
+}
