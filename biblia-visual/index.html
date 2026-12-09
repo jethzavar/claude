@@ -1033,7 +1033,7 @@ function glitchFx(ctx,f){const R=rng(f*131+7);
 
 /* ---------- intro y cierre de YouTube ---------- */
 let ytK=null,ytT=0;
-function startYt(k){ytK=k;ytT=0;playSnd(k==='intro'?'intro':'outro');const t=$('ytTag');t.classList.remove('on');t.textContent=k==='intro'?'neurociencia · espiritualidad · analogías · curiosidades':'gracias por pensar conmigo'}
+function startYt(k){ytK=k;ytT=0;playSnd(k==='intro'?'intro':'outro');const t=$('ytTag');t.classList.remove('on');t.style.top=k==='intro'?'':'54%';t.textContent=k==='intro'?'neurociencia · espiritualidad · analogías · curiosidades':'gracias por pensar conmigo'}
 let ytVis=false;new IntersectionObserver(es=>es.forEach(e=>ytVis=e.isIntersecting),{rootMargin:'200px'}).observe($('youtube'));
 function drawYt(){if(!ytVis&&!ytK)return;const cv=$('ytFx'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const t=ytK?ytT++:99,P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};
  const eye=(cx,cy,S,rows)=>TEYE.forEach((r,y)=>{if(rows&&!rows.includes(y))return;[...r].forEach((ch,x)=>{if(ch==='.')return;c.fillStyle=rows&&rows.length===1?P.r[1]:cm[ch];c.fillRect(cx-4*S+x*S,cy-2.5*S+y*S,S,S)})});
