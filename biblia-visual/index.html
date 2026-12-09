@@ -112,9 +112,22 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .stage{order:-1}
  .live .chatbox{position:static;width:auto;height:190px;outline:0;border:0;border-top:3px solid #141216}.live .msgs{font-size:17px}
  .card{width:46cqw;top:12%}.card p{display:none}}
-.big span{display:inline-block;animation:hop .9s steps(2,jump-none) infinite alternate;animation-delay:calc(var(--i)*-.11s)}
+.big span{display:inline-block;animation:hop .9s steps(2,jump-none) infinite alternate;animation-delay:calc((24 - var(--i))*-.11s)}
 @keyframes hop{to{transform:translateY(-.22em)}}
 .zv .big{font-size:6cqw}
+.tr{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tr i{position:absolute;left:0;right:0;height:0;background:#141216}.tr .lt{top:0;border-bottom:.4cqw solid #A77BFF}.tr .lb{bottom:0;border-top:.4cqw solid #A77BFF}
+
+.tr .te{position:absolute;left:50%;top:50%;width:22cqw;height:15.4cqw;transform:translate(-50%,-50%) scaleY(0);filter:drop-shadow(0 0 1.5cqw #6FF3E3)}
+.tr::after{content:"";position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(#fff 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
+.zv.go .tr i{animation:lid 1.1s steps(7) both}
+@keyframes lid{0%{height:0;border-width:0}30%,70%{height:51%;border-width:.4cqw}100%{height:0;border-width:0}}
+.zv.go .te{animation:te 1.1s steps(5) both}
+@keyframes te{0%,28%{transform:translate(-50%,-50%) scaleY(0)}42%,58%{transform:translate(-50%,-50%) scaleY(1)}72%,100%{transform:translate(-50%,-50%) scaleY(0)}}
+.zv.go .tr::after{animation:scan 1.1s steps(6) both}
+@keyframes scan{0%,100%{opacity:0}15%,85%{opacity:.5}50%{opacity:.2}}
+.zv.go canvas.bg{animation:gl 1.1s steps(10)}
+@keyframes gl{10%{transform:translateX(1.5%);filter:hue-rotate(80deg) saturate(1.6)}20%{transform:translateX(-1%)}30%{filter:hue-rotate(-40deg)}75%{transform:translateX(-1.5%);filter:hue-rotate(120deg) saturate(2)}85%{transform:translateX(.8%)}100%{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.dot,.big span{animation:none}.alert{transition:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
@@ -184,8 +197,8 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  <h2>El mundo, en pixel art</h2>
  <p>Psique vive en un valle verde de 2004: setos que forman laberintos, una cascada que cae de una montaña con halo, ojos enormes y translúcidos en el cielo, lotos en el lago y destellos de 4 puntas. Todos los fondos se dibujan a <b>320×180 píxeles</b>, que multiplicado por 6 da justo 1920×1080, con cielos en bandas tramadas, como en tus referencias. La cascada, el lago y los destellos están animados.</p>
  <h3 style="margin-top:26px">Pantallas del stream</h3>
- <p>Pulsa una pantalla para verla en grande, con sus animaciones.</p>
- <div class="scr zv" style="margin-bottom:26px"><div class="st"><canvas class="px bg" id="zvBg" width="320" height="180" aria-label="Pantalla del stream en grande"></canvas><span class="big" id="zvTxt"></span><canvas class="px mini" id="zvChar" width="64" height="64"></canvas></div></div>
+ <p>Pulsa una pantalla para verla en grande, con sus animaciones. El cambio entre pantallas usa la transición “Parpadeo del tercer ojo”.</p>
+ <div class="scr zv" style="margin-bottom:26px"><div class="st"><canvas class="px bg" id="zvBg" width="320" height="180" aria-label="Pantalla del stream en grande"></canvas><span class="big" id="zvTxt"></span><canvas class="px mini" id="zvChar" width="64" height="64"></canvas><div class="tr" aria-hidden="true"><i class="lt"></i><i class="lb"></i><canvas class="px te" width="10" height="7" data-k="opalo"></canvas></div></div></div>
  <div class="zones" id="zones"></div>
  <h3 style="margin-top:34px">Fondos para video ensayos</h3>
  <div class="zones" id="essays"></div>
@@ -535,7 +548,7 @@ const RN={skin:'Piel',hair:'Cabello',wing:'Alas',white:'Tela clara',grey:'Chalec
 $('ramps').innerHTML=Object.entries(RN).map(([k,n])=>`<div class="ramp">${n}<div>${RP[k].map(c=>`<span style="background:${c}" title="${c}"></span>`).join('')}<span style="background:${RIM[k]};flex:.6" title="luz de borde ${RIM[k]}"></span></div></div>`).join('')+'<p class="note">El último tono, más estrecho, es la luz de borde cian que viene del mundo.</p>';
 
 $('eyeOpts').innerHTML=Object.entries(EYES).map(([k,e])=>`<div class="win"><div class="in"><canvas class="px" width="10" height="7" data-k="${k}"></canvas><div><b style="font-family:var(--px)">${e.n}</b><br><small>${e.d}</small><br><code>${(e.cyc||e.i).concat(e.r[1],e.p).join(' ')}</code></div></div></div>`).join('');
-const eyeCv=[...$('eyeOpts').querySelectorAll('canvas')];
+const eyeCv=[...$('eyeOpts').querySelectorAll('canvas'),document.querySelector('.tr .te')];
 function drawEyeOpt(cv,f){const c=cv.getContext('2d'),P=EYES[cv.dataset.k],cy=i=>P.cyc?P.cyc[(f+i)%5]:P.i[i];c.clearRect(0,0,10,7);const px=(x,y,col)=>{c.fillStyle=col;c.fillRect(x,y,1,1)};
  [[3,1],[4,1],[5,1],[6,1]].forEach(([x,y])=>px(x,y,P.r[0]));[[2,2],[7,2],[1,3],[8,3],[2,4],[7,4]].forEach(([x,y])=>px(x,y,P.r[1]));[[3,5],[4,5],[5,5],[6,5]].forEach(([x,y])=>px(x,y,P.r[2]));
  px(3,2,P.g);[4,5,6].forEach(x=>px(x,2,cy(0)));[2,3,6,7].forEach(x=>px(x,3,cy(1)));[3,4,5,6].forEach(x=>px(x,4,cy(2)));px(4,3,P.p);px(5,3,P.p);[[0,3],[9,3]].forEach(([x,y])=>px(x,y,P.g))}
@@ -563,9 +576,10 @@ $('essays').innerHTML=ESS.map(([v,x,t,n,d])=>`<div class="win"><div class="thumb
 document.querySelectorAll('canvas.scn').forEach(cv=>regB(cv,cv.dataset.v||'day',cv.dataset.x||''));
 document.querySelectorAll('#zones canvas.mini').forEach(cv=>regS(cv,{exp:cv.dataset.e}));
 const zv=regB($('zvBg'),'dawn','start'),zvC={exp:'calma'},zvCv=$('zvChar');regS(zvCv,zvC);
-function selZone(i,scroll){const[v,x,n,u,d,big,ch]=ZONES[i];zv.v=v||'day';zv.ex=x;zv.drawn=false;$('zvTxt').innerHTML=big?letters(big):'';
+let trT;function selZone(i,scroll){const z=document.querySelector('.zv');document.querySelectorAll('.zone').forEach(q=>q.setAttribute('aria-pressed',q.dataset.i==i));if(scroll){z.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(!reduce){z.classList.remove('go');void z.offsetWidth;z.classList.add('go');clearTimeout(trT);trT=setTimeout(()=>swapZone(i),520);return}}swapZone(i)}
+function swapZone(i){const[v,x,n,u,d,big,ch]=ZONES[i];zv.v=v||'day';zv.ex=x;zv.drawn=false;$('zvTxt').innerHTML=big?letters(big):'';
  zvCv.style.display=ch?'block':'none';if(ch)zvC.exp=ch;zvCv.style.height=x==='game'?'38%':'46%';
- document.querySelectorAll('.zone').forEach(z=>z.setAttribute('aria-pressed',z.dataset.i==i));if(scroll)document.querySelector('.zv').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+}
 document.querySelectorAll('.zone').forEach(z=>{z.onclick=()=>selZone(+z.dataset.i,true);z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selZone(+z.dataset.i,true)}}});
 selZone(0);
 
