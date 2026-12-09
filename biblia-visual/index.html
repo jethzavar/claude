@@ -56,6 +56,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .wordscene{position:relative;aspect-ratio:16/9;border:2px solid var(--line);overflow:hidden}.wordscene canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .wordscene #wsWord{left:50%;top:44%;height:auto;transform:translate(-50%,-50%)}
 .monos{display:flex;gap:18px;align-items:flex-end}
+/* twitch */
+.emotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.emo .in{display:grid;gap:6px}
+.emo .sz{display:flex;gap:10px;align-items:flex-end}
+.emo canvas,.badge canvas,.ptsico canvas{image-rendering:pixelated;display:block}
+.emo b{font:700 18px var(--px)}.emo small{color:var(--sub);font-size:14px;line-height:1.3}
+.cm{font:17px/1.9 Karla;min-height:220px}.cm.dark{background:#18181B;color:#EFEFF1}.cm.light{background:#FFFFFF;color:#0E0E10}
+.cm img{width:28px;height:28px;vertical-align:middle;image-rendering:pixelated}.cm .b18{width:18px;height:18px;vertical-align:-3px;margin-right:4px;image-rendering:pixelated}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.badge .in{display:grid;gap:6px}.badge .sz{display:flex;gap:10px;align-items:flex-end}.badge b{font:700 18px var(--px)}.badge em{font:15px VT323;font-style:normal;color:var(--sub)}.badge small{font-size:14px;line-height:1.35}
+.ptsico{display:flex;gap:14px;align-items:flex-end}
 /* héroe */
 .hero{position:relative;overflow:hidden;min-height:560px}
 canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -146,7 +157,7 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#identidad">Identidad</a><a href="#montaje">Montaje</a></nav>
+<nav class="nav scroll" aria-label="Secciones"><a href="#ficha">Ficha</a><a href="#paleta">Paleta</a><a href="#mundo">Mundo</a><a href="#directo">Directo</a><a href="#ensayo">Video ensayo</a><a href="#identidad">Identidad</a><a href="#twitch">Twitch</a><a href="#montaje">Montaje</a></nav>
 
 <header class="band hero" id="top">
  <canvas class="px bg scn" width="320" height="180" data-v="day" aria-hidden="true"></canvas>
@@ -305,7 +316,34 @@ ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 14px;padding-left:4px}ol.step
  </tbody></table><p class="note">Exporta siempre con vecino más próximo, sin suavizar.</p></div></div>
 </div></section>
 
-<section class="band gingham" id="montaje"><div class="wrap">
+<section class="band gingham" id="twitch"><div class="wrap">
+ <h2>Twitch: emotes, insignias y puntos</h2>
+ <p>Todo sale del mismo sprite, del tercer ojo aurora y de la paleta del mundo. Los emotes son la cabeza del sprite a 28×28, sin reescalar, y se exportan a ×4 (112) y ×2 (56). Las insignias se dibujan a 18×18 para que se lean en el chat, y el icono de puntos a 28×28.</p>
+ <h3 style="margin-top:26px">Emotes</h3>
+ <div class="emotes" id="emotes"></div>
+ <div class="g2" style="margin-top:22px">
+  <div class="win chatmock"><div class="bar">chat · modo oscuro</div><div class="in cm dark" id="cmDark"></div></div>
+  <div class="win chatmock"><div class="bar">chat · modo claro</div><div class="in cm light" id="cmLight"></div></div>
+ </div>
+ <h3 style="margin-top:34px">Insignias de suscriptora: la metamorfosis</h3>
+ <p>Cada etapa cuenta lo que pasa cuando alguien se queda en el refugio: llega como oruga y acaba con el tercer ojo abierto.</p>
+ <div class="badges" id="badges"></div>
+ <h3 style="margin-top:34px">Puntos de canal: polvo de loto</h3>
+ <div class="g2">
+  <div class="win"><div class="bar">puntos_28.png<i>×4</i></div><div class="in"><div class="ptsico" id="pts"></div>
+   <p class="note">Un loto que se abre sobre su hoja, con el tercer ojo en el centro: la flor que crece limpia sobre el agua turbia. La moneda se llama <b>polvo de loto</b>.</p></div></div>
+  <div class="win"><div class="bar">canjes.txt</div><div class="in"><table><thead><tr><th>Canje</th><th>Polvo</th></tr></thead><tbody>
+   <tr><td><b>Respira conmigo</b>: un minuto de respiración guiada en directo</td><td>500</td></tr>
+   <tr><td><b>Pregunta al tercer ojo</b>: tu pregunta se lee en voz alta</td><td>1 000</td></tr>
+   <tr><td><b>Cambia la cara de Psiké</b>: eliges la expresión durante 1 minuto</td><td>1 500</td></tr>
+   <tr><td><b>Dato curioso</b>: Psiké cuenta uno al momento</td><td>2 000</td></tr>
+   <tr><td><b>Mariquita al refugio</b>: tu nombre en la flor de la pantalla de pausa</td><td>5 000</td></tr>
+   <tr><td><b>Elige el próximo ensayo</b>: votas entre 3 temas</td><td>20 000</td></tr>
+  </tbody></table><p class="note">Costes orientativos; ajústalos según cuántos puntos acumule tu comunidad.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="montaje"><div class="wrap">
  <h2>Cómo montarlo</h2>
  <div class="g2">
   <div class="win"><div class="bar">personaje.txt</div><div class="in"><ol class="steps">
@@ -623,6 +661,77 @@ function drawMono(cv,txt,f){const L=/^(ps|ψ)/i.test(txt)?'Ψ':[...txt][0]||'?',
  const top=Math.round((48-(B.gh+13))/2);
  drawEye(px,16,top,f);c.drawImage(tmp,24-B.ox-Math.floor(B.gw/2),top+13-B.oy)}
 
+/* ---------- twitch: emotes, insignias, puntos ---------- */
+const INK='#141216';
+function gridCv(g){const h=g.length,w=g[0].length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');g.forEach((r,y)=>r.forEach((col,X)=>{if(col){x.fillStyle=col;x.fillRect(X,y,1,1)}}));return c}
+function outlined(g,keep){const h=g.length,w=g[0].length,o=g.map(r=>r.slice());for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(g[y][x])continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(g[y+b]?.[x+a]&&!(keep&&keep[y+b]?.[x+a])){o[y][x]=INK;break}}return o}
+const blank=(w,h)=>Array.from({length:h},()=>Array(w).fill(null));
+const stamp=(g,pat,x0,y0,cm)=>pat.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.'&&g[y0+y]&&x0+x>=0&&x0+x<g[0].length)g[y0+y][x0+x]=cm[ch]||ch}));
+const EM_CM={p:'#F59AC0',W:'#FFFFFF',v:'#A77BFF',w:'#F4F1EA',a:'#6FF3E3',y:'#FFE680',h:'#E8FFF9'};
+const HEART=['pp.pp','pWppp','.ppp.','..p..'],QM=['.vv.','v..v','..v.','....','..v.'],ZZ=['ww','.w','w.','ww'],BANG=['a','a','a','.','a'],ESPK=['.h.','hWh','.h.'];
+const EMOTES=[
+ {k:'Hola',e:'alegria',u:'Saludar y dar la bienvenida.',fx:[[ESPK,0,2,1],[ESPK,25,3,1]]},
+ {k:'Amor',e:'sonrisa',u:'Gracias, cariño, apoyo.',fx:[[HEART,22,1]]},
+ {k:'Wow',e:'revela',u:'El dato que vuela la cabeza.',fx:[[BANG,25,1]]},
+ {k:'Hmm',e:'duda',u:'Preguntas, teorías, dudas.',fx:[[QM,23,0]]},
+ {k:'Zen',e:'trance',u:'Calma, respira, meditación.',halo:1},
+ {k:'Ups',e:'ups',u:'Fallos técnicos y vergüenza.'},
+ {k:'Zzz',e:'calma',blink:1,u:'Sueño, BRB, cerrando el directo.',fx:[[ZZ,24,0]]},
+ {k:'Lurk',e:'calma',dy:12,u:'Mirar en silencio desde el refugio.'},
+ {k:'Ojo',eye:1,u:'“Lo vi”: atención, revelación, tercer ojo.'}];
+/* emotes a 28×28 nativos: la cabeza del sprite, sin reescalar */
+function emote(E){const N=28,g=blank(N,N);
+ if(E.eye){const P=EYES.aurora,cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};
+  TEYE.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;for(let i=0;i<3;i++)for(let j=0;j<3;j++)g[6+y*3+j][2+x*3+i]=cm[ch]}));
+  const o=outlined(g);[[0,13],[27,13],[14,2],[14,25],[3,4],[24,4],[3,23],[24,23]].forEach(([x,y])=>o[y][x]=P.g);return gridCv(o)}
+ const d=sprite(E.e,'aurora',0,!!E.blink,false).data,ox=18,oy=15-(E.dy||0);
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,X=x-ox,Y=y-oy;if(d[i+3]&&X>=0&&X<N&&Y>=0&&Y<N)g[Y][X]=`rgb(${d[i]},${d[i+1]},${d[i+2]})`}
+ const ov=blank(N,N),gl=blank(N,N);
+ if(E.halo)for(let x=8;x<=19;x++){ov[1][x]='#6FF3E3';if(x<10||x>17)ov[2][x]='#B8FFF6'}
+ (E.fx||[]).forEach(([p,x,y,glow])=>stamp(glow?gl:ov,p,x,y,EM_CM));
+ const oo=outlined(ov);for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(oo[y][x])g[y][x]=oo[y][x];if(gl[y][x])g[y][x]=gl[y][x]}
+ return gridCv(g)}
+
+/* insignias 18×18 */
+function badge(n){const g=blank(18,18),P=EYES.aurora;
+ const ell=(cx,cy,rx,ry,fn)=>{for(let y=0;y<18;y++)for(let x=0;x<18;x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry;if(u*u+v*v<=1){const c=fn(x,y,u,v);if(c)g[y][x]=c}}};
+ const W=['#FFFFFF','#F4F1EA','#E6E2DC','#C9C6CF','#8C8994'],wing=(u,v)=>W[Math.max(0,Math.min(4,Math.floor(1.6+u*1.2+v*1.1)))];
+ const glow=[];
+ if(n===0){ // oruga sobre hoja
+  ell(9,13,8.4,3,(x,y,u,v)=>y===13?'#2F7A4E':v<0?'#9FE09A':'#46A060');
+  [[3.5,9.5,'#E6E2DC'],[6.5,8.6,'#C9C6CF'],[9.5,8.4,'#E6E2DC'],[12.5,8.8,'#C9C6CF']].forEach(([cx,cy,c])=>ell(cx,cy,1.9,1.9,(x,y,u,v)=>u<-.2&&v<-.2?'#FFFFFF':c));
+  ell(15,7,2.3,2.3,(x,y,u,v)=>u<-.2&&v<-.2?'#FFFFFF':'#F4F1EA');g[7][15]=P.i[1];g[6][15]=P.r[1];g[2][15]=INK;g[3][14]=INK;
+  [[6,8],[12,8]].forEach(([x,y])=>g[y][x]='#A77BFF')}
+ if(n===1){ // capullo
+  for(let x=3;x<=15;x++)g[2][x]=x%4===0?'#46A060':'#1E5A3A';g[3][9]='#C9C6CF';
+  ell(9,10.5,4.2,6.6,(x,y,u,v)=>y===8||y===12?'#A77BFF':W[Math.max(0,Math.min(4,Math.floor(1.8+u*1.6+v*.6)))]);
+  g[10][9]=P.i[1];g[10][8]=P.i[0];glow.push([4,6],[14,7],[4,14],[14,15],[9,17])}
+ if(n===2){ // mariposa recién nacida
+  [[-1],[1]].forEach(([s])=>{ell(9+s*3.6,7.5,3.4,3,(x,y,u,v)=>wing(u*s,v));ell(9+s*3,12.2,2.4,2.1,(x,y,u,v)=>wing(u*s,v)+'' )});
+  for(let y=6;y<=14;y++)g[y][9]=INK;g[4][7]=INK;g[5][8]=INK;g[4][11]=INK;g[5][10]=INK;g[7][6]='#F59AC0';g[7][12]='#F59AC0'}
+ if(n===3){ // mariposa con ocelos
+  [-1,1].forEach(s=>{ell(9+s*4.6,6,4.4,4.6,(x,y,u,v)=>wing(u*s,v));ell(9+s*3.6,13,3.3,3.4,(x,y,u,v)=>wing(u*s,v))});
+  [[4,5],[13,5]].forEach(([x,y])=>{g[y][x]=P.r[1];g[y][x+1]=P.r[1];g[y+1][x]=P.i[1];g[y+1][x+1]=P.p;g[y-1][x]=P.r[0];g[y-1][x+1]=P.r[0]});
+  g[13][5]='#F59AC0';g[13][12]='#F59AC0';for(let y=3;y<=15;y++)g[y][9]=INK;g[1][7]=INK;g[2][8]=INK;g[1][11]=INK;g[2][10]=INK}
+ if(n===4){ // tercer ojo abierto, ×2
+  const cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};
+  TEYE.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;for(let i=0;i<2;i++)for(let j=0;j<2;j++)g[4+y*2+j][1+x*2+i]=cm[ch]}));glow.push([9,1],[9,2],[9,15],[9,16],[2,3],[15,3],[2,14],[15,14])}
+ if(n===5){ // aura completa
+  for(let y=0;y<18;y++)for(let x=0;x<18;x++){const d=Math.hypot(x+.5-9,y+.5-9);if(d<=8.6)g[y][x]=d>7.6?(Math.atan2(y-9,x-9)*4|0)%2?'#6FF3E3':'#A77BFF':d<5.4?'#3D2F80':'#2B1F5C'}
+  const cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};stamp(g,TEYE,5,7,cm);
+  [[9,3],[3,9],[14,9],[9,14],[5,5],[12,5]].forEach(([x,y])=>g[y][x]='#E8FFF9');g[3][9]='#FFFFFF'}
+ const o=outlined(g);glow.forEach(([x,y])=>{if(!o[y][x])o[y][x]=P.g});return gridCv(o)}
+const BADGES=[['1 mes','Oruga','Recién llegada al refugio: todo empieza en una hoja.'],['3 meses','Capullo','Se queda a escuchar y algo cambia por dentro.'],['6 meses','Mariposa nueva','Las alas aún están arrugadas, pero ya vuela.'],['1 año','Mariposa con ocelos','Las alas ya tienen ojos: ve más allá.'],['2 años','Tercer ojo','El mismo ojo de Psiké: mira hacia dentro.'],['3 años o más','Aura completa','El ojo dentro del halo. Parte del refugio.']];
+
+/* puntos de canal: loto 28×28 */
+function lotus(){const N=28,g=blank(N,N),P=EYES.aurora,PK=['#FFE6F0','#F7B6D2','#F59AC0','#D9709F','#A8487A'];
+ const pet=(a,len,wid)=>{const bx=14,by=22,ca=Math.sin(a),sa=-Math.cos(a),cx=bx+ca*len/2,cy=by+sa*len/2;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=x+.5-cx,dy=y+.5-cy,p=dx*ca+dy*sa,q=-dx*sa+dy*ca,u=p/(len/2),w=wid*(1-.75*Math.max(0,u)**2),v=q/w;if(u*u+v*v<=1&&Math.abs(u)<=1){const t=1.6-u*1.2+(a<0?-v:v)*.6;g[y][x]=PK[Math.max(0,Math.min(4,Math.round(t)))]}}};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(x+.5-14)/13,v=(y+.5-23.5)/3.6;if(u*u+v*v<=1&&!(Math.abs(x-14)<2&&y>23))g[y][x]=v<-.2?'#7FD08A':v<.4?'#46A85C':'#2F7A4E'}
+ [[-1.5,9,2.6],[1.5,9,2.6],[-1.05,12,3],[1.05,12,3],[-.5,15,3.2],[.5,15,3.2],[0,17,3.4]].forEach(([a,l,w])=>pet(a,l,w));
+ const cm={a:P.r[0],b:P.r[1],c:P.r[2],G:P.g,i:P.i[0],m:P.i[1],d:P.i[2],p:P.p};stamp(g,TEYE,10,12,cm);
+ const o=outlined(g);[[14,2],[14,1],[4,6],[24,6],[2,14],[26,14]].forEach(([x,y])=>{if(!o[y][x])o[y][x]=P.g});return gridCv(o)}
+
 /* ---------- registro y bucle ---------- */
 const state={exp:'calma',eye:'aurora',talk:false};
 const sprites=[],scenes=[];
@@ -722,6 +831,21 @@ function drawId(af,bl,force){if(!idVis&&!force)return;
  drawWord(wsWord,idName,24,af);wsWord.style.width=(wsWord.width/320*100)+'%';
  drawMono(monoCv,idName,af);const m2=mono2.getContext('2d');m2.clearRect(0,0,48,48);m2.drawImage(monoCv,0,0)}
 document.fonts?.load('700 24px "Pixelify Sans"').then(()=>{wCache.clear();drawId(f,false,true)});
+
+/* twitch */
+const big=(src,k)=>{const c=document.createElement('canvas');c.width=src.width*k;c.height=src.height*k;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,0,0,c.width,c.height);return c};
+const small=(src,w)=>{const c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,w);return c};
+const emC={};EMOTES.forEach(E=>emC[E.k]=emote(E));
+$('emotes').innerHTML=EMOTES.map(E=>`<div class="win emo"><div class="in"><div class="sz" data-k="${E.k}"></div><b>psike${E.k}</b><small>${E.u}</small></div></div>`).join('');
+document.querySelectorAll('.emo .sz').forEach(el=>{const s=emC[el.dataset.k];[big(s,4),big(s,2),s].forEach((c,i)=>{c.setAttribute('role','img');c.setAttribute('aria-label',`psike${el.dataset.k}, ${[112,56,28][i]} px`);el.appendChild(c)})});
+const emImg=k=>`<img src="${big(emC[k],2).toDataURL()}" alt="psike${k}" title="psike${k}">`;
+const bdC=BADGES.map((_,i)=>badge(i)),bImg=i=>`<img class="b18" src="${big(bdC[i],2).toDataURL()}" alt="${BADGES[i][1]}">`;
+const CMX=[[5,'#6FF3E3','musgo_lunar',`buenas noches ${emImg('Hola')}`],[1,'#F59AC0','loto404',`¿y si la pareidolia es soledad? ${emImg('Hmm')}`],[3,'#C49BFF','hada_gris',`${emImg('Wow')} ${emImg('Wow')}`],[0,'#7FD08A','nuevx_aqui',`primera vez aquí ${emImg('Amor')}`],[4,'#FFE680','neurona_exe',`${emImg('Ojo')} lo vi`],[2,'#A8F0FF','silencio_azul',`${emImg('Lurk')}`],[1,'#F7B9CF','polilla',`${emImg('Zzz')} me voy a dormir, gracias ${emImg('Zen')}`]];
+const cmHTML=CMX.map(([b,c,n,t])=>`<div>${bImg(b)}<b style="color:${c}">${n}</b>: ${t}</div>`).join('');
+$('cmDark').innerHTML=cmHTML;$('cmLight').innerHTML=cmHTML.replace(/color:#(6FF3E3|FFE680|A8F0FF|7FD08A|F7B9CF|C49BFF|F59AC0)/g,(m,h)=>'color:'+{'6FF3E3':'#0E8A80','FFE680':'#8A6A00','A8F0FF':'#24788A','7FD08A':'#2F7A4E','F7B9CF':'#B0406A','C49BFF':'#6A4AC0','F59AC0':'#B0406A'}[h]);
+$('badges').innerHTML=BADGES.map(([m,n,d],i)=>`<div class="win badge"><div class="in"><div class="sz" data-i="${i}"></div><em>${m}</em><b>${n}</b><small>${d}</small></div></div>`).join('');
+document.querySelectorAll('.badge .sz').forEach(el=>{const s=bdC[+el.dataset.i];[big(s,4),big(s,2),s].forEach((c,i)=>{c.setAttribute('role','img');c.setAttribute('aria-label',`${BADGES[+el.dataset.i][1]}, ${[72,36,18][i]} px`);el.appendChild(c)})});
+{const L=lotus();[big(L,4),big(L,2),L].forEach((c,i)=>{c.setAttribute('role','img');c.setAttribute('aria-label',`Icono de puntos de canal, ${[112,56,28][i]} px`);$('pts').appendChild(c)})}
 
 /* bucle */
 let f=0,blinkAt=14;
