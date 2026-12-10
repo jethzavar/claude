@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Psiké · generador de textos</title>
+<title>Jethzi · generador de textos</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Karla:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#E6E2DC;color:#141216;font:15px/1.4 Karla,sans-serif;display:grid;grid-template-columns:340px 1fr;min-height:100vh}
@@ -95,7 +95,7 @@ function dibujar(){x.clearRect(0,0,1920,1080);x.textBaseline='alphabetic';
   const sx=X+W/2-(wn+w2)/2,sy=Y+b+py+lh*1.8;x.font=`700 ${fs}px 'Pixelify Sans'`;x.fillStyle=VIO;x.fillText(n,sx,sy);x.font=`600 ${fs}px 'Pixelify Sans'`;x.fillStyle=INK;x.fillText(l2,sx+wn,sy);
   caja=[X,Y,W+sh,H+sh]}}
 function bajar(c,nombre){c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
-const nombre=()=>`psike_${tipo}_${Date.now().toString(36)}.png`;
+const nombre=()=>`jethzi_${tipo}_${Date.now().toString(36)}.png`;
 $('bajarPantalla').onclick=()=>bajar(cv,nombre());
 $('bajarRecorte').onclick=()=>{const[X,Y,W,H]=caja.map(Math.round),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(cv,X,Y,W,H,0,0,W,H);bajar(c,nombre())};
 $('tabs').onclick=e=>{const bt=e.target.closest('button');if(!bt)return;tipo=bt.dataset.t;document.querySelectorAll('#tabs button').forEach(q=>q.setAttribute('aria-pressed',q===bt));document.querySelectorAll('.grupo').forEach(g=>g.classList.toggle('on',g.dataset.g===tipo));dibujar()};

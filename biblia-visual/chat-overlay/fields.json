@@ -6,7 +6,7 @@
   "titulo": {"type": "text", "label": "Título de la ventana", "value": "chat.exe"},
   "fondo": {"type": "colorpicker", "label": "Fondo de la ventana", "value": "rgba(20,18,22,0.35)"},
   "estilo": {"type": "dropdown", "label": "Estilo", "value": "ventana", "options": {"ventana": "Ventana retro", "sinFondo": "Solo los mensajes"}},
-  "colores": {"type": "dropdown", "label": "Color de los nombres", "value": "paleta", "options": {"paleta": "Paleta de Psiké", "twitch": "Color de Twitch de cada persona"}},
+  "colores": {"type": "dropdown", "label": "Color de los nombres", "value": "paleta", "options": {"paleta": "Paleta de Jethzi", "twitch": "Color de Twitch de cada persona"}},
   "ocultarComandos": {"type": "dropdown", "label": "Ocultar comandos (!)", "value": "si", "options": {"si": "Sí", "no": "No"}},
   "ignorar": {"type": "text", "label": "Ignorar a (separados por coma)", "value": "streamelements,nightbot,streamlabs"}
 }

@@ -1,4 +1,4 @@
-/* Psiké · chat del directo (StreamElements, widget personalizado) */
+/* Jethzi · chat del directo (StreamElements, widget personalizado) */
 let CFG={maxMensajes:12,ocultarTras:0,titulo:'chat.exe',estilo:'ventana',colores:'paleta',ocultarComandos:'si',ignorar:'streamelements,nightbot,streamlabs'};
 /* colores de la paleta legibles sobre el fondo claro */
 const PALETA=['#5B3FA8','#16707A','#2F8F4E','#A8487A','#B8782A','#7A55D8','#24A8B8'];
