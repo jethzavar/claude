@@ -20,6 +20,7 @@ Todo lo de la biblia visual, listo para usar. Sigue la guía en orden: primero l
 | `08_sonidos` | Los 6 sonidos en WAV. | Editor de video y alertas. |
 | `09_textos` | **Generador de textos**: escribe y descarga PNG transparentes de concepto, capítulo, subtítulo, progreso y alerta. | Video ensayos y Shorts. |
 | `10_miniaturas_y_redes` | Miniaturas ilustradas (1280×720), las mismas ilustraciones como escenas para los videos (1920×1080), un carrusel collage de ejemplo (1080×1350) y pegatinas en pixel art. | YouTube, Instagram y TikTok. |
+| `11_web_y_tiktok` | Fondo de perfil de TikTok (día y noche), cabecera, fondo y botones pixelados para tu web en Canva, con instrucciones. | TikTok y Canva. |
 
 En cada carpeta, los archivos `prueba.html` se abren con doble clic en tu navegador para ver cómo funcionan.
 
