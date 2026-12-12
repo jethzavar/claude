@@ -15,6 +15,9 @@ Crea una cuenta de **Gmail** nueva, solo para el proyecto. YouTube funciona con 
 - Antes de crear nada, busca el nombre en las cuatro redes.
 - Ojo con la privacidad: Jethzi se parece a tu usuario personal. Si no quieres que se relacionen, no enlaces una cuenta con la otra ni sigas desde el proyecto a tus contactos personales.
 
+## Web (link en bio)
+**https://jethzi.mmm.page/** — va en la bio de todas las redes.
+
 ## Sobre el nombre (para el tráiler o un post fijado)
 > Jethzi viene de mi nombre completo. Escondido en él hay cuatro ideas: la que ve, compasión, una balsa que te mantiene a flote y algo bueno. Eso es lo que quiero que sea este lugar.
 
