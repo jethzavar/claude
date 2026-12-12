@@ -3,15 +3,15 @@
 Canva → Crear un diseño → **Sitio web**. Al publicar, Canva te da gratis una dirección del tipo `jethzi.my.canva.site`.
 
 ## Estructura (de arriba abajo)
-1. **Cabecera:** `web_cabecera_1800x600.png` a todo lo ancho. Debajo, en una línea: *un refugio dentro del caos de internet*.
+1. **Cabecera:** `web_cabecera_animada_1800x600.gif` (animada) o `web_cabecera_1800x600.png` (fija), a todo lo ancho. Debajo, en una línea: *un refugio dentro del caos de internet*.
 2. **Botones de enlaces:** `boton_twitch`, `boton_youtube`, `boton_instagram`, `boton_tiktok` y `boton_kofi`, uno debajo de otro. Selecciona cada imagen → icono de enlace (🔗) → pega la URL de esa red.
-3. **Sobre mí:** el retrato (`02_identidad/retrato`) a la izquierda y este texto a la derecha:
+3. **Sobre mí:** el retrato animado (`02_identidad/retrato/retrato_animado_512.gif`) a la izquierda y este texto a la derecha:
    > Soy Jethzi 🦋 Hago video ensayos sobre neurociencia, espiritualidad, analogías y curiosidades del mundo, y en directo pensamos juntxs. No soy experta: aprendo contigo, con fuentes y con calma.
 4. **De dónde sale mi nombre:**
    > Jethzi viene de mi nombre completo. Escondido en él hay cuatro ideas: la que ve, compasión, una balsa que te mantiene a flote y algo bueno. Eso es lo que quiero que sea este lugar.
 5. **Horario:** el `06_redes/horario_semanal_1080x1350.png`, o el texto del panel Horario.
 6. **Último video:** en Canva, Apps → YouTube, y pega el enlace del ensayo más reciente. Cámbialo cada vez que publiques.
-7. **Pie:** el monograma J (`02_identidad/monograma`) y el correo del proyecto para colaboraciones.
+7. **Pie:** el monograma J (`02_identidad/monograma/monograma_animado.gif` o `monograma_768.png`) y el correo del proyecto para colaboraciones.
 
 ## Estilo
 - **Fondo de la página:** `web_fondo_1920x1080.png`, o el color papel `#F4F1EA`.
@@ -22,3 +22,12 @@ Canva → Crear un diseño → **Sitio web**. Al publicar, Canva te da gratis un
 ## Antes de publicar
 - Mira la vista previa en **móvil**: casi todas las visitas vendrán del enlace de la bio en el teléfono.
 - No pongas tu nombre completo, tu ciudad ni tu trabajo.
+
+## Enlaces
+- Twitch: https://www.twitch.tv/jethzi_vt
+- YouTube: https://www.youtube.com/@jethzi_vt
+- Instagram: https://www.instagram.com/jethzi_vt/
+- TikTok: https://www.tiktok.com/@jethzi_vt
+- Ko-fi: https://ko-fi.com/jethzi_vt
+
+Los botones llevan el icono de cada red. `iconos_redes_780x156.png` trae los cinco iconos sueltos.
