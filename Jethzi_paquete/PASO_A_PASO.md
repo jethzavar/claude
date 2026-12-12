@@ -3,7 +3,7 @@
 Marca cada casilla al terminarla. No pases al siguiente paso hasta cerrar el anterior.
 
 ## Fase A · Cuentas
-- [ ] **Paso 1. Correo y seguridad.** Gmail nuevo (jethzi.vt@gmail.com o el que esté libre), verificación en dos pasos y un gestor de contraseñas.
+- [ ] **Paso 1. Correo y seguridad.** Gmail nuevo (jethzi.vtuber@gmail.com), verificación en dos pasos y un gestor de contraseñas.
 - [ ] **Paso 2. Reservar el nombre.** Crear @jethzi_vt en Twitch, YouTube, Instagram y TikTok el mismo día, aunque aún no publiques.
 - [ ] **Paso 3. Vestir los perfiles.** Foto, banners, descripciones, paneles de Twitch y marca de agua de YouTube.
 

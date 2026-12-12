@@ -3,7 +3,7 @@
 ## Correo
 Crea una cuenta de **Gmail** nueva, solo para el proyecto. YouTube funciona con cuentas de Google, así que todo queda en un mismo sitio.
 
-- Propuesta: **jethzi.vt@gmail.com**. Gmail no admite guiones bajos, pero sí puntos.
+- Correo del proyecto: **jethzi.vtuber@gmail.com**.
 - Activa la **verificación en dos pasos** desde el primer día.
 - Usa este correo para todas las redes. No uses tu correo personal ni el del trabajo.
 
