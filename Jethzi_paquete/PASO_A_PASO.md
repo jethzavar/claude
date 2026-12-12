@@ -8,7 +8,7 @@ Marca cada casilla al terminarla. No pases al siguiente paso hasta cerrar el ant
 - [x] **Paso 3. Vestir los perfiles.** Foto, banners, descripciones, paneles de Twitch y marca de agua de YouTube.
 
 ## Fase B · Tu ordenador
-- [ ] **Paso 4. Instalar programas.** OBS, Veadotube mini, Audacity, CapCut o DaVinci Resolve, Zotero.
+- [x] **Paso 4. Instalar programas.** OBS, Veadotube mini, Audacity, CapCut o DaVinci Resolve, Zotero.
 - [ ] **Paso 5. Jethzi en Veadotube.** Cargar las expresiones, ajustar la boca a tu voz y asignar teclas.
 - [ ] **Paso 6. Audio.** Filtros del micro en OBS y grabación de prueba.
 
