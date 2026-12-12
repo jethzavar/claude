@@ -1,0 +1,29 @@
+# Proyecto Jethzi (memoria para guiones y diseño)
+
+Canal de video ensayos (neurociencia, espiritualidad, analogías, curiosidades) + PNGTuber en Twitch. Personaje: **Jethzi** (@jethzi_vt). Todo se escribe en español.
+
+## Identidad
+- Toda la marca es pixel art. Titulares: fuente Jethzi Pixel (`Jethzi_paquete/02_identidad/tipografia/`). Cuerpo: Pixelify Sans.
+- Tercer ojo siempre color aurora. Un solo logotipo estándar (el del banner de YouTube).
+- Redes: pixel art + diseño naive/imperfecto, crudo y real; textos desordenados, collage, garabatos.
+- Privacidad: no usar nombre real completo, ciudad ni empleo en nada público; no vincular la cuenta personal (jethzavar) con las de Jethzi.
+
+## Tono de los guiones: refugio, no secta ni religión
+El centro del canal es el **bienestar, la empatía hacia los demás y el amor propio**, que se han perdido por lo negativo de internet. La espiritualidad es una herramienta de introspección, no una creencia que imponer.
+1. Hablar de **prácticas**, no de creencias: "hay quien lo vive así, y esto dice la ciencia".
+2. Presentar **varias tradiciones** como símbolos y cultura (loto de Lakshmi, Psique, budismo, psicología), nunca un dogma único.
+3. **Dudar en voz alta**: "esto aún no lo sé", "este estudio es pequeño". Nada de gurú ni de "la verdad".
+4. **Invitar, no prometer**: "prueba esto si te sirve"; nunca vender sanación ni salvación.
+5. **Comunidad abierta**: creyentes, ateos y escépticos caben; nada de "nosotros contra ellos".
+6. Repetir el **porqué** del canal: recuperar la empatía y querernos más, con calma y curiosidad.
+7. **Salud mental**: aclarar que no sustituye la terapia y recomendar ayuda profesional cuando venga al caso.
+8. **Contra la desinformación**: citar fuentes en la descripción, distinguir dato de opinión, buscar el estudio original.
+
+## Referentes de YouTube (qué tomar de cada uno)
+- jefillysh: ciencia con contexto, títulos directos y fuentes.
+- Psic. Hannah Anda (MyHealthyMindProject): rigor clínico con calidez.
+- Blanca Guilera, chillimica: miniaturas collage con recortes, flechas y garabatos.
+- Hablemos con la vida, hablando de la bida, Numinosa: personaje ilustrado como cara del canal.
+- Take it easy: tono íntimo de videopodcast.
+- Pinwin: escenas de videojuego (bloques) para narrar ideas de vida; análogo a nuestras escenas pixel art.
+- Adore Rodríguez: preguntas como títulos sobre material de archivo.
