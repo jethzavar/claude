@@ -31,3 +31,14 @@ Canva → Crear un diseño → **Sitio web**. Al publicar, Canva te da gratis un
 - Ko-fi: https://ko-fi.com/jethzi_vt
 
 Los botones llevan el icono de cada red. `iconos_redes_780x156.png` trae los cinco iconos sueltos.
+
+## Tipografía pixelada (actualización)
+- Los 7 botones (`boton_*.png`) usan ahora la **letra pixelada de Jethzi**, dibujada a mano píxel a píxel (la "e" ya no sale deforme).
+- Títulos de sección con la misma letra en `titulos/`:
+  - `titulo_*.png` (violeta): para paneles de papel claro.
+  - `titulo_*_claro.png` (blanco con contorno): para poner sobre el paisaje.
+- Para el texto corrido (párrafos), busca en el panel de fuentes de Canva una pixelada: prueba **Press Start 2P**, **VT323**, **Silkscreen** o **Pixelify Sans**, y usa la misma en toda la web. Si ninguna aparece, sube Pixelify Sans (gratis, licencia OFL, de Google Fonts) desde Brand Kit; en una cuenta de Education solo puede hacerlo quien administra el equipo.
+
+## Fondo en móvil
+Si en móvil el paisaje no llega hasta abajo, la imagen está como elemento y no como fondo:
+clic derecho sobre la imagen → **Establecer imagen como fondo**. Hazlo en cada sección (página) de la web.
