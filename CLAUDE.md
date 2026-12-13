@@ -27,3 +27,9 @@ El centro del canal es el **bienestar, la empatía hacia los demás y el amor pr
 - Take it easy: tono íntimo de videopodcast.
 - Pinwin: escenas de videojuego (bloques) para narrar ideas de vida; análogo a nuestras escenas pixel art.
 - Adore Rodríguez: preguntas como títulos sobre material de archivo.
+
+## Ritmo y propósito (decidido dic 2026)
+- **Propósito:** aprender y compartir lo que aprende ("aprender en público"). No competir ni crecer a toda costa.
+- **Descanso primero:** trabaja mié–dom de 1 pm a 7 pm; después del trabajo se baña y duerme. **Nada de directos ni grabaciones por la noche.** Tiempo libre: lunes y martes completos y las mañanas de mié–dom.
+- **Versión ligera:** empezar con carruseles de Instagram/Threads (sin cámara ni voz). Video ensayo como máximo 1 al mes; directos opcionales y de día. Prueba de un mes y revisar.
+- Sin rostro: Jethzi es la cara del proyecto.
