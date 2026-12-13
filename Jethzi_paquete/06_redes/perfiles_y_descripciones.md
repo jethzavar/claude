@@ -41,8 +41,8 @@ Crea una cuenta de **Gmail** nueva, solo para el proyecto. YouTube funciona con 
 >
 > No soy experta: estoy aprendiendo y quiero hacerlo contigo, con fuentes y con calma. Todas las fuentes de cada video están en su descripción.
 >
-> 🦋 Video ensayo nuevo cada dos semanas
-> 🔴 Directos en Twitch: lunes, jueves y algún domingo
+> 🦋 Aprendo en voz alta, a mi ritmo y sin prisa.
+> 🔴 Videos y directos llegarán poco a poco. Avisaré en Instagram.
 >
 > Un refugio dentro del caos de internet.
 
@@ -52,7 +52,7 @@ Crea una cuenta de **Gmail** nueva, solo para el proyecto. YouTube funciona con 
 ## Paneles de Twitch (texto bajo cada imagen)
 
 - **Sobre mí:** Soy Jethzi. Hago video ensayos sobre neurociencia, espiritualidad, analogías y curiosidades del mundo, y en directo charlamos, jugamos y pensamos juntxs. Esto es un refugio: pasa, quédate el tiempo que quieras.
-- **Horario:** Lunes 19:00 · El Laboratorio. Jueves 20:00 · charla y juego tranquilo. Domingo 20:00 · directo extra (a veces). Video ensayo nuevo cada 2 semanas.
+- **Horario:** Por ahora, directos sin horario fijo y siempre de día. Avisaré en Instagram y en la pestaña Agenda. (Panel con imagen: quitarlo hasta tener horario.)
 - **Reglas:** 1. Aquí se cuida a la gente. 2. Nada de odio ni de spoilers. 3. Las dudas son bienvenidas; las burlas, no. 4. Si alguien está mal, avisa a moderación.
 - **Redes:** YouTube · Instagram · TikTok (pon el enlace de cada una en el campo "URL de la imagen" del panel).
 - **Apoyo:** Si el refugio te hace bien, puedes sostenerlo con una suscripción, bits o una donación. Nunca es obligatorio: quedarte ya es apoyo.
