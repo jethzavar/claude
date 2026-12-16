@@ -38,8 +38,22 @@ h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
 #qBar{margin-top:6px}
 #mapCard{top:auto;right:12px;bottom:12px;padding:6px}
 #map{display:block;width:224px;height:80px}
-#menuBtn{position:absolute;left:12px;bottom:12px;background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 18px;font:600 18px Fredoka,sans-serif}
-#keys{position:absolute;left:130px;bottom:16px;color:var(--cream);font-size:13px;background:rgba(15,61,62,.75);padding:6px 10px;border-radius:10px}
+#tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+#tools button{background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 16px;font:600 18px Fredoka,sans-serif}
+#tools #photoBtn{background:var(--sun);color:var(--ink)}
+#saved{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--teal);color:var(--cream);font:600 14px Fredoka,sans-serif;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:5}
+#saved.on{opacity:.9}
+#pane textarea{width:100%;font:13px/1.3 ui-monospace,monospace;border:2px solid var(--teal);border-radius:12px;padding:8px;background:#fff;color:var(--ink);resize:vertical;-webkit-user-select:text;user-select:text;word-break:break-all}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(15,61,62,.35))}
+#langs{margin-top:14px;display:flex;gap:8px;justify-content:center}
+.lg{background:rgba(255,248,231,.2);color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:0 16px;font:600 15px Fredoka,sans-serif}
+.lg.on{background:var(--cream);color:var(--ink)}
+#photo .card{position:relative;max-width:min(440px,100%);max-height:94vh;overflow:auto;text-align:center;padding:12px}
+#phImg{display:block;width:100%;border-radius:12px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#photo .n{font-size:14px;color:#5d6f6c;margin:8px 0}
+.pbtns{display:flex;flex-wrap:wrap;justify-content:center}
+.pbtns .btn{font-size:16px;padding:0 14px}
+#keys{position:absolute;left:210px;bottom:16px;color:var(--cream);font-size:13px;background:rgba(15,61,62,.75);padding:6px 10px;border-radius:10px}
 #bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--teal);border-radius:14px;padding:6px 10px;font:600 15px/1.2 Fredoka,sans-serif;max-width:220px;text-align:center;pointer-events:none;display:none}
 #bubble::after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--teal);border-bottom:0}
 #toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;background:var(--sun);border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:8px 16px;font:600 17px Fredoka,sans-serif;max-width:min(90vw,420px);text-align:center;pointer-events:none;z-index:5}
@@ -106,8 +120,8 @@ h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
  #questCard{width:calc(100vw - 200px);padding:8px 10px}
  #qTitle{font-size:16px}#qDesc{font-size:13px}
 }
-@media (pointer:coarse){#menuBtn{bottom:auto;top:178px;font-size:15px;min-height:40px;padding:0 12px}}
-@media (pointer:coarse) and (max-width:700px){#menuBtn{top:166px}}
+@media (pointer:coarse){#tools{bottom:auto;top:178px}#tools button{font-size:15px;min-height:40px;padding:0 12px}}
+@media (pointer:coarse) and (max-width:700px){#tools{top:166px}}
 @media (prefers-reduced-motion:reduce){.fl{animation-duration:.01s}#toast{transition:none}}
 </style>
 </head>
@@ -116,22 +130,26 @@ h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
  <canvas id="c"></canvas>
  <div id="floats"></div>
  <div id="bubble"></div>
+ <div id="vig"></div>
  <div id="hud" hidden>
-  <div id="chaosCard" class="card"><div class="lbl">Caos</div><div id="chaos">0</div><div class="row"><span class="chip" id="cps">+0/s</span><span class="chip" id="combo" hidden>Racha x1</span></div></div>
-  <div id="susCard" class="card"><b id="susTxt">Dani: tranquilo</b><div class="bar"><i id="susBar"></i></div></div>
-  <div id="questCard" class="card"><div class="ch" id="qCh">Capítulo 1 · La Aspiradora 3000</div><div id="qTitle"></div><p id="qDesc"></p><div class="bar" id="qBar"><i id="qFill"></i></div></div>
+  <div id="chaosCard" class="card"><div class="lbl" data-t="chaos">Caos</div><div id="chaos">0</div><div class="row"><span class="chip" id="cps">+0/s</span><span class="chip" id="combo" hidden></span></div></div>
+  <div id="susCard" class="card"><b id="susTxt">Dani</b><div class="bar"><i id="susBar"></i></div></div>
+  <div id="questCard" class="card"><div class="ch" id="qCh" data-t="title_sub">Capítulo 1 · La Aspiradora 3000</div><div id="qTitle"></div><p id="qDesc"></p><div class="bar" id="qBar"><i id="qFill"></i></div></div>
   <div id="mapCard" class="card"><canvas id="map" width="448" height="160"></canvas></div>
-  <button id="menuBtn">Menú</button>
-  <div id="keys">WASD moverse · Espacio saltar · E patazo · Shift zoomies · arrastra para girar</div>
-  <div id="touch"><div id="joy"><div id="knob"><i></i></div></div><button class="tb" id="bJump">Saltar</button><button class="tb" id="bPaw">Patazo</button><button class="tb" id="bDash">Zoom</button></div>
+  <div id="tools"><button id="menuBtn" data-t="menu">Menú</button><button id="photoBtn" data-t="photo">Foto</button></div>
+  <div id="keys" data-t="keys"></div>
+  <div id="touch"><div id="joy"><div id="knob"><i></i></div></div><button class="tb" id="bJump" data-t="jump">Saltar</button><button class="tb" id="bPaw" data-t="paw">Patazo</button><button class="tb" id="bDash" data-t="zoom">Zoom</button></div>
  </div>
  <div id="toast"></div>
- <div id="dialog"><div class="card"><span class="chip" id="dName"></span><p id="dText"></p><div id="dNext">Toca o pulsa Espacio para seguir</div></div></div>
- <div id="title" class="ov on"><div class="box"><h1>Gato<br><span>destruye</span> casa</h1><p>Capítulo 1 · La Aspiradora 3000</p><div id="tBtns"><button class="btn" id="bNew">Nueva partida</button></div></div></div>
+ <div id="saved" data-t="saved">Guardado ✓</div>
+ <div id="dialog"><div class="card"><span class="chip" id="dName"></span><p id="dText"></p><div id="dNext" data-t="next"></div></div></div>
+ <div id="title" class="ov on"><div class="box"><h1 data-t="title_h">Gato<br><span>destruye</span> casa</h1><p data-t="title_sub">Capítulo 1 · La Aspiradora 3000</p><div id="tBtns"><button class="btn" id="bNew" data-t="new">Nueva partida</button></div><div id="langs"><button class="lg" data-l="es">Español</button><button class="lg" data-l="en">English</button></div></div></div>
  <div id="menu" class="ov"><div class="card"><div id="tabs"></div><div id="pane"></div></div></div>
- <div id="end" class="ov"><div class="card"><span class="chip hot">Capítulo 1 completado</span><h2>La Aspiradora 3000 cayó</h2><p>Pero alguien recibió su último mensaje. Allá arriba, más allá del techo, más allá del cielo, algo enorme empieza a encenderse.</p><p><b>Capítulo 2 · El barrio</b> está en desarrollo. Mientras tanto puedes seguir jugando: buscar calcetines, comprar mejoras, armar tu banda y romperlo todo.</p><button class="btn" id="bEnd">Seguir rompiendo cosas</button></div></div>
+ <div id="photo" class="ov"><div class="card"><img id="phImg" alt=""><p class="n" data-t="ph_hint"></p><div class="pbtns"><button class="btn" id="phCopy" data-t="ph_copy"></button><button class="btn alt" id="phAgain" data-t="ph_again"></button><button class="btn alt" id="phBack" data-t="ph_back"></button></div></div></div>
+ <div id="end" class="ov"><div class="card"><span class="chip hot" data-t="end_chip"></span><h2 data-t="end_h"></h2><p data-t="end_p1"></p><p data-t="end_p2"></p><button class="btn" id="bEnd" data-t="end_btn"></button></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lang.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
