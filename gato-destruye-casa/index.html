@@ -2,679 +2,136 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Gato destruye casa</title>
-<meta name="claude:search" content="Juego incremental en 3D en el que un gato naranja tira objetos de la mesa para generar caos. Cuando el humano llega, Michi tiene que actuar inocente: si cuela, ganas un multiplicador. Tiene mejoras, zonas que escalan de la cocina al universo, eventos de un chat de stream simulado y reinicio de nueve vidas. Parecido a un clicker o idle game cómico.">
+<meta name="claude:search" content="Juego de aventura y sigilo en 3D: controlas a Michi, un gato naranja que explora una casa, salta sobre los muebles y tira cosas para juntar caos sin que el humano lo vea. Tiene historia por capítulos con misiones, mejoras de salto que abren zonas nuevas, calcetines escondidos, sombreros y una banda que genera caos sola. Estilo cartoon, parecido a un juego de gato travieso en tercera persona con progresión incremental.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--house:#0f3d3e;--card:#16524f;--ink:#f3fff9;--soft:#a9d6cc;--accent:#ff5a4e;--sun:#ffc533;--dark:#062526}
+:root{color-scheme:light dark;--teal:#0f3d3e;--teal2:#16524f;--cream:#fff8e7;--coral:#ff5a4e;--sun:#ffc533;--mint:#a9d6cc;--ink:#14302f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--house);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;color:inherit}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--teal);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;min-height:44px}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#game{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:100vh;height:100dvh}
-#stage{position:relative;overflow:hidden;background:#ffd56b;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+#app{position:fixed;inset:0;touch-action:none}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
-.panel{position:absolute;background:rgba(6,37,38,.86);border-radius:16px;padding:10px 14px;backdrop-filter:blur(4px)}
-#hud{top:12px;left:12px;max-width:min(330px,calc(100% - 24px))}
-.brand{font:22px/1 'Lilita One',sans-serif;color:var(--sun);letter-spacing:.5px}
-#chaos{font:44px/1.05 'Lilita One',sans-serif;margin-top:4px}
-.sub{color:var(--soft);font-size:14px}
-.zone{margin-top:8px;font-weight:800;font-size:14px}
-.zone small{display:block;color:var(--soft);font-weight:600;font-size:13px}
-.bar{height:10px;background:#0b2e2f;border-radius:6px;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:6px;transition:width .2s}
-#sus{top:12px;right:12px;width:200px;font-size:13px;font-weight:800}
-#sus .bar i{background:var(--accent)}
-#sus.hot{animation:shake .25s infinite}
-@keyframes shake{50%{transform:translateX(2px)}}
-#chat{left:12px;bottom:12px;width:min(260px,40%);font-size:13px;line-height:1.35;padding:8px 12px}
-#chat p{margin:2px 0;overflow-wrap:anywhere}
-#chat b{color:var(--sun)}
-#chat p.vote b{color:var(--accent)}
-#chat:empty{display:none}
-#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:var(--accent);color:#fff;font:clamp(22px,4vw,38px)/1.1 'Lilita One',sans-serif;padding:12px 22px;border-radius:16px;text-align:center;max-width:90%;box-shadow:0 8px 0 #9c2a22;transition:.25s cubic-bezier(.3,1.6,.5,1)}
-#banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#banner small{display:block;font:800 15px/1.3 Nunito,sans-serif;margin-top:4px}
+.card{position:absolute;background:var(--cream);border:3px solid var(--teal);border-radius:16px;box-shadow:4px 4px 0 var(--teal);padding:10px 14px}
+.chip{display:inline-block;background:var(--teal);color:var(--cream);font:600 13px/1 Fredoka,sans-serif;padding:5px 9px;border-radius:999px}
+.chip.hot{background:var(--coral)}
+.chip.gold{background:var(--sun);color:var(--ink)}
+#chaosCard{top:12px;left:12px;min-width:200px}
+#chaosCard .lbl{font:600 14px Fredoka,sans-serif;color:#5d6f6c}
+#chaos{font:700 38px/1 Fredoka,sans-serif;color:var(--ink);margin:2px 0 6px}
+#chaosCard .row{display:flex;gap:6px;flex-wrap:wrap}
+#susCard{top:128px;left:12px;width:200px;padding:8px 12px}
+#susCard b{font:600 14px Fredoka,sans-serif}
+.bar{height:10px;border:2px solid var(--teal);border-radius:8px;overflow:hidden;background:#fff;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+#susBar{background:var(--coral)!important}
+#questCard{top:12px;right:12px;width:min(300px,calc(100vw - 250px))}
+#questCard .ch{font:600 12px Fredoka,sans-serif;color:var(--coral)}
+#qTitle{font:700 20px/1.1 Fredoka,sans-serif;margin:2px 0 4px}
+#qDesc{font-size:14px;margin:0}
+#qBar{margin-top:6px}
+#mapCard{top:auto;right:12px;bottom:12px;padding:6px}
+#map{display:block;width:224px;height:80px}
+#menuBtn{position:absolute;left:12px;bottom:12px;background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 18px;font:600 18px Fredoka,sans-serif}
+#keys{position:absolute;left:130px;bottom:16px;color:var(--cream);font-size:13px;background:rgba(15,61,62,.75);padding:6px 10px;border-radius:10px}
+#bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--teal);border-radius:14px;padding:6px 10px;font:600 15px/1.2 Fredoka,sans-serif;max-width:220px;text-align:center;pointer-events:none;display:none}
+#bubble::after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--teal);border-bottom:0}
+#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;background:var(--sun);border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:8px 16px;font:600 17px Fredoka,sans-serif;max-width:min(90vw,420px);text-align:center;pointer-events:none;z-index:5}
+#toast.on{transform:translate(-50%,0)}
 #floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fl{position:absolute;font:24px/1 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:1.5px #062526;paint-order:stroke;white-space:nowrap;transform:translate(-50%,0);animation:up 1.1s ease-out forwards}
-.fl small{font:800 14px Nunito,sans-serif;-webkit-text-stroke:0;background:#062526;padding:2px 6px;border-radius:6px;margin-left:4px}
-.fl.gold{color:var(--sun);font-size:34px}
-@keyframes up{to{transform:translate(-50%,-70px);opacity:0}}
-#swipe{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--accent);color:#fff;font:30px/1 'Lilita One',sans-serif;padding:16px 40px;border-radius:20px;box-shadow:0 7px 0 #9c2a22;transition:transform .06s}
-#swipe:active{transform:translateX(-50%) translateY(5px);box-shadow:0 2px 0 #9c2a22}
-#modal{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center}
-#modal[hidden]{display:none}
-.card{background:#fff8e7;color:#1d1a16;border-radius:18px;padding:16px;width:min(560px,100%);box-shadow:0 10px 0 rgba(0,0,0,.25)}
-.who{margin:0;color:var(--accent);font-weight:900;font-size:14px}
-.card h3{margin:2px 0 8px;font:26px/1.1 'Lilita One',sans-serif}
-#opts{display:grid;gap:8px}
-#opts button{text-align:left;background:#fff;border:2px solid #e8dcc0;padding:10px 12px;color:#1d1a16}
-#opts button:hover{border-color:var(--accent)}
-#opts button span{display:block;font-size:13px;color:#6b5f4c;font-weight:800;margin-top:2px}
-#verdict{margin:8px 0 0;font:22px/1.15 'Lilita One',sans-serif;min-height:0}
-#verdict:empty{display:none}
-#verdict.ok{color:#1d8a5a}#verdict.no{color:#c8322a}
-#shop{overflow-y:auto;padding:16px 16px 28px;background:var(--house)}
-#shop h2{font:24px/1.1 'Lilita One',sans-serif;margin:16px 0 10px;color:var(--sun)}
-#shop h2:first-child{margin-top:0}
-.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.up b{font-size:16px}
-.up b em{font-style:normal;color:var(--sun);margin-left:6px}
-.up p{margin:0;font-size:13px;color:var(--soft);grid-column:1}
-.up button{grid-row:1/3;grid-column:2;background:var(--accent);color:#fff;font-weight:900;padding:0 14px;min-width:92px}
-.up button:disabled,#lifeBtn:disabled{background:#2b6663;color:#8fb8b0;cursor:not-allowed}
-.up.locked{opacity:.55}
-#shop p.note{margin:0 0 10px;color:var(--soft);font-size:14px}
-.wide{width:100%;background:var(--sun);color:#1d1a16;font-weight:900}
-#stats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#stats li{background:var(--card);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--soft)}
-#stats li b{display:block;color:var(--ink);font:20px/1.1 'Lilita One',sans-serif}
-.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.row button{flex:1 1 140px;background:var(--card);font-weight:800;font-size:14px}
-.ghost{background:transparent!important;color:var(--soft);text-decoration:underline;font-size:14px;margin-top:6px;width:100%}
-#loading{position:absolute;inset:0;display:grid;place-items:center;font:28px 'Lilita One',sans-serif;color:#1d1a16;background:#ffd56b}
-@media(max-width:900px){
- #game{grid-template-columns:1fr;height:auto}
- #stage{height:68vh;height:68dvh;min-height:440px}
- #shop{overflow:visible}
- #chaos{font-size:34px}
- #sus{width:150px}
- #chat{display:none}
- #swipe{font-size:26px;padding:14px 32px}
+.fl{position:absolute;font:700 22px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px var(--teal);paint-order:stroke;white-space:nowrap;transform:translate(-50%,0);animation:up 1.1s ease-out forwards}
+.fl.big{color:var(--sun);font-size:30px}
+@keyframes up{to{transform:translate(-50%,-64px);opacity:0}}
+#dialog{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));display:none;z-index:4;cursor:pointer}
+#dialog .card{position:relative;padding:14px 18px 12px}
+#dName{position:absolute;top:-16px;left:16px}
+#dText{font:500 19px/1.35 Fredoka,sans-serif;margin:6px 0 4px;min-height:52px}
+#dNext{text-align:right;font-size:13px;color:#5d6f6c;font-weight:700}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(15,61,62,.55);z-index:6;padding:16px}
+.ov.on{display:grid}
+#title{background:linear-gradient(transparent 30%,rgba(15,61,62,.75))}
+#title .box{text-align:center;color:var(--cream)}
+#title h1{font:700 clamp(44px,9vw,92px)/.95 Fredoka,sans-serif;margin:0;color:var(--cream);-webkit-text-stroke:3px var(--teal);paint-order:stroke;text-shadow:6px 6px 0 var(--teal)}
+#title h1 span{color:var(--sun)}
+#title p{font:600 18px Fredoka,sans-serif;margin:10px 0 18px;text-shadow:0 2px 0 var(--teal)}
+.btn{background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 24px;font:600 20px Fredoka,sans-serif;margin:6px}
+.btn.alt{background:var(--cream);color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--teal)}
+#menu .card{position:relative;width:min(640px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;padding:0;overflow:hidden}
+#tabs{display:flex;gap:6px;padding:12px 12px 0;flex-wrap:wrap}
+#tabs button{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:0 14px;font:600 16px Fredoka,sans-serif}
+#tabs button.on{background:var(--teal);color:var(--cream)}
+#tabs .x{margin-left:auto;background:var(--coral);color:#fff}
+#pane{overflow-y:auto;padding:12px}
+#pane h3{font:700 20px Fredoka,sans-serif;margin:10px 0 6px}
+#pane p.n{margin:0 0 10px;color:#5d6f6c;font-size:14px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:#fff;border:2px solid var(--teal);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.it b{font:600 17px Fredoka,sans-serif}
+.it b em{font-style:normal;margin-left:6px}
+.it p{margin:0;font-size:13px;color:#5d6f6c;grid-column:1}
+.it button{grid-row:1/3;grid-column:2;background:var(--coral);color:#fff;border-radius:12px;padding:0 14px;min-width:96px;font:600 16px Fredoka,sans-serif;border:2px solid var(--teal)}
+.it button:disabled{background:#d9e4e1;color:#7f9490;cursor:not-allowed}
+.it.lock{opacity:.6}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stat{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:8px 10px;font-size:13px;color:#5d6f6c}
+.stat b{display:block;font:700 22px Fredoka,sans-serif;color:var(--ink)}
+.chap{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--teal);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.chap i{font:700 22px Fredoka,sans-serif;font-style:normal;width:30px;text-align:center;color:var(--coral)}
+.chap.lock{opacity:.55}
+#end .card{position:relative;text-align:center;max-width:520px}
+#end h2{font:700 34px/1.05 Fredoka,sans-serif;margin:4px 0 8px}
+#touch{display:none}
+@media (pointer:coarse){
+ #touch{display:block}
+ #keys{display:none}
+ #joy{position:absolute;left:0;bottom:0;width:50%;height:55%}
+ #knob{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid rgba(255,248,231,.8);background:rgba(15,61,62,.25);display:none;transform:translate(-50%,-50%)}
+ #knob i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--cream);border:3px solid var(--teal)}
+ .tb{position:absolute;border-radius:50%;border:3px solid var(--teal);box-shadow:3px 3px 0 var(--teal);font:600 15px Fredoka,sans-serif;color:#fff}
+ #bPaw{right:20px;bottom:96px;width:84px;height:84px;background:var(--coral)}
+ #bJump{right:112px;bottom:30px;width:74px;height:74px;background:var(--teal2)}
+ #bDash{right:24px;bottom:16px;width:64px;height:64px;background:var(--sun);color:var(--ink);display:none}
+ #mapCard{display:none}
 }
-@media(prefers-reduced-motion:reduce){#sus.hot{animation:none}.fl{animation-duration:.01s}#banner{transition:none}}
+@media (max-width:700px){
+ #chaosCard{min-width:0;padding:8px 10px}
+ #chaos{font-size:28px}
+ #susCard{top:100px;width:160px}
+ #questCard{width:calc(100vw - 200px);padding:8px 10px}
+ #qTitle{font-size:16px}#qDesc{font-size:13px}
+}
+@media (pointer:coarse){#menuBtn{bottom:auto;top:178px;font-size:15px;min-height:40px;padding:0 12px}}
+@media (pointer:coarse) and (max-width:700px){#menuBtn{top:166px}}
+@media (prefers-reduced-motion:reduce){.fl{animation-duration:.01s}#toast{transition:none}}
 </style>
 </head>
 <body>
-<main id="game">
- <section id="stage" aria-label="Escena del juego">
-  <canvas id="c"></canvas>
-  <div id="loading">Cargando a Michi…</div>
-  <div id="hud" class="panel">
-   <div class="brand">Gato destruye casa</div>
-   <div id="chaos">0</div>
-   <div class="sub"><span id="cps">0</span> de caos por segundo</div>
-   <div class="zone"><span id="zoneName">La cocina</span><div class="bar"><i id="zoneBar"></i></div><small id="zoneNext"></small></div>
-  </div>
-  <div id="sus" class="panel">Sospecha del humano<div class="bar"><i id="susBar"></i></div></div>
-  <div id="chat" class="panel" aria-live="off"></div>
-  <div id="floats"></div>
-  <div id="banner" role="status"></div>
-  <button id="swipe">¡Patazo!</button>
-  <div id="modal" hidden>
-   <div class="card">
-    <p class="who">El humano llegó</p>
-    <h3 id="humanLine">¿¡MICHI!?</h3>
-    <p class="who" style="color:#6b5f4c">¿Cómo actúa Michi?</p>
-    <div id="opts"></div>
-    <p id="verdict"></p>
-   </div>
-  </div>
- </section>
- <aside id="shop">
-  <h2>Mejoras de Michi</h2>
-  <div id="ups"></div>
-  <h2>Nueve vidas</h2>
-  <p class="note" id="livesTxt"></p>
-  <button id="lifeBtn" class="wide"></button>
-  <h2>Antecedentes penales</h2>
-  <ul id="stats"></ul>
-  <div class="row"><button id="chatTog">Chat del stream: sí</button><button id="mute">Sonido: sí</button></div>
-  <button id="reset" class="ghost">Borrar partida</button>
- </aside>
-</main>
+<div id="app">
+ <canvas id="c"></canvas>
+ <div id="floats"></div>
+ <div id="bubble"></div>
+ <div id="hud" hidden>
+  <div id="chaosCard" class="card"><div class="lbl">Caos</div><div id="chaos">0</div><div class="row"><span class="chip" id="cps">+0/s</span><span class="chip" id="combo" hidden>Racha x1</span></div></div>
+  <div id="susCard" class="card"><b id="susTxt">Dani: tranquilo</b><div class="bar"><i id="susBar"></i></div></div>
+  <div id="questCard" class="card"><div class="ch" id="qCh">Capítulo 1 · La Aspiradora 3000</div><div id="qTitle"></div><p id="qDesc"></p><div class="bar" id="qBar"><i id="qFill"></i></div></div>
+  <div id="mapCard" class="card"><canvas id="map" width="448" height="160"></canvas></div>
+  <button id="menuBtn">Menú</button>
+  <div id="keys">WASD moverse · Espacio saltar · E patazo · Shift zoomies · arrastra para girar</div>
+  <div id="touch"><div id="joy"><div id="knob"><i></i></div></div><button class="tb" id="bJump">Saltar</button><button class="tb" id="bPaw">Patazo</button><button class="tb" id="bDash">Zoom</button></div>
+ </div>
+ <div id="toast"></div>
+ <div id="dialog"><div class="card"><span class="chip" id="dName"></span><p id="dText"></p><div id="dNext">Toca o pulsa Espacio para seguir</div></div></div>
+ <div id="title" class="ov on"><div class="box"><h1>Gato<br><span>destruye</span> casa</h1><p>Capítulo 1 · La Aspiradora 3000</p><div id="tBtns"><button class="btn" id="bNew">Nueva partida</button></div></div></div>
+ <div id="menu" class="ov"><div class="card"><div id="tabs"></div><div id="pane"></div></div></div>
+ <div id="end" class="ov"><div class="card"><span class="chip hot">Capítulo 1 completado</span><h2>La Aspiradora 3000 cayó</h2><p>Pero alguien recibió su último mensaje. Allá arriba, más allá del techo, más allá del cielo, algo enorme empieza a encenderse.</p><p><b>Capítulo 2 · El barrio</b> está en desarrollo. Mientras tanto puedes seguir jugando: buscar calcetines, comprar mejoras, armar tu banda y romperlo todo.</p><button class="btn" id="bEnd">Seguir rompiendo cosas</button></div></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
-const $ = id => document.getElementById(id);
-if (!window.THREE) { $('loading').textContent = 'No se pudo cargar el 3D. Recarga la página.'; throw new Error('no three'); }
-const T = THREE;
-const rnd = (a, b) => a + Math.random() * (b - a);
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const U = ['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
-function fmt(n) {
-  if (n < 1000) return n < 10 ? String(Math.floor(n * 10) / 10).replace('.', ',') : Math.floor(n).toString();
-  let i = -1; while (n >= 1000 && i < U.length - 1) { n /= 1000; i++; }
-  return (n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : n.toFixed(0)).replace('.', ',') + ' ' + U[i];
-}
-
-/* ---------- datos ---------- */
-const ZONES = [
-  {n:'La cocina', min:0, m:1, wall:0xffd56b, objs:[['la taza','cup',0xffffff],['el plato','plate',0xf3ead2],['el vaso','glass',0xbfe8ff],['un huevo','egg',0xfff3d6],['el tarro de miel','jar',0xffb627]]},
-  {n:'La sala', min:600, m:10, wall:0xff9fb2, objs:[['el jarrón de la abuela','vase',0x3b7dd8],['la lámpara','lamp',0xffe066],['el control remoto','remote',0x333333],['la planta','plant',0x4caf50],['la foto de la boda','frame',0xc58b4a]], line:'Michi descubrió la sala. Hay cosas frágiles por todas partes.'},
-  {n:'La oficina del humano', min:25000, m:120, wall:0xb8e0d2, objs:[['la laptop','laptop',0x9aa5b1],['el monitor','monitor',0x222831],['el trofeo de bolos','trophy',0xffc533],['el café del lunes','cup',0x6f4e37],['la impresora','box',0xeeeeee]], line:'La oficina. Aquí el humano guarda su dignidad.'},
-  {n:'La ciudad', min:2e6, m:2000, wall:0x9ad1ff, objs:[['un coche','car',0xe63946],['el semáforo','tl',0x2b2d42],['el buzón','mailbox',0x1d70d1],['el camión de helados','car',0xffafcc],['la estatua del alcalde','trophy',0xa8a8a8]], line:'Michi creció. Nadie sabe cómo. Nadie quiere preguntar.'},
-  {n:'El planeta', min:3e8, m:40000, wall:0x1b1446, space:true, objs:[['un satélite','sat',0xd9d9d9],['la Luna','ball',0xcfcfcf],['una torre famosa','tower',0x8c6d46],['el wifi mundial','sat',0x4cc9f0],['una montaña','cone',0x6b8f71]], line:'El planeta entero cabe en la mesa. Mala noticia para el planeta.'},
-  {n:'El universo', min:8e10, m:1e6, wall:0x07061a, space:true, objs:[['el Sol','sun',0xffd23f],['Saturno','saturn',0xe9c46a],['un agujero negro','ball',0x151515],['la Vía Láctea','saturn',0xc77dff],['el sentido de la vida','box',0xff5a4e]], line:'Michi ya no rompe cosas. Rompe conceptos.'}
-];
-const UPS = [
-  {id:'claw', n:'Garras afiladas', d:'+1 de caos base en cada patazo', b:15, g:1.45},
-  {id:'intern', n:'Gatito becario', d:'Tira cosas sin que se lo pidas: +0,5 patazos/s', b:50, g:1.5, sps:.5},
-  {id:'ignore', n:'Ignorar al humano', d:'La sospecha sube 15% más lento', b:200, g:1.9},
-  {id:'keyboard', n:'Sentarse en el teclado', d:'Compra cosas en línea para luego romperlas: +3 patazos/s', b:400, g:1.55, sps:3},
-  {id:'eyes', n:'Mirada de inocencia', d:'+4% de probabilidad de que el humano te perdone', b:600, g:2.1, max:12},
-  {id:'zoom', n:'Zoomies de las 3 AM', d:'+25% a todo el caos', b:1500, g:2.3},
-  {id:'dog', n:'Contratar al perro', d:'Cobra en croquetas: +15 patazos/s', b:5000, g:1.6, sps:15},
-  {id:'raccoon', n:'Sindicato de mapaches', d:'Turno de noche: +90 patazos/s', b:75000, g:1.65, sps:90},
-  {id:'ghost', n:'Fantasma con ansiedad', d:'Nadie puede probar nada: +600 patazos/s', b:1.5e6, g:1.7, sps:600},
-  {id:'pigeon', n:'Palomas influencers', d:'Lo transmiten todo en vivo: +5.000 patazos/s', b:4e7, g:1.72, sps:5000}
-];
-const ACTS = [
-  [['Fingir que duermes','Cerrar los ojos y roncar muy fuerte','Hacerte bolita como si nada'], .85, 2],
-  [['Ronronear y frotarte en su pierna','Poner ojos de gatito y maullar bajito','Traerle un calcetín de regalo'], .58, 5],
-  [['Mirarlo fijo y tirar otra cosa','Culpar al perro con la mirada','Subirte a su cabeza'], .3, 12]
-];
-const ARRIVE = ['¿¡MICHI!? ¿Qué pasó aquí?','¿Por qué hay {o} en el piso?','Salí cinco minutos. CINCO.','Michi… ¿dónde está {o}?','Explícame esto. Ahora mismo.'];
-const YES = ['Ay, pobrecito, seguro fue el viento.','¿Quién es el gatito más lindo? ¡Tú!','Perdóname por dudar de ti, Michi.','Bueno, ya, ven aquí.','Seguro fue el perro. Siempre es el perro.'];
-const NO = ['Ni lo intentes, Michi.','Tienes pelos en la escena del crimen.','Ese truco lo hiciste ayer.','Hay cámara, Michi. Hay CÁMARA.','A la cama del perro, castigado.'];
-const USERS = ['michifan99','xX_gato_Xx','donpepino','abuela_del_jarron','tacocat_tv','nomelocreo','humano_triste','pelusa_gamer','bigotes_oficial','el_vecino_real'];
-const CHATTER = ['JAJAJAJA','el jarrón NOOO','michi presidente','el humano no sospecha nada','F por {o}','gato > humanidad','yo vi todo, fue el gato','10/10 destrucción','CLIP CLIP CLIP','RIP {o}','michi no tiene miedo','el humano va a llorar','dale otro patazo','¿y la sospecha? jajaja','esto es arte'];
-const EVENTS = [
-  {id:'pepino', w:30, n:'¡PEPINO!', d:'Michi pega un salto y tira TODO'},
-  {id:'atun', w:28, n:'¡LATA DE ATÚN!', d:'Caos x7 durante 12 segundos'},
-  {id:'aspiradora', w:20, n:'¡ASPIRADORA!', d:'Michi se esconde… pero la sospecha se borra'},
-  {id:'dorado', w:15, n:'¡OBJETO DORADO!', d:'Rómpelo tú: vale x50'},
-  {id:'gigante', w:7, n:'¡MICHI GIGANTE!', d:'Caos x15 durante 15 segundos'}
-];
-
-/* ---------- estado ---------- */
-const KEY = 'nofuiyo-v1';
-const fresh = () => ({chaos:0, total:0, all:0, up:{}, lives:0, broken:0, ok:0, fail:0, hits:0, zone:0, last:Date.now()});
-let S = fresh();
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
-const lvl = id => S.up[id] || 0;
-function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-
-let sus = 0, frenzy = {m:1, until:0}, punish = 0, atun = 0, giant = 0, hideUntil = 0, pendingGold = false, chatOn = true, muted = false, lastName = 'la taza';
-let now = 0;
-function globalMult() {
-  return (1 + .25 * lvl('zoom')) * (1 + .5 * S.lives) * (now < frenzy.until ? frenzy.m : 1) * (now < atun ? 7 : 1) * (now < giant ? 15 : 1) * (now < punish ? .5 : 1);
-}
-const hitValue = () => (1 + lvl('claw')) * ZONES[S.zone].m * globalMult();
-const sps = () => UPS.reduce((a, u) => a + (u.sps || 0) * lvl(u.id), 0);
-const cps = () => sps() * hitValue() * .6;
-function gain(v) { S.chaos += v; S.total += v; S.all += v; }
-
-/* ---------- sonido ---------- */
-let ac = null;
-function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); return muted ? null : ac; }
-function crash(big) {
-  const a = audio(); if (!a) return;
-  const len = a.sampleRate * (big ? .45 : .22), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = rnd(1800, 4200); f.Q.value = .8; g.gain.value = big ? .5 : .3;
-  s.connect(f).connect(g).connect(a.destination); s.start();
-}
-function tone(f1, f2, dur, type, vol) {
-  const a = audio(); if (!a) return;
-  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur);
-}
-const meow = () => { tone(650, 1050, .18, 'sawtooth', .08); setTimeout(() => tone(1000, 480, .28, 'sawtooth', .07), 170); };
-const pop = () => tone(500, 900, .1, 'square', .06);
-
-/* ---------- escena 3D ---------- */
-const stage = $('stage'), canvas = $('c');
-const renderer = new T.WebGLRenderer({canvas, antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = T.PCFSoftShadowMap;
-const scene = new T.Scene();
-const cam = new T.PerspectiveCamera(42, 1, .1, 100);
-scene.add(new T.HemisphereLight(0xffffff, 0x886655, .75));
-const sunL = new T.DirectionalLight(0xffffff, .75);
-sunL.position.set(4, 10, 6); sunL.castShadow = true; sunL.shadow.mapSize.set(1024, 1024);
-Object.assign(sunL.shadow.camera, {left:-8, right:8, top:8, bottom:-8});
-scene.add(sunL);
-
-const matCache = {};
-const M = (c, o) => { const k = c + JSON.stringify(o || {}); return matCache[k] || (matCache[k] = new T.MeshStandardMaterial(Object.assign({color:c, roughness:.6}, o))); };
-function mesh(geo, mat, x, y, z, parent) {
-  const m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = true; m.receiveShadow = true;
-  if (parent) parent.add(m); return m;
-}
-
-// piso a cuadros
-const ft = document.createElement('canvas'); ft.width = ft.height = 128;
-const fx = ft.getContext('2d');
-fx.fillStyle = '#e9f5ef'; fx.fillRect(0, 0, 128, 128); fx.fillStyle = '#2f8f83'; fx.fillRect(0, 0, 64, 64); fx.fillRect(64, 64, 64, 64);
-const ftex = new T.CanvasTexture(ft); ftex.wrapS = ftex.wrapT = T.RepeatWrapping; ftex.repeat.set(14, 10);
-const floor = mesh(new T.PlaneGeometry(40, 30), new T.MeshStandardMaterial({map:ftex, roughness:.9}), 0, 0, 8, scene);
-floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
-const wallMat = new T.MeshStandardMaterial({color:0xffd56b, roughness:1});
-const wall = mesh(new T.PlaneGeometry(40, 16), wallMat, 0, 8, -2.4, scene); wall.castShadow = false;
-const win = new T.Group(); win.position.set(-3.6, 4.6, -2.35); scene.add(win);
-mesh(new T.BoxGeometry(2.6, 2.1, .08), M(0xffffff), 0, 0, 0, win);
-mesh(new T.BoxGeometry(2.3, 1.8, .1), M(0x9fe3ff, {emissive:0x3a6f88}), 0, 0, .01, win);
-mesh(new T.BoxGeometry(.08, 1.8, .14), M(0xffffff), 0, 0, .02, win);
-const frameArt = mesh(new T.BoxGeometry(1.4, 1, .06), M(0x2f8f83), 3.6, 4.4, -2.35, scene);
-// estrellas
-const sg = new T.BufferGeometry(), sp = [];
-for (let i = 0; i < 400; i++) sp.push(rnd(-18, 18), rnd(1, 15), -2.3);
-sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
-const stars = new T.Points(sg, new T.PointsMaterial({color:0xffffff, size:.07})); stars.visible = false; scene.add(stars);
-// mesa
-const table = new T.Group(); scene.add(table);
-mesh(new T.BoxGeometry(6.4, .2, 2.4), M(0xb5793f), 0, 1.6, 0, table);
-for (const [x, z] of [[-2.9,-.95],[2.9,-.95],[-2.9,.95],[2.9,.95]]) mesh(new T.BoxGeometry(.2, 1.5, .2), M(0x8a5a2b), x, .75, z, table);
-const TOP = 1.7;
-
-/* ---------- objetos ---------- */
-function build(shape, c, gold) {
-  const g = new T.Group();
-  const m = gold ? M(0xffc533, {metalness:.85, roughness:.25, emissive:0x5a3c00}) : M(c);
-  const cyl = (rt, rb, h, y, mm, seg) => mesh(new T.CylinderGeometry(rt, rb, h, seg || 20), mm || m, 0, y, 0, g);
-  const box = (w, h, d, x, y, z, mm) => mesh(new T.BoxGeometry(w, h, d), mm || m, x, y, z, g);
-  const sph = (r, x, y, z, mm) => mesh(new T.SphereGeometry(r, 18, 14), mm || m, x, y, z, g);
-  let h = .4;
-  switch (shape) {
-    case 'cup': cyl(.22, .18, .4, .2); { const t = mesh(new T.TorusGeometry(.11, .035, 8, 16), m, .25, .22, 0, g); } break;
-    case 'plate': cyl(.4, .32, .06, .03); h = .1; break;
-    case 'glass': cyl(.17, .14, .45, .225, gold ? m : M(c, {transparent:true, opacity:.55})); h = .45; break;
-    case 'egg': sph(.2, 0, .26, 0).scale.y = 1.3; h = .52; break;
-    case 'jar': cyl(.22, .22, .38, .19); cyl(.23, .23, .08, .42, M(0x7a4a1e)); h = .46; break;
-    case 'vase': cyl(.16, .26, .6, .3); cyl(.13, .16, .18, .69); h = .78; break;
-    case 'lamp': cyl(.16, .18, .06, .03, M(0x444444)); cyl(.03, .03, .45, .27, M(0x444444)); cyl(.12, .3, .3, .62, gold ? m : M(c, {emissive:0x665500})); h = .78; break;
-    case 'remote': box(.16, .07, .5, 0, .035, 0); box(.06, .02, .06, 0, .08, -.15, M(0xff3b3b)); h = .1; break;
-    case 'plant': cyl(.2, .15, .32, .16, M(0xc0663a)); sph(.3, 0, .5, 0); sph(.18, .18, .68, .05); h = .8; break;
-    case 'frame': { const f = box(.42, .52, .05, 0, .27, 0); f.rotation.x = -.15; const p = box(.32, .4, .02, 0, .28, .03, M(0xfff8e7)); p.rotation.x = -.15; } h = .55; break;
-    case 'laptop': box(.62, .04, .42, 0, .02, 0); { const s = box(.62, .42, .03, 0, .23, -.2); s.rotation.x = -.25; } h = .45; break;
-    case 'monitor': box(.75, .48, .05, 0, .5, 0); cyl(.04, .04, .26, .13, M(0x555555)); cyl(.16, .18, .03, .015, M(0x555555)); h = .74; break;
-    case 'trophy': cyl(.12, .14, .12, .06); cyl(.03, .03, .14, .19); cyl(.2, .08, .3, .41); sph(.06, 0, .6, 0); h = .62; break;
-    case 'box': box(.48, .36, .42, 0, .18, 0); box(.3, .04, .2, 0, .37, 0, M(0x333333)); h = .4; break;
-    case 'car': box(.72, .22, .38, 0, .19, 0); box(.38, .18, .34, -.04, .38, 0); for (const [x, z] of [[-.22,.19],[.22,.19],[-.22,-.19],[.22,-.19]]) { const w = mesh(new T.CylinderGeometry(.1, .1, .06, 14), M(0x222222), x, .1, z, g); w.rotation.x = Math.PI / 2; } h = .48; break;
-    case 'tl': cyl(.03, .03, .55, .275, M(0x333333)); box(.18, .42, .15, 0, .76, 0); [[0xff3b3b,.9],[0xffd23f,.76],[0x3bd16f,.62]].forEach(([c2, y]) => sph(.05, 0, y, .08, M(c2, {emissive:c2, emissiveIntensity:.5}))); h = .97; break;
-    case 'mailbox': box(.06, .4, .06, 0, .2, 0, M(0x555555)); box(.26, .24, .4, 0, .52, 0); box(.04, .14, .02, .15, .64, .1, M(0xff3b3b)); h = .66; break;
-    case 'sat': box(.24, .24, .24, 0, .2, 0); box(.5, .02, .22, -.38, .2, 0, M(0x2a4dd8)); box(.5, .02, .22, .38, .2, 0, M(0x2a4dd8)); h = .35; break;
-    case 'ball': sph(.3, 0, .3, 0); h = .6; break;
-    case 'tower': cyl(.03, .32, .95, .475, m, 4); h = .95; break;
-    case 'cone': mesh(new T.ConeGeometry(.38, .65, 7), m, 0, .325, 0, g); mesh(new T.ConeGeometry(.13, .2, 7), M(0xffffff), 0, .56, 0, g); h = .65; break;
-    case 'sun': sph(.32, 0, .32, 0, gold ? m : M(c, {emissive:0xff8c00, emissiveIntensity:.8})); h = .64; break;
-    case 'saturn': sph(.24, 0, .3, 0); { const r = mesh(new T.TorusGeometry(.38, .04, 8, 30), M(0xfff1c1), 0, .3, 0, g); r.rotation.x = 1.2; } h = .6; break;
-  }
-  g.userData.h = h;
-  return g;
-}
-
-const SLOTX = [-2.6, -1.6, -.75, .75, 1.6, 2.6];
-const slots = SLOTX.map((x, i) => ({i, x, obj:null, gold:false, name:'', respawn:.2 + i * .12}));
-const flying = [];
-function spawn(s) {
-  const z = ZONES[S.zone], [name, shape, col] = pick(z.objs);
-  const gold = pendingGold || Math.random() < 1 / 160; pendingGold = false;
-  const g = build(shape, col, gold);
-  g.position.set(s.x + rnd(-.1, .1), TOP, rnd(.25, .6)); g.rotation.y = rnd(-.6, .6); g.scale.setScalar(.01);
-  g.traverse(o => { o.userData.slot = s.i; });
-  scene.add(g); s.obj = g; s.gold = gold; s.name = name; s.grow = 0;
-}
-function dispose(g) { scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-
-// fragmentos
-const shardGeo = new T.BoxGeometry(.09, .09, .09);
-const shards = [];
-function shatter(p, color, big) {
-  const n = big ? 26 : 14;
-  for (let k = 0; k < n; k++) {
-    let s = shards.find(x => !x.alive);
-    if (!s) { if (shards.length > 220) break; s = {m:mesh(shardGeo, M(color), 0, 0, 0, scene)}; shards.push(s); }
-    s.m.material = M(color); s.m.visible = true; s.alive = true; s.t = 0;
-    s.m.position.copy(p); s.m.position.y = .08; s.m.scale.setScalar(rnd(.6, 1.6));
-    s.v = new T.Vector3(rnd(-3, 3), rnd(2, 5.5), rnd(-1.5, 3));
-    s.r = new T.Vector3(rnd(-9, 9), rnd(-9, 9), rnd(-9, 9));
-  }
-}
-
-/* ---------- Michi ---------- */
-const cat = new T.Group(); cat.position.set(0, TOP, -.55); scene.add(cat);
-const OR = M(0xf28c28), ORD = M(0xc9611a), WH = M(0xfff3e0), PK = M(0xff8fa3), BK = M(0x111111);
-const body = mesh(new T.SphereGeometry(.55, 24, 18), OR, 0, .5, 0, cat); body.scale.set(1, .9, 1.1);
-mesh(new T.SphereGeometry(.36, 20, 16), WH, 0, .52, .34, cat).scale.set(1, 1.1, .6);
-const head = new T.Group(); head.position.set(0, 1.12, .22); cat.add(head);
-mesh(new T.SphereGeometry(.44, 24, 18), OR, 0, 0, 0, head).scale.set(1.08, .95, 1);
-mesh(new T.SphereGeometry(.22, 16, 12), WH, 0, -.13, .3, head).scale.set(1.3, .8, .8);
-for (const s of [-1, 1]) {
-  const ear = mesh(new T.ConeGeometry(.15, .32, 4), OR, s * .25, .38, -.02, head); ear.rotation.z = -s * .3; ear.rotation.y = Math.PI / 4;
-  const inner = mesh(new T.ConeGeometry(.08, .18, 4), PK, s * .245, .36, .05, head); inner.rotation.z = -s * .3; inner.rotation.y = Math.PI / 4;
-  for (const y of [-.1, -.16]) { const w = mesh(new T.CylinderGeometry(.008, .008, .42, 4), WH, s * .38, y, .3, head); w.rotation.z = Math.PI / 2 + s * (y + .13) * 2; }
-}
-for (const x of [-.12, 0, .12]) mesh(new T.BoxGeometry(.05, .03, .2), ORD, x, .41, .05, head);
-const eyes = [], pupils = [];
-for (const s of [-1, 1]) {
-  const e = mesh(new T.SphereGeometry(.11, 16, 12), M(0xffffff), s * .17, .07, .36, head); eyes.push(e);
-  pupils.push(mesh(new T.SphereGeometry(.065, 12, 10), BK, s * .17, .07, .45, head));
-}
-mesh(new T.SphereGeometry(.045, 10, 8), PK, 0, -.07, .44, head);
-const paws = [-1, 1].map(s => {
-  const p = new T.Group(); p.position.set(s * .3, .62, .36); cat.add(p);
-  mesh(new T.CylinderGeometry(.1, .09, .5, 12), OR, 0, -.25, .05, p);
-  mesh(new T.SphereGeometry(.13, 14, 10), WH, 0, -.52, .1, p);
-  return p;
-});
-const tail = []; let tp = cat;
-for (let i = 0; i < 7; i++) {
-  const g = new T.Group(); g.position.set(0, i ? .15 : .3, i ? 0 : -.55); tp.add(g);
-  mesh(new T.SphereGeometry(.1 - i * .006, 10, 8), i === 6 ? ORD : OR, 0, .07, 0, g);
-  tail.push(g); tp = g;
-}
-let swipeT = 1, swipeSide = 1, swipeDx = 0, catTurn = 0, jumpT = 1, blink = 0;
-
-/* ---------- humano ---------- */
-const human = new T.Group(); human.position.set(9, 0, 1.4); human.rotation.y = -.7; scene.add(human);
-const SK = M(0xe0ac7e);
-for (const s of [-1, 1]) mesh(new T.BoxGeometry(.28, 1.3, .3), M(0x2b4a8b), s * .2, .65, 0, human);
-mesh(new T.BoxGeometry(.9, 1.1, .5), M(0x3bb273), 0, 1.85, 0, human);
-const armL = mesh(new T.BoxGeometry(.22, .95, .24), M(0x3bb273), -.58, 1.9, 0, human);
-const armR = new T.Group(); armR.position.set(.58, 2.3, 0); human.add(armR);
-mesh(new T.BoxGeometry(.22, .95, .24), M(0x3bb273), 0, -.42, 0, armR);
-mesh(new T.SphereGeometry(.42, 20, 16), SK, 0, 2.85, 0, human);
-mesh(new T.BoxGeometry(.8, .22, .8), M(0x3a2618), 0, 3.2, -.05, human);
-for (const s of [-1, 1]) {
-  mesh(new T.SphereGeometry(.06, 10, 8), BK, s * .15, 2.9, .38, human);
-  const b = mesh(new T.BoxGeometry(.2, .05, .05), M(0x3a2618), s * .15, 3.02, .38, human); b.rotation.z = s * .4;
-}
-mesh(new T.BoxGeometry(.22, .06, .05), M(0x7a2a2a), 0, 2.66, .4, human);
-let humanTarget = 9;
-
-// aspiradora y pepino
-const vac = new T.Group(); vac.visible = false; scene.add(vac);
-mesh(new T.CylinderGeometry(.6, .62, .28, 24), M(0x333a40), 0, .14, 0, vac);
-mesh(new T.SphereGeometry(.08, 10, 8), M(0xff3b3b, {emissive:0xff0000}), .3, .3, .3, vac);
-let vacT = 9;
-const cuke = new T.Group(); cuke.visible = false; scene.add(cuke);
-{ const c = mesh(new T.CylinderGeometry(.13, .13, .9, 14), M(0x3f8f3a), 0, .14, 0, cuke); c.rotation.z = Math.PI / 2;
-  for (const s of [-1, 1]) mesh(new T.SphereGeometry(.13, 12, 10), M(0x3f8f3a), s * .45, .14, 0, cuke); }
-cuke.position.set(.4, TOP, -1.05);
-
-/* ---------- tamaño ---------- */
-function resize() {
-  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-  renderer.setSize(w, h, false); cam.aspect = w / h;
-  const d = Math.max(8.6, 7.4 / cam.aspect);
-  cam.position.set(0, 3.4 + d * .2, d); cam.lookAt(0, 1.55, 0); cam.updateProjectionMatrix();
-}
-const ro = new ResizeObserver(resize); ro.observe(stage);
-
-/* ---------- UI helpers ---------- */
-const floats = $('floats');
-function float(text, pos, cls, sub) {
-  const v = pos.clone().project(cam);
-  const d = document.createElement('div'); d.className = 'fl' + (cls ? ' ' + cls : '');
-  d.textContent = text;
-  if (sub) { const s = document.createElement('small'); s.textContent = sub; d.appendChild(s); }
-  d.style.left = ((v.x + 1) / 2 * stage.clientWidth) + 'px'; d.style.top = ((-v.y + 1) / 2 * stage.clientHeight - 20) + 'px';
-  floats.appendChild(d); setTimeout(() => d.remove(), 1150);
-}
-let bannerTimer = 0;
-function banner(title, sub, ms) {
-  const b = $('banner'); b.textContent = title;
-  if (sub) { const s = document.createElement('small'); s.textContent = sub; b.appendChild(s); }
-  b.classList.add('on'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('on'), ms || 2600);
-}
-function chat(user, msg, vote) {
-  if (!chatOn) return;
-  const box = $('chat'), p = document.createElement('p'); if (vote) p.className = 'vote';
-  const b = document.createElement('b'); b.textContent = user + ': ';
-  p.appendChild(b); p.appendChild(document.createTextNode(msg.replace('{o}', lastName)));
-  box.appendChild(p); while (box.children.length > 5) box.firstChild.remove();
-}
-
-/* ---------- jugar ---------- */
-function knock(s, by) {
-  if (!s.obj) return;
-  const g = s.obj; s.obj = null; s.respawn = rnd(.35, .7);
-  const dx = g.position.x - cat.position.x;
-  flying.push({g, v:new T.Vector3(Math.sign(dx || 1) * rnd(.6, 1.8), rnd(2.8, 4), rnd(3, 4.2)), r:new T.Vector3(rnd(-8, 8), rnd(-4, 4), rnd(-8, 8)), col:s.gold ? 0xffc533 : g.children[0].material.color.getHex(), big:s.gold});
-  lastName = s.name; S.broken++;
-  if (by === 'player') {
-    const v = hitValue() * (s.gold ? 50 : 1);
-    gain(v);
-    float('+' + fmt(v), g.position.clone().add(new T.Vector3(0, .6, 0)), s.gold ? 'gold' : '', Math.random() < .35 || s.gold ? s.name : '');
-  } else if (by === 'pepino') {
-    const v = hitValue() * 3 * (s.gold ? 50 : 1); gain(v);
-    float('+' + fmt(v), g.position.clone().add(new T.Vector3(0, .6, 0)), 'gold');
-  }
-}
-function swipe(target, by) {
-  if (now < hideUntil) { if (by === 'player') float('Michi está escondido', cat.position.clone().add(new T.Vector3(0, 1.6, 0))); return; }
-  if (humanTarget < 9) return;
-  let s = target != null ? slots[target] : null;
-  if (!s || !s.obj) {
-    const alive = slots.filter(x => x.obj && (by === 'player' || !x.gold));
-    if (!alive.length) { if (by === 'player') { const v = hitValue() * .5; gain(v); float('+' + fmt(v), cat.position.clone().add(new T.Vector3(0, 1.5, 0)), '', 'nada que tirar'); } return; }
-    s = pick(alive);
-  }
-  swipeDx = s.obj.position.x - cat.position.x; swipeSide = swipeDx < 0 ? 0 : 1; swipeT = 0;
-  catTurn = clamp(swipeDx * .25, -.7, .7);
-  if (by === 'player') {
-    S.hits++;
-    sus = Math.min(100, sus + 3.2 * Math.pow(.85, lvl('ignore')));
-    if (Math.random() < .12) meow();
-  }
-  const ss = s; setTimeout(() => knock(ss, by), 90);
-}
-
-canvas.addEventListener('pointerdown', e => {
-  if (!$('modal').hidden) return;
-  const r = canvas.getBoundingClientRect(), ray = new T.Raycaster();
-  ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
-  const hit = ray.intersectObjects(slots.filter(s => s.obj).map(s => s.obj), true)[0];
-  swipe(hit ? hit.object.userData.slot : null, 'player');
-});
-$('swipe').addEventListener('click', () => { if ($('modal').hidden) swipe(null, 'player'); });
-addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body && $('modal').hidden) { e.preventDefault(); swipe(null, 'player'); } });
-
-/* ---------- excusas ---------- */
-function callHuman() {
-  humanTarget = 3.9; $('swipe').hidden = true;
-  setTimeout(() => {
-    $('humanLine').textContent = pick(ARRIVE).replace('{o}', lastName);
-    $('verdict').textContent = ''; $('verdict').className = '';
-    const opts = $('opts'); opts.textContent = '';
-    ACTS.forEach(([names, base, mult]) => {
-      const cred = Math.min(.97, base + lvl('eyes') * .04);
-      const b = document.createElement('button'); b.textContent = pick(names);
-      const sp2 = document.createElement('span'); sp2.textContent = 'Te perdona: ' + Math.round(cred * 100) + '% · caos x' + mult + ' durante 25 s';
-      b.appendChild(sp2);
-      b.addEventListener('click', () => judge(cred, mult));
-      opts.appendChild(b);
-    });
-    $('modal').hidden = false; tone(300, 200, .4, 'square', .05);
-  }, 900);
-}
-function judge(cred, mult) {
-  for (const b of $('opts').children) b.disabled = true;
-  const v = $('verdict');
-  if (Math.random() < cred) {
-    frenzy = {m:mult, until:now + 25}; S.ok++;
-    const bonus = mult * Math.max(cps() * 15, hitValue() * 10); gain(bonus);
-    v.textContent = '«' + pick(YES) + '» · +' + fmt(bonus) + ' de caos'; v.className = 'ok'; meow();
-    chat(pick(USERS), 'NO PUEDE SER, LO PERDONÓ');
-  } else {
-    punish = now + 12; S.fail++;
-    v.textContent = '«' + pick(NO) + '» · Castigo: mitad de caos 12 s'; v.className = 'no'; tone(400, 120, .5, 'sawtooth', .06);
-    chat(pick(USERS), 'JAJAJA te cacharon michi');
-  }
-  setTimeout(() => { $('modal').hidden = true; $('swipe').hidden = false; humanTarget = 9; sus = 0; }, 2300);
-}
-
-/* ---------- eventos del chat ---------- */
-let nextEvent = 35, nextChat = 3;
-function runEvent() {
-  let r = Math.random() * EVENTS.reduce((a, e) => a + e.w, 0), ev = EVENTS[0];
-  for (const e of EVENTS) { r -= e.w; if (r <= 0) { ev = e; break; } }
-  for (let k = 0; k < 3; k++) setTimeout(() => chat(pick(USERS), ev.n.replace(/[¡!]/g, '') + ' ' + ev.n.replace(/[¡!]/g, ''), true), k * 350);
-  setTimeout(() => {
-    banner('El chat votó: ' + ev.n, ev.d, 2800);
-    if (ev.id === 'pepino') { cuke.visible = true; jumpT = 0; meow(); slots.forEach((s, i) => setTimeout(() => knock(s, 'pepino'), 120 + i * 60)); setTimeout(() => cuke.visible = false, 2200); }
-    if (ev.id === 'atun') { atun = now + 12; pop(); }
-    if (ev.id === 'aspiradora') { hideUntil = now + 6; vacT = 0; vac.visible = true; sus = 0; }
-    if (ev.id === 'dorado') { pendingGold = true; const s = slots.find(x => x.obj) ; if (s) { dispose(s.obj); s.obj = null; s.respawn = .1; } }
-    if (ev.id === 'gigante') { giant = now + 15; meow(); }
-  }, 1200);
-}
-
-/* ---------- zonas ---------- */
-function applyZone(announce) {
-  const z = ZONES[S.zone];
-  wallMat.color.setHex(z.wall); stars.visible = !!z.space; win.visible = frameArt.visible = !z.space;
-  stage.style.background = '#' + z.wall.toString(16).padStart(6, '0');
-  if (announce) {
-    banner('Nueva zona: ' + z.n, z.line, 3600);
-    slots.forEach((s, i) => { if (s.obj) { dispose(s.obj); s.obj = null; s.respawn = .2 + i * .15; } });
-  }
-}
-
-/* ---------- tienda ---------- */
-const upsEl = $('ups');
-const cost = u => Math.ceil(u.b * Math.pow(u.g, lvl(u.id)));
-upsEl.innerHTML = UPS.map(u => `<div class="up" id="u-${u.id}"><b>${u.n}<em></em></b><p>${u.d}</p><button></button></div>`).join('');
-UPS.forEach(u => {
-  const el = $('u-' + u.id);
-  u.el = el; u.lv = el.querySelector('em'); u.btn = el.querySelector('button');
-  u.btn.addEventListener('click', () => {
-    if (u.max && lvl(u.id) >= u.max) return;
-    const c = cost(u); if (S.chaos < c) return;
-    S.chaos -= c; S.up[u.id] = lvl(u.id) + 1; pop(); renderShop(); save();
-  });
-});
-function renderShop() {
-  UPS.forEach((u, i) => {
-    const l = lvl(u.id), c = cost(u), maxed = u.max && l >= u.max;
-    u.lv.textContent = l ? 'nv. ' + l : '';
-    u.btn.textContent = maxed ? 'Máximo' : fmt(c);
-    u.btn.disabled = maxed || S.chaos < c;
-    u.el.classList.toggle('locked', !l && S.all < u.b * .5 && i > 1);
-  });
-  const left = 9 - S.lives;
-  $('livesTxt').textContent = left > 0
-    ? `A Michi le quedan ${left} vidas. Gastar una reinicia todo, pero el caos sube +50% para siempre (ahora: +${S.lives * 50}%).`
-    : 'Michi gastó sus nueve vidas. Ahora es una leyenda. El caos sigue a +400%.';
-  const lb = $('lifeBtn');
-  lb.disabled = left <= 0 || S.zone < 4;
-  lb.textContent = left <= 0 ? 'Leyenda' : S.zone < 4 ? 'Llega a «El planeta» para renacer' : 'Gastar una vida';
-  const st = [['Objetos rotos', fmt(S.broken)], ['Patazos', fmt(S.hits)], ['Te perdonó', S.ok], ['Te cacharon', S.fail], ['Caos histórico', fmt(S.all)], ['Vidas usadas', S.lives]];
-  $('stats').innerHTML = st.map(([a, b]) => `<li><b>${b}</b>${a}</li>`).join('');
-}
-$('lifeBtn').addEventListener('click', () => {
-  if (S.lives >= 9 || S.zone < 4) return;
-  S.lives++; S.chaos = 0; S.total = 0; S.up = {}; S.zone = 0; sus = 0;
-  applyZone(false); slots.forEach((s, i) => { if (s.obj) { dispose(s.obj); s.obj = null; s.respawn = .3 + i * .15; } });
-  banner('Michi renació', 'Le quedan ' + (9 - S.lives) + ' vidas. Caos +' + S.lives * 50 + '% para siempre.', 3600);
-  meow(); renderShop(); save();
-});
-$('chatTog').addEventListener('click', e => { chatOn = !chatOn; e.target.textContent = 'Chat del stream: ' + (chatOn ? 'sí' : 'no'); if (!chatOn) $('chat').textContent = ''; });
-$('mute').addEventListener('click', e => { muted = !muted; e.target.textContent = 'Sonido: ' + (muted ? 'no' : 'sí'); });
-let resetArm = 0;
-$('reset').addEventListener('click', e => {
-  if (Date.now() - resetArm > 3000) { resetArm = Date.now(); e.target.textContent = '¿Seguro? Toca otra vez para borrar todo'; setTimeout(() => e.target.textContent = 'Borrar partida', 3000); return; }
-  S = fresh(); sus = 0; applyZone(false); slots.forEach(s => { if (s.obj) { dispose(s.obj); s.obj = null; s.respawn = .3; } });
-  e.target.textContent = 'Borrar partida'; renderShop(); save();
-});
-
-/* ---------- progreso offline ---------- */
-{
-  const away = Math.min((Date.now() - S.last) / 1000, 8 * 3600);
-  if (away > 30 && sps() > 0) {
-    const v = cps() * away * .5; gain(v);
-    setTimeout(() => banner('Mientras no estabas…', 'Michi siguió rompiendo cosas: +' + fmt(v) + ' de caos', 4200), 600);
-  }
-}
-
-/* ---------- bucle ---------- */
-applyZone(false); renderShop(); resize();
-$('loading').remove();
-const clock = new T.Clock();
-let uiT = 0, shopT = 0, saveT = 0, autoT = 0;
-function loop() {
-  const dt = Math.min(clock.getDelta(), .05); now += dt;
-  // producción
-  const c = cps(); gain(c * dt);
-  const rate = sps();
-  if (humanTarget >= 9 && $('modal').hidden) {
-    sus = Math.min(100, sus + Math.min(1.4, .18 * Math.log2(1 + rate)) * Math.pow(.85, lvl('ignore')) * dt);
-    if (sus >= 100) callHuman();
-  }
-  if (rate > 0 && (autoT -= dt) <= 0) { autoT = Math.max(.35, 2.2 / (1 + Math.log2(1 + rate))); if (Math.random() < .8) swipe(null, 'auto'); }
-  // zonas
-  while (S.zone < ZONES.length - 1 && S.total >= ZONES[S.zone + 1].min) { S.zone++; applyZone(true); renderShop(); }
-  // eventos y chat
-  if ((nextEvent -= dt) <= 0) { nextEvent = rnd(40, 75); if (chatOn && $('modal').hidden && humanTarget >= 9) runEvent(); }
-  if ((nextChat -= dt) <= 0) { nextChat = rnd(2.2, 5); chat(pick(USERS), pick(CHATTER)); }
-  // objetos
-  for (const s of slots) {
-    if (!s.obj) { if ((s.respawn -= dt) <= 0) spawn(s); }
-    else if (s.grow < 1) { s.grow = Math.min(1, s.grow + dt * 4); const k = s.grow; s.obj.scale.setScalar(k < 1 ? k * (1 + (1 - k) * .7) : 1); }
-    if (s.obj && s.gold) s.obj.rotation.y += dt * 2;
-  }
-  for (let i = flying.length - 1; i >= 0; i--) {
-    const f = flying[i];
-    f.v.y -= 16 * dt; f.g.position.addScaledVector(f.v, dt);
-    f.g.rotation.x += f.r.x * dt; f.g.rotation.y += f.r.y * dt; f.g.rotation.z += f.r.z * dt;
-    if (f.g.position.y <= 0) { shatter(f.g.position, f.col, f.big); crash(f.big); dispose(f.g); flying.splice(i, 1); }
-  }
-  for (const s of shards) {
-    if (!s.alive) continue;
-    s.t += dt; s.v.y -= 14 * dt; s.m.position.addScaledVector(s.v, dt);
-    s.m.rotation.x += s.r.x * dt; s.m.rotation.y += s.r.y * dt;
-    if (s.m.position.y < .05) { s.m.position.y = .05; s.v.y *= -.35; s.v.x *= .6; s.v.z *= .6; s.r.multiplyScalar(.5); }
-    if (s.t > 1.2) s.m.scale.multiplyScalar(.9);
-    if (s.t > 1.6) { s.alive = false; s.m.visible = false; }
-  }
-  // Michi
-  const tsec = now;
-  swipeT = Math.min(1, swipeT + dt * 4.5);
-  paws.forEach((p, i) => {
-    const a = i === swipeSide && swipeT < 1 ? Math.sin(swipeT * Math.PI) : 0;
-    p.rotation.x = -1.5 * a; p.rotation.z = clamp(swipeDx * .12, -.5, .5) * a;
-  });
-  catTurn *= Math.pow(.05, dt);
-  cat.rotation.y += (catTurn - cat.rotation.y) * Math.min(1, dt * 10);
-  head.rotation.y = Math.sin(tsec * .7) * .15 + catTurn * .5;
-  head.rotation.z = Math.sin(tsec * 1.3) * .05;
-  const hiding = now < hideUntil;
-  jumpT = Math.min(1, jumpT + dt * 1.4);
-  const gs = now < giant ? 1.9 : 1, cs = cat.scale.x + (gs - cat.scale.x) * Math.min(1, dt * 5);
-  cat.scale.set(cs, cs * (hiding ? .55 : 1 + Math.sin(tsec * 2.4) * .02), cs);
-  cat.position.y = TOP + (jumpT < 1 ? Math.sin(jumpT * Math.PI) * 1.6 : 0);
-  cat.position.x = hiding ? Math.sin(tsec * 40) * .04 : 0;
-  tail.forEach((g, i) => { g.rotation.x = -.35 + Math.sin(tsec * 2 + i * .6) * .12; g.rotation.z = Math.sin(tsec * 1.6 + i * .5) * .25; });
-  blink -= dt; const bl = blink < 0 && blink > -.12; if (blink < -.12) blink = rnd(2, 5);
-  eyes.forEach(e => e.scale.y = bl ? .1 : 1); pupils.forEach((p, i) => { p.scale.y = bl ? .1 : 1; p.position.x = (i ? .17 : -.17) + clamp(swipeDx * .02, -.04, .04); });
-  // humano, aspiradora
-  human.position.x += (humanTarget - human.position.x) * Math.min(1, dt * 4);
-  human.position.y = Math.abs(Math.sin(tsec * 10)) * .06 * (Math.abs(humanTarget - human.position.x) > .1 ? 1 : 0);
-  armR.rotation.z = humanTarget < 9 ? 2 + Math.sin(tsec * 8) * .25 : 0;
-  if (vac.visible) { vacT += dt; vac.position.set(-9 + vacT * 3, 0, 2.2); if (vacT > 6) vac.visible = false; }
-  renderer.render(scene, cam);
-  // UI
-  if ((uiT -= dt) <= 0) {
-    uiT = .1;
-    $('chaos').textContent = fmt(S.chaos);
-    $('cps').textContent = fmt(c);
-    const z = ZONES[S.zone], nz = ZONES[S.zone + 1];
-    $('zoneName').textContent = z.n + (S.lives ? ' · vida ' + (S.lives + 1) : '');
-    $('zoneBar').style.width = (nz ? clamp((S.total - z.min) / (nz.min - z.min), 0, 1) * 100 : 100) + '%';
-    const mods = [];
-    if (now < frenzy.until) mods.push('excusa x' + frenzy.m);
-    if (now < atun) mods.push('atún x7'); if (now < giant) mods.push('gigante x15'); if (now < punish) mods.push('castigado ½');
-    $('zoneNext').textContent = mods.length ? 'Activo: ' + mods.join(' · ') : nz ? 'Siguiente: ' + nz.n + ' (' + fmt(nz.min) + ')' : 'Ya no hay nada más que romper. ¿O sí?';
-    $('susBar').style.width = sus + '%';
-    $('sus').classList.toggle('hot', sus > 80);
-  }
-  if ((shopT -= dt) <= 0) { shopT = .3; renderShop(); }
-  if ((saveT -= dt) <= 0) { saveT = 5; save(); }
-  requestAnimationFrame(loop);
-}
-addEventListener('visibilitychange', () => { if (document.hidden) save(); });
-requestAnimationFrame(loop);
-}
-</script>
+<script src="game.js"></script>
 </body>
 </html>
