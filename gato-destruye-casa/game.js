@@ -67,7 +67,7 @@ const scene = new T.Scene();
 let DAYBG = new T.Color(0x0f3d3e); const NIGHTBG = new T.Color(0x0a1026);
 scene.background = DAYBG.clone();
 const world = new T.Group(); scene.add(world);
-const cam = new T.PerspectiveCamera(45, 1, .1, 120);
+const cam = new T.PerspectiveCamera(45, 1, .25, 120);
 const hemi = new T.HemisphereLight(0xfff3e6, 0x9a8676, .9); scene.add(hemi);
 const sun = new T.DirectionalLight(0xfff4e0, .65);
 sun.castShadow = true; sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048); sun.shadow.bias = -.0008; sun.shadow.radius = 4;
@@ -404,7 +404,7 @@ const DR = {};
   DR.glasses = new T.Group(); head.add(DR.glasses); DR.glasses.visible = false;
   for (const s of [-1, 1]) { const r = mk(new T.TorusGeometry(.04, .009, 6, 16), TM(0x14302f), s * .06, .02, .152, DR.glasses, true); }
   box(.04, .01, .01, 0, .02, .152, 0x14302f, DR.glasses);
-  DR.skirt = mk(new T.CylinderGeometry(.24, .34, .6, 18), DR.skirtM, 0, .3, 0, dani); DR.skirt.visible = false;
+  DR.skirt = mk(new T.CylinderGeometry(.25, .37, .72, 18), DR.skirtM, 0, .54, 0, dani); DR.skirt.visible = false;
   for (const s of [-1, 1]) { ball(.022, .03, .01, s * .06, .02, .145, BK, head); DR['b' + s] = box(.06, .015, .01, s * .06, .065, .145, DR.hair, head); }
   DR.mouth = box(.06, .015, .01, 0, -.07, .145, TM(0x7a2a2a), head);
 }
@@ -664,6 +664,7 @@ function onShatter(f) {
   const it = f.it, p = f.g.position.clone(), t = it.def;
   shatter(p, t[2], t[5] ? 26 : 14); sfx.crash(t[4] > 1.2);
   if (f.g.parent) f.g.parent.remove(f.g); f.g.traverse(o => { if (o.geometry && o.geometry !== SPH && o.geometry !== BOX && o.geometry !== CYL && o.material !== OUTLINE) o.geometry.dispose(); });
+  if (f.crew) { const v = t[3] * mult() * .6; gain(v); S.broken++; float('+' + fmt(v), p.clone().add(new T.Vector3(0, .4, 0))); if (!D.sleep) hear(p, t[4] * .45); return; }
   combo = comboT > 0 ? combo + 1 : 1; comboT = comboWin();
   const seen = f.seen || canSee();
   const cm = 1 + .2 * Math.min(combo - 1, 15);
@@ -893,7 +894,7 @@ $('pane').addEventListener('click', e => {
   const ch = e.target.closest('[data-c]'); if (ch) { closeMenu(); switchChapter(+ch.dataset.c); return; }
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.u) { const u = UPS.find(x => x.id === b.dataset.u), l = lv(u.id), c = u.cost(l); if (S.chaos >= c && !(u.max && l >= u.max)) { S.chaos -= c; S.up[u.id] = l + 1; sfx.coin(); if (u.id === 'dash') $('bDash').style.display = 'block'; qEvent('buy'); } }
-  if (b.dataset.b) { const x = BAND.find(y => y.id === b.dataset.b), c = bandCost(x); if (S.chaos >= c) { S.chaos -= c; S.band[x.id] = (S.band[x.id] || 0) + 1; sfx.coin(); } }
+  if (b.dataset.b) { const x = BAND.find(y => y.id === b.dataset.b), c = bandCost(x); if (S.chaos >= c) { S.chaos -= c; S.band[x.id] = (S.band[x.id] || 0) + 1; sfx.coin(); syncCrew(true); } }
   if (b.dataset.h) { S.hat = b.dataset.h; setHat(S.hat); sfx.pop(); }
   if (b.dataset.o === 'music') setMusic(!S.music);
   if (b.dataset.o === 'sfx') S.sfx = !S.sfx;
@@ -1082,6 +1083,7 @@ function step(dt) {
     SOCKS.forEach(([x, z], i) => { if (!S.socks.includes(i) && sockMeshes[i].position.distanceTo(new T.Vector3(C.p.x, C.p.y + .18, C.p.z)) < .5) { S.socks.push(i); sockMeshes[i].visible = false; sfx.coin(); toast(tr('sock', {n:S.socks.length})); save(true); } });
   }
   if (CH.tick) CH.tick(dt);
+  crewTick(dt);
   // objetos
   for (const it of items) {
     if (!it.alive) { if (!flying.some(f => f.it === it) && (it.timer -= dt) <= 0) spawnItem(it); continue; }
@@ -1171,6 +1173,107 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
+/* =================== la banda: cómplices visibles en el mapa =================== */
+const crew = [];
+const CREW_SP = {mouse:2.3, kitten:2.6, pigeon:2.1, raccoon:1.9, ghost:1.4, roomba:1.7};
+function crewModel(id) {
+  const g = new T.Group(), r = {g, legs:[], wings:[]};
+  const eyes = (y, z, dx, s) => { for (const k of [-1, 1]) { ball(s, s * 1.2, s * .6, k * dx, y, z, BK, g); ball(s * .35, s * .35, s * .2, k * dx + s * .3, y + s * .4, z + s * .4, TM(0xffffff, {emissive:0xffffff}), g); } };
+  if (id === 'mouse') {
+    const gr = TM(0xb8c0cc); outline(ball(.1, .08, .14, 0, .08, 0, gr, g), 1.08); ball(.065, .06, .07, 0, .1, .13, gr, g);
+    for (const k of [-1, 1]) ball(.045, .045, .015, k * .05, .17, .1, TM(0xff9eb0), g);
+    ball(.018, .015, .015, 0, .09, .2, TM(0xff7b9c), g); eyes(.12, .18, .028, .014);
+    const t = mk(CYL, TM(0xff9eb0), 0, .07, -.2, g); t.scale.set(.012, .18, .012); t.rotation.x = 1.2;
+  } else if (id === 'kitten') {
+    const gr = TM(0x9aa5b1), wh = TM(0xfff6ea);
+    outline(ball(.12, .11, .17, 0, .15, 0, gr, g), 1.06); ball(.08, .06, .12, 0, .1, .03, wh, g);
+    const h = ball(.13, .115, .12, 0, .3, .14, gr, g); outline(h, 1.05); ball(.06, .04, .03, 0, .26, .25, wh, g);
+    for (const k of [-1, 1]) { const e = mk(new T.ConeGeometry(.045, .09, 10), gr, k * .075, .41, .12, g); e.rotation.z = -k * .35; }
+    eyes(.31, .24, .045, .022);
+    for (const [x, z] of [[-.06, .1], [.06, .1], [-.06, -.1], [.06, -.1]]) { const L = new T.Group(); L.position.set(x, .1, z); g.add(L); r.legs.push(L); ball(.035, .07, .035, 0, -.04, 0, wh, L); }
+    r.tail = new T.Group(); r.tail.position.set(0, .2, -.16); g.add(r.tail); const t = mk(CYL, gr, 0, .1, 0, r.tail); t.scale.set(.025, .22, .025); r.tail.rotation.x = -.5;
+  } else if (id === 'pigeon') {
+    const gr = TM(0x8a94a6); outline(ball(.11, .1, .15, 0, 0, 0, gr, g), 1.06);
+    ball(.065, .065, .065, 0, .1, .12, TM(0x6b7385), g); ball(.07, .03, .07, 0, .05, .1, TM(0x5fb89a), g);
+    const bk = mk(new T.ConeGeometry(.02, .07, 8), TM(0xffc533), 0, .1, .2, g); bk.rotation.x = Math.PI / 2; eyes(.13, .17, .035, .013);
+    for (const k of [-1, 1]) { const w = new T.Group(); w.position.set(k * .09, .03, 0); g.add(w); r.wings.push(w); ball(.03, .08, .12, k * .03, 0, 0, TM(0x9aa5b8), w).rotation.z = k * .3; }
+  } else if (id === 'raccoon') {
+    const gr = TM(0x8c8c8c), dk = TM(0x2b2d42), lt = TM(0xe6e6e6);
+    outline(ball(.18, .16, .25, 0, .24, 0, gr, g), 1.05);
+    const h = ball(.14, .12, .13, 0, .4, .21, gr, g); outline(h, 1.05); ball(.15, .04, .06, 0, .42, .28, dk, g); ball(.06, .04, .06, 0, .36, .32, lt, g);
+    ball(.025, .02, .02, 0, .37, .37, BK, g); eyes(.425, .32, .055, .02);
+    for (const k of [-1, 1]) ball(.045, .05, .02, k * .1, .52, .18, gr, g);
+    for (const [x, z] of [[-.1, .14], [.1, .14], [-.1, -.14], [.1, -.14]]) { const L = new T.Group(); L.position.set(x, .14, z); g.add(L); r.legs.push(L); ball(.045, .09, .045, 0, -.06, 0, dk, L); }
+    r.tail = new T.Group(); r.tail.position.set(0, .26, -.24); g.add(r.tail); r.tail.rotation.x = -.9;
+    for (let i = 0; i < 5; i++) ball(.06, .05, .06, 0, i * .07, 0, i % 2 ? dk : lt, r.tail);
+  } else if (id === 'ghost') {
+    const m = TM(0xffffff, {transparent:true, opacity:.8});
+    ball(.2, .22, .2, 0, .42, 0, m, g); mk(new T.CylinderGeometry(.2, .25, .3, 18, 1, true), m, 0, .25, 0, g);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; ball(.06, .06, .06, Math.sin(a) * .22, .1, Math.cos(a) * .22, m, g); }
+    for (const k of [-1, 1]) { ball(.03, .045, .02, k * .07, .46, .18, BK, g); ball(.035, .015, .01, k * .11, .38, .18, TM(0xff9eb0, {transparent:true, opacity:.7}), g); }
+    ball(.025, .03, .01, 0, .37, .19, BK, g);
+  } else {
+    outline(mk(new T.CylinderGeometry(.24, .25, .09, 24), TM(0x2f8f83), 0, .06, 0, g), 1.05);
+    mk(new T.CylinderGeometry(.16, .16, .02, 20), TM(0xa9d6cc), 0, .115, 0, g);
+    r.eye = ball(.05, .025, .025, 0, .09, .22, TM(0x7dff8a, {emissive:0x30ff50}), g);
+    box(.3, .04, .06, 0, .1, .2, 0xff5a4e, g);
+  }
+  return r;
+}
+function syncCrew(announce) {
+  for (const b of BAND) {
+    if (!(S.band[b.id] > 0) || crew.some(c => c.id === b.id)) continue;
+    const m = crewModel(b.id), c = {id:b.id, m, p:new T.Vector3(C.p.x + rnd(-1.2, 1.2), 0, C.p.z + rnd(-1.2, 1.2)), tgt:null, t:rnd(2, 4), item:null, yaw:0, walk:0, fly:b.id === 'pigeon', float:b.id === 'ghost'};
+    world.add(m.g); crew.push(c); puff(c.p);
+    if (announce) toast(tr('crew_join', {n:L().band[b.id][0]}));
+  }
+}
+function crewTick(dt) {
+  for (const c of crew) {
+    const dc = Math.hypot(C.p.x - c.p.x, C.p.z - c.p.z);
+    if (dc > 9) { c.p.set(C.p.x + rnd(-1.5, 1.5), 0, C.p.z + rnd(-1.5, 1.5)); c.tgt = null; c.item = null; puff(c.p); }
+    c.t -= dt;
+    if (c.item && !c.item.alive) c.item = null;
+    if (!c.tgt || c.t <= 0) {
+      c.tgt = null;
+      if (c.t <= 0 && mode === 'play') {
+        let best = null, bd = 3.2;
+        for (const it of items) { if (!it.alive || it.grow < 1 || it.g.position.y > 2.4) continue; const d = Math.hypot(it.g.position.x - c.p.x, it.g.position.z - c.p.z); if (d < bd && (c.fly || c.float || CH.rooms == null || roomAt(it.g.position.x, it.g.position.z) === roomAt(c.p.x, c.p.z))) { bd = d; best = it; } }
+        if (best) { c.item = best; c.tgt = best.g.position.clone(); }
+      }
+      if (!c.tgt) { const a = rnd(0, 7), r = rnd(1.2, 2.6); c.tgt = new T.Vector3(C.p.x + Math.sin(a) * r, 0, C.p.z + Math.cos(a) * r); }
+      if (c.t <= 0) c.t = rnd(5, 9);
+    }
+    const ex = c.tgt.x - c.p.x, ez = c.tgt.z - c.p.z, e = Math.hypot(ex, ez), sp = CREW_SP[c.id];
+    let moving = false;
+    if (e > .12) {
+      c.p.x += ex / e * Math.min(e, sp * dt); c.p.z += ez / e * Math.min(e, sp * dt); c.yaw = lerpAng(c.yaw, Math.atan2(ex, ez), dt * 8); moving = true;
+      if (!c.fly && !c.float) { const before = c.p.clone(); collide(c.p, .16, 0, .3); if (before.distanceTo(c.p) > sp * dt * .7 && !c.item) c.tgt = null; }
+    } else if (!c.item) { c.tgt = null; c.t = Math.min(c.t, rnd(.5, 2)); }
+    else c.yaw = lerpAng(c.yaw, Math.atan2(C.p.x - c.p.x, C.p.z - c.p.z), dt * 4);
+    if (c.item && e < .55) { crewKnock(c.item, c); c.item = null; c.tgt = null; c.t = rnd(9, 16); }
+    // espacio personal: no se encima sobre Michi ni sobre los demás
+    for (const o of [C].concat(crew)) { if (o === c || (c.fly && o !== C)) continue; const sx = c.p.x - o.p.x, sz = c.p.z - o.p.z, sd = Math.hypot(sx, sz) || .01, min = o === C ? .6 : .42; if (sd < min) { c.p.x += sx / sd * (min - sd) * .5; c.p.z += sz / sd * (min - sd) * .5; } }
+    const bb = CH.bounds; c.p.x = clamp(c.p.x, bb[0] + .2, bb[1] - .2); c.p.z = clamp(c.p.z, bb[2] + .2, bb[3] - .2);
+    c.walk += moving ? dt * sp * 5 : 0;
+    let y = 0;
+    if (c.fly) y = (c.item ? c.item.g.position.y + .35 : 1.6) + Math.sin(now * 3 + c.p.x) * .1;
+    else if (c.float) y = .15 + Math.sin(now * 2 + c.p.z) * .1;
+    else y = moving ? Math.abs(Math.sin(c.walk)) * .04 : 0;
+    c.m.g.position.set(c.p.x, c.fly ? c.m.g.position.y + (y - c.m.g.position.y) * Math.min(1, dt * 3) : y, c.p.z);
+    c.m.g.rotation.y = c.yaw;
+    c.m.legs.forEach((L, i) => { L.rotation.x = moving ? Math.sin(c.walk + (i === 0 || i === 3 ? 0 : Math.PI)) * .6 : 0; });
+    c.m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * (Math.sin(now * (c.fly ? 22 : 3)) * .6 + .2); });
+    if (c.m.tail) c.m.tail.rotation.z = Math.sin(now * 4 + c.p.x) * .4;
+    if (c.m.eye) c.m.eye.visible = (now * 3 | 0) % 2 === 0;
+  }
+}
+function crewKnock(it, c) {
+  it.alive = false; it.timer = rnd(40, 75);
+  const dx = it.g.position.x - c.p.x, dz = it.g.position.z - c.p.z, d = Math.hypot(dx, dz) || 1;
+  flying.push({it, g:it.g, v:new T.Vector3(dx / d * 2, 2.2, dz / d * 2), r:new T.Vector3(rnd(-8, 8), rnd(-4, 4), rnd(-8, 8)), seen:false, crew:c.id});
+}
+
 /* =================== capítulos =================== */
 const SPOTS1 = [
   ['taza', -9.2, -5.6], ['plato', -8.5, -5.55], ['tarro', -7.7, -5.6], ['vaso', -5.9, -5.55], ['huevo', -5.2, -5.6], ['taza', -4.5, -5.55],
@@ -1235,7 +1338,7 @@ function makeDrone() {
 function buildCh2() {
   floorRect(-14, 0, -10, 5.6, 'grass', 2.2); floorRect(0, 14, -10, 5.6, 'grass2', 2.2);
   floorRect(-14, 14, 5.6, 6.6, 'stone', 1); floorRect(-14, 14, 6.6, 10, 'asphalt', 3);
-  for (let x = -12; x < 14; x += 3) box(1.4, .01, .14, x, .005, 8.3, 0xfff8e7).castShadow = false;
+  for (let x = -12; x < 14; x += 3) box(1.4, .01, .14, x, .02, 8.3, 0xfff8e7).castShadow = false;
   // casa de Dani
   solid(-14, -9, -10, -5, 3, 0xffd56b); box(5.3, .25, 5.3, -11.5, 3, -7.5, 0xff5a4e);
   box(.9, 1.9, .06, -11, 0, -4.98, 0xb5793f); box(1.1, .8, .05, -12.8, 1.2, -4.98, 0x9fe3ff); box(1.1, .8, .05, -9.9, 1.2, -4.98, 0x9fe3ff);
@@ -1245,7 +1348,7 @@ function buildCh2() {
   box(.9, .85, .6, -6, 0, -3, 0x2b2d42); box(1, .06, .7, -6, .85, -3, 0x9aa5b1); plat(-6.5, -5.5, -3.35, -2.65, 0, .91, {forbid:true});
   box(1.2, .06, .9, -4, .66, 1, 0xfff8e7); for (const [x, z] of [[-4.5, .6], [-3.5, .6], [-4.5, 1.4], [-3.5, 1.4]]) box(.06, .66, .06, x, 0, z, 0xb5793f);
   plat(-4.6, -3.4, .55, 1.45, .66, .72, {table:true});
-  { const pool = mk(new T.CylinderGeometry(1, 1, .3, 24), TM(0xff9fb2), -9, .15, 2, world); const w = mk(new T.CylinderGeometry(.85, .85, .02, 24), TM(0x7fd3f0), -9, .29, 2, world); w.castShadow = false; }
+  { const pool = mk(new T.CylinderGeometry(1, 1, .3, 24), TM(0xff9fb2), -9, .15, 2, world); const w = mk(new T.CylinderGeometry(.85, .85, .02, 24), TM(0x7fd3f0), -9, .31, 2, world); w.castShadow = false; }
   plat(-9.8, -8.2, 1.2, 2.8, 0, .3);
   box(1.4, .08, .5, -1.2, .42, -1, 0xb5793f); for (const x of [-1.75, -.65]) box(.08, .42, .45, x, 0, -1, 0x8a5a2b); plat(-1.9, -.5, -1.25, -.75, .4, .5, {table:true});
   // cerca entre los jardines
@@ -1262,7 +1365,7 @@ function buildCh2() {
   for (const x of [-11.2, -10.5]) { box(.6, .85, .7, x, 0, 7.2, x < -11 ? 0x2f8f83 : 0x9aa5b1); }
   plat(-11.5, -10.2, 6.85, 7.55, 0, .88, {block:true});
   // casa de Doña Rosa
-  solid(5, 13, -10, -5.5, 3.2, 0xff9fb2, {name:'azotea'}); box(8.1, .12, 4.6, 9, 3.08, -7.75, 0xfff8e7);
+  solid(5, 13, -10, -5.5, 3.2, 0xff9fb2, {name:'azotea'}); box(8.1, .12, 4.6, 9, 3.1, -7.75, 0xfff8e7);
   for (const [x0, x1, z0, z1] of [[5, 13, -10, -9.85], [5, 13, -5.65, -5.5], [5, 5.15, -10, -5.5], [12.85, 13, -10, -5.5]]) box(x1 - x0, .22, z1 - z0, (x0 + x1) / 2, 3.2, (z0 + z1) / 2, 0xff5a4e);
   box(1, 2, .06, 8.5, 0, -5.48, 0x8a5a2b); box(.08, .08, .04, 8.85, 1, -5.44, 0xffc533);
   for (const x of [6.3, 11.6]) { box(1.2, .9, .05, x, 1.2, -5.47, 0x9fe3ff); box(1.3, .08, .12, x, 1.15, -5.42, 0xfff8e7); }
@@ -1276,7 +1379,7 @@ function buildCh2() {
   box(5, .3, 1.5, 9, 0, -4.75, 0xc98a52); plat(6.5, 11.5, -5.5, -4, 0, .3, {name:'porche'});
   box(.6, .06, .55, 10.2, .7, -4.8, 0xb5793f); box(.6, .6, .06, 10.2, .7, -5.05, 0xb5793f); for (const x of [9.92, 10.48]) { const r = mk(new T.TorusGeometry(.3, .025, 6, 16, Math.PI), TM(0x8a5a2b), x, .58, -4.8, world); r.rotation.set(0, Math.PI / 2, Math.PI); }
   // cobertizo
-  solid(1.5, 4, -10, -7.5, 1.3, 0x8a5a2b, {name:'cobertizo'}); box(2.7, .14, 2.7, 2.75, 1.3, -8.75, 0x2f8f83); box(.8, 1.1, .05, 2.75, 0, -7.48, 0x5d3b1e);
+  solid(1.5, 4, -10, -7.5, 1.3, 0x8a5a2b, {name:'cobertizo'}); box(2.7, .14, 2.7, 2.75, 1.22, -8.75, 0x2f8f83); box(.8, 1.1, .05, 2.75, 0, -7.48, 0x5d3b1e);
   // árbol
   { const tr = mk(new T.CylinderGeometry(.24, .34, 3.4, 12), TM(0x8a5a2b), 3.5, 1.7, 0, world); outline(tr, 1.04); }
   plat(3.2, 3.8, -.3, .3, 0, 3.4, {block:true});
@@ -1287,7 +1390,7 @@ function buildCh2() {
   // casita de Toby
   solid(11.9, 13.1, .4, 1.6, .85, 0xff5a4e, {name:'casita'}); box(1.3, .1, 1.3, 12.5, .85, 1, 0xfff8e7); box(.45, .5, .02, 12.5, 0, 1.61, 0x14302f);
   // macizos de flores y escarbaderos
-  floorRect(1, 3, 2.5, 4.5, 'dirt', 1, .01); floorRect(10, 13, -3, -2, 'dirt', 1, .01);
+  floorRect(1, 3, 2.5, 4.5, 'dirt', 1, .025); floorRect(10, 13, -3, -2, 'dirt', 1, .025);
   for (let i = 0; i < 26; i++) { const a = i < 12, x = a ? rnd(1.1, 2.9) : rnd(10.1, 12.9), z = a ? rnd(2.6, 4.4) : rnd(-2.9, -2.1); box(.03, .25, .03, x, 0, z, 0x3c8d40); ball(.07, .05, .07, x, .27, z, TM(pick([0xff5a4e, 0xffc533, 0xff9fb2, 0xffffff])), world); }
   DIGS = [[1.6, 3.2], [2.5, 4], [10.6, -2.5], [12.3, -2.5]].map(([x, z]) => ({x, z, m:ball(.3, .12, .3, x, .02, z, TM(0x7a4a26), world)}));
   // mesa del té, pila de pájaros, setos
@@ -1329,7 +1432,12 @@ function dogTick(dt) {
   K.cd -= dt; K.barkT -= dt; K.hearT -= dt;
   const catIn = C.p.x > .25 && C.p.z < 5.45;
   let tx = null, tz = null, sp = 0;
-  if (friend) { K.state = 'friend'; if (catIn && d > 1.3) { tx = C.p.x - dx / d; tz = C.p.z - dz / d; sp = 3.4; } }
+  if (friend) {
+    K.state = 'friend';
+    if (catIn && (d > 1.9 || (K.follow && d > 1.15))) { K.follow = true; tx = C.p.x - dx / d * 1.05; tz = C.p.z - dz / d * 1.05; sp = Math.min(3.6, 1.2 + d * 1.1); }
+    else if (d < .7) { tx = K.p.x - dx / d * .6; tz = K.p.z - dz / d * .6; sp = 1.5; K.follow = false; }
+    else K.follow = false;
+  }
   else if (mode === 'play' && K.cd <= 0 && catIn && d < 6 + Math.min(gl(), 30) * .12) {
     if (C.p.y < .45) {
       K.state = 'chase'; tx = C.p.x; tz = C.p.z; sp = 2.55 + Math.min(gl(), 30) * .03;
@@ -1343,11 +1451,11 @@ function dogTick(dt) {
   let moving = false;
   if (tx != null) {
     const ex = tx - K.p.x, ez = tz - K.p.z, e = Math.hypot(ex, ez);
-    if (e > .05) { K.p.x += ex / e * Math.min(e, sp * dt); K.p.z += ez / e * Math.min(e, sp * dt); K.yaw = lerpAng(K.yaw, Math.atan2(ex, ez), dt * 9); moving = true; }
+    if (e > .08) { K.p.x += ex / e * Math.min(e, sp * dt); K.p.z += ez / e * Math.min(e, sp * dt); K.yaw = lerpAng(K.yaw, Math.atan2(ex, ez), dt * 6); moving = true; }
     collide(K.p, .3, 0, .5);
     K.p.x = clamp(K.p.x, .45, 13.7); K.p.z = clamp(K.p.z, -5.3, 5.25);
   } else if (K.state === 'home') K.yaw = lerpAng(K.yaw, 0, dt * 3);
-  else K.yaw = lerpAng(K.yaw, Math.atan2(dx, dz), dt * 6);
+  else K.yaw = lerpAng(K.yaw, Math.atan2(dx, dz), dt * 4);
   K.walk += moving ? dt * sp * 4 : 0;
   dog.legs.forEach((L, i) => { L.rotation.x = moving ? Math.sin(K.walk + (i === 0 || i === 3 ? 0 : Math.PI)) * .6 : 0; });
   dog.tail.rotation.z = Math.sin(now * (friend ? 18 : K.state === 'home' ? 3 : 10)) * .5;
@@ -1467,6 +1575,7 @@ function loadChapter(n) {
   C.p.set(CH.spawn[0], .2, CH.spawn[1]); C.v.set(0, 0, 0); C.stun = 0; C.yaw = CH.spawnYaw != null ? CH.spawnYaw : Math.PI;
   combo = 0; comboT = 0; rig.bone.visible = false; camYaw = CH.camYaw || 0;
   $('qCh').dataset.t = CH.sub; $('tSub').dataset.t = CH.sub; applyLang();
+  crew.length = 0; syncCrew(false);
   if (CH.enter) CH.enter();
   if (S.q === 9 && !S.done) CH.boss();
   refreshQuest();
