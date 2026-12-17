@@ -19,9 +19,9 @@ Además, la **banda** genera caos aunque no estés jugando, para que la gente vu
 
 | # | Capítulo | Mapa | Enemigo / vigilante | Mecánica nueva | Jefe |
 |---|---|---|---|---|---|
-| 1 | La Aspiradora 3000 | La casa (5 cuartos) | Dani | Sigilo básico, salto por niveles | Aspiradora 3000 ✅ hecho |
-| 2 | El barrio | Jardín de Dani, patio y azotea de Doña Rosa, calle | Doña Rosa + perro Toby | Trepar cercas y árboles, escarbar, esconderse tras setos, Toby te persigue | Dron Vigía en la azotea ✅ hecho (Toby termina siendo aliado) |
-| 3 | La ciudad de los mapaches | Azoteas, mercado, callejones | Control animal (varias patrullas) | Saltos entre tejados, disfraces, gremio de mapaches | El Rey Mapache |
+| 1 | La Aspiradora 3000 | La casa de 2 pisos (8 cuartos, escalera) · 12 misiones | Dani | Sigilo básico, salto por niveles, subir y bajar de piso | Aspiradora 3000 ✅ hecho |
+| 2 | El barrio | Jardín de Dani, casa de Doña Rosa, casa del Sr. Pepe, obra en construcción, calle · 12 misiones | Doña Rosa + Toby, Sr. Pepe, Don Chuy, el cartero | Trepar cercas, árboles y andamios, escarbar, aspersor, Toby te persigue | Dron Vigía en la azotea ✅ hecho |
+| 3 | Ciudad Mapache | Calle con tráfico, pizzería, escalera de incendios, azoteas, plaza, callejón, muelle · 11 misiones | Bruno el guardia, Don Tacho, la turista | Carros, saltos entre azoteas, hablar con Don Mapache, cosas brillantes | Barredora 9000 ✅ hecho |
 | 4 | La fábrica de aspiradoras | Cintas, almacén, laboratorio | Robots con láser, cámaras | Sigilo difícil, sabotaje de máquinas, apagones | Aspiradora Industrial XL |
 | 5 | La Luna y el planeta | Base lunar y planeta en miniatura | Drones aspiradora | Baja gravedad, Michi gigante tirando continentes | Satélite Succionador |
 | 6 | El universo | Planetas como objetos de una mesa cósmica | La flota de la Gran Aspiradora | Mezcla de todo, gravedad entre planetas | La Gran Aspiradora Cósmica (3 fases) |
@@ -36,7 +36,7 @@ Además, la **banda** genera caos aunque no estés jugando, para que la gente vu
 - 60 misiones de historia (10 por capítulo) → ~6 h
 - 60 calcetines (10 por capítulo) + 6 objetos secretos → ~1,5 h
 - 30 sombreros y accesorios para Michi, más colores de pelaje (naranja, gris, negro, calicó, siamés)
-- 50 logros ("Rompe 1.000 cosas", "Termina un capítulo sin que te atrapen", "Mimos a 3 humanos distintos")
+- 50 logros ("Rompe 1.000 cosas", "Termina un capítulo sin que te atrapen", "Mimos a 3 humanos distintos"). ✅ 38 hechos, cada uno da +2% de caos
 - Desafíos diarios y modo "Caos libre" con récord → rejugabilidad
 - Juego libre en cada mapa después de terminarlo
 
@@ -55,7 +55,7 @@ Además, la **banda** genera caos aunque no estés jugando, para que la gente vu
 ## Orden de trabajo sugerido
 1. ✅ Capítulo 1 + base (idiomas, música, foto, guardado)
 2. ✅ Reorganizar el código para que cada capítulo sea un "mapa" de datos
-3. ✅ Capítulo 2 (el barrio). Pendiente: colores de pelaje y logros
-4. Capítulos 3 y 4
+3. ✅ Capítulo 2 (el barrio), ampliado con el Sr. Pepe y la obra
+4. ✅ Capítulo 3 (Ciudad Mapache), casa de 2 pisos en el capítulo 1, logros. Pendiente: capítulo 4 y colores de pelaje
 5. Capítulos 5 y 6 + final
 6. Pulido, pruebas con jugadores reales, lanzamiento en itch.io
