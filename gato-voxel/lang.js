@@ -1,7 +1,7 @@
 // Textos del juego en español e inglés
 window.LANG = {
 es: {
-  skip:'Saltar ⏭', rewatch:'Ver escena', the_end:'Final: la gran batalla', today:'Hoy:',
+  post_user:'dani_y_michi', post_init:'D', skip:'Saltar ⏭', rewatch:'Ver escena', the_end:'Final: la gran batalla', today:'Hoy:',
   who_nar:'Narrador', who_dani:'Dani', who_michi:'Michi (pensando)', who_roomba:'Roomba', who_tv:'Tele', who_abuela:'Abuela', who_boss:'Aspiradora 3000',
   c1_1:'Esta es la casa de Dani. Tranquila. Ordenada. Llena de cosas frágiles.',
   c1_2:'Y este es Michi. Dani lo encontró en una caja que decía «FRÁGIL».',
@@ -118,7 +118,7 @@ es: {
   paused:'Pausa', resume:'Seguir', quit_round:'Salir del día'
 },
 en: {
-  skip:'Skip ⏭', rewatch:'Watch scene', the_end:'Ending: the big battle', today:'Today:',
+  post_user:'dani_y_michi', post_init:'D', skip:'Skip ⏭', rewatch:'Watch scene', the_end:'Ending: the big battle', today:'Today:',
   who_nar:'Narrator', who_dani:'Dani', who_michi:'Michi (thinking)', who_roomba:'Roomba', who_tv:'TV', who_abuela:'Grandma', who_boss:'Vacuum 3000',
   c1_1:'This is Dani’s house. Quiet. Tidy. Full of fragile things.',
   c1_2:'And this is Michi. Dani found him in a box labeled “FRAGILE”.',

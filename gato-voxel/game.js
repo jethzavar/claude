@@ -8,8 +8,8 @@ const lerpAng = (a, b, t) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI)
 const fmt = n => { n = Math.floor(n); if (n < 1e4) return n.toLocaleString('en-US'); const u = ['', 'K', 'M', 'B', 'T']; let i = 0; while (n >= 1e3 && i < u.length - 1) { n /= 1e3; i++; } return (n < 100 ? n.toFixed(1) : Math.floor(n)) + u[i]; };
 
 /* =================== guardado =================== */
-const KEY = 'gdc-vox-1';
-const fresh = () => ({day:1, maxDay:1, bank:0, total:0, up:{}, stars:{}, best:{}, cat:0, lang:null, music:true, sfx:true, q:null, broken:0, rounds:0, chainBest:0, bossDone:false, seen:{}, last:Date.now()});
+const KEY = CH.key;
+const fresh = () => Object.assign({day:1, maxDay:1, bank:0, total:0, up:{}, stars:{}, best:{}, cat:0, lang:null, music:true, sfx:true, q:null, broken:0, rounds:0, chainBest:0, bossDone:false, seen:{}, last:Date.now()}, CH.fresh ? JSON.parse(JSON.stringify(CH.fresh)) : {});
 let S = fresh();
 function load() { try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
 let savedFlash = 0;
@@ -38,23 +38,8 @@ const UPS = [
 const CAT_COST = [1500, 7000, 28000, 100000];
 const up = id => S.up[id] || 0;
 const PERKS = ['mantequilla', 'domino', 'cafe', 'hora', 'explosivo', 'iman', 'resortes', 'sigilo', 'zoom2', 'dorado'];
-const DAYS = [
-  null,
-  {T:60, st:[300, 800, 1500], reto:{k:'break', n:12}},
-  {T:70, st:[700, 1600, 3000], reto:{k:'chain', n:4}, tw:['mosca']},
-  {T:75, st:[1100, 2500, 4500], roomba:1, reto:{k:'item', id:'abuela'}},
-  {T:80, st:[1600, 3500, 6000], roomba:1, visit:1, reto:{k:'nocatch'}, tw:['globos']},
-  {T:90, st:[2200, 4800, 8000], night:1, storm:1, roomba:1, visit:1, reto:{k:'item', id:'tele'}, tw:['laser']},
-  {T:90, st:[3000, 6500, 11000], roomba:1, golden:1, reto:{k:'chain', n:10}, tw:['abuela']},
-  {T:240, boss:1, st:[1, 2, 3]}
-];
-function dayDef(n) {
-  if (n <= 7) return DAYS[n];
-  const k = Math.pow(1.32, n - 6), b = DAYS[6].st;
-  const r = [{k:'break', n:20 + n}, {k:'chain', n:Math.min(14, 5 + (n >> 1))}, {k:'nocatch'}, {k:'item', id:'tele'}];
-  const pairs = [['mosca'], ['laser'], ['globos'], ['abuela'], ['mosca', 'laser'], ['globos', 'mosca'], ['laser', 'abuela'], ['globos', 'laser'], ['mosca', 'abuela'], ['globos', 'abuela']], tw = pairs[(n * 7) % 10];
-  return {T:90, st:b.map(x => Math.round(x * k / 50) * 50), roomba:1, visit:n % 2 === 0 && !tw.includes('abuela') ? 1 : 0, night:n % 3 === 0 ? 1 : 0, storm:n % 6 === 0 ? 1 : 0, golden:1, reto:r[n % 4], extra:1, tw};
-}
+const DAYS = CH.days;
+function dayDef(n) { return n <= 7 ? DAYS[n] : CH.extra(n, DAYS); }
 
 /* =================== render =================== */
 const isTouch = matchMedia('(pointer: coarse)').matches;
@@ -105,9 +90,9 @@ addEventListener('resize', resize);
 const hemi = new T.HemisphereLight(0xcfe8ff, 0xf3d9b0, .55); scene.add(hemi);
 const amb = new T.AmbientLight(0xfff0dd, .18); scene.add(amb);
 const sun = new T.DirectionalLight(0xffdcab, 2.1); sun.castShadow = true;
-sun.shadow.camera.left = -17; sun.shadow.camera.right = 17; sun.shadow.camera.top = 17; sun.shadow.camera.bottom = -17; sun.shadow.camera.near = 1; sun.shadow.camera.far = 70;
+sun.shadow.camera.left = -CH.shadow; sun.shadow.camera.right = CH.shadow; sun.shadow.camera.top = CH.shadow; sun.shadow.camera.bottom = -CH.shadow; sun.shadow.camera.near = 1; sun.shadow.camera.far = 70;
 sun.shadow.bias = -.0005; sun.shadow.normalBias = .025;
-scene.add(sun); scene.add(sun.target); sun.target.position.set(10, 0, 6.5);
+scene.add(sun); scene.add(sun.target); sun.target.position.set(CH.center[0], 0, CH.center[1]);
 const SUNDIR = new T.Vector3(-.42, .46, -.78).normalize();
 sun.position.copy(sun.target.position).addScaledVector(SUNDIR, 30);
 const lampLights = [];
@@ -245,12 +230,12 @@ function buildFloors() {
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d');
   for (let x = 0; x < 64; x++) for (let y = 0; y < 64; y++) { const h = VOX.hash(x, y, 3); cx.fillStyle = h > .85 ? '#7fbf5c' : h > .5 ? '#8cc96a' : h > .1 ? '#94cf6f' : '#c9e07e'; cx.fillRect(x, y, 1, 1); }
   const tex = new T.CanvasTexture(cv); tex.magFilter = T.NearestFilter; tex.minFilter = T.NearestFilter; tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(30, 30); tex.encoding = T.sRGBEncoding;
-  const grass = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshStandardMaterial({map:tex, roughness:1})); grass.rotation.x = -Math.PI / 2; grass.position.set(10, -.13, 6.5); grass.receiveShadow = true; scene.add(grass);
+  const grass = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshStandardMaterial({map:tex, roughness:1})); grass.rotation.x = -Math.PI / 2; grass.position.set(CH.center[0], -.13, CH.center[1]); grass.receiveShadow = true; scene.add(grass);
   // camino a la puerta
   const pm = new VOX.Model(); for (let x = 0; x < 10; x++) for (let z = 0; z < 32; z++) if (VOX.hash(x, 1, z) > .12) pm.set(x, 0, z, VOX.hash(x, 2, z) > .5 ? 0xd9d2c3 : 0xc9c0ae);
-  const path = VOX.obj(pm, WS, [0, 1, 0], {noCast:1}); path.position.set(10.0, -.12, 13.1); scene.add(path);
+  const path = VOX.obj(pm, WS, [0, 1, 0], {noCast:1}); path.position.set(CH.door[0], -.12, CH.door[1] + .1); if (!CH.yard) scene.add(path);
   // techo invisible: solo da sombra, así el sol entra por las ventanas
-  const roof = new T.Mesh(new T.BoxGeometry(20.6, .2, 13.6), new T.MeshBasicMaterial({colorWrite:false, depthWrite:false})); roof.position.set(10, HOUSE.wallH + .15, 6.5); roof.castShadow = true; scene.add(roof);
+  const roof = new T.Mesh(new T.BoxGeometry(HOUSE.w + .6, .2, HOUSE.d + .6), new T.MeshBasicMaterial({colorWrite:false, depthWrite:false})); roof.position.set(HOUSE.w / 2, HOUSE.wallH + .15, HOUSE.d / 2); roof.castShadow = true; scene.add(roof);
 }
 
 // rayos de sol que entran por las ventanas
@@ -273,7 +258,7 @@ function buildShafts() {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3));
   const m = new T.Mesh(g, shaftMat); m.renderOrder = 5; scene.add(m);
   const n = 260, dp = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { dp[i * 3] = rnd(.3, 19.7); dp[i * 3 + 1] = rnd(.2, 2.3); dp[i * 3 + 2] = rnd(.3, 12.7); }
+  for (let i = 0; i < n; i++) { dp[i * 3] = rnd(.3, HOUSE.w - .3); dp[i * 3 + 1] = rnd(.2, 2.3); dp[i * 3 + 2] = rnd(.3, HOUSE.d - .3); }
   const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp, 3));
   dust = new T.Points(dg, new T.PointsMaterial({color:0xfff1cf, size:.035, transparent:true, opacity:.7, blending:T.AdditiveBlending, depthWrite:false}));
   scene.add(dust);
@@ -312,14 +297,14 @@ function placeFurniture() {
 const door = new T.Group();
 {
   const m = new VOX.Model(); m.box(0, 0, 0, 9, 16, 1, (x, y) => (x === 0 || x === 9 || y === 16 || y === 8) ? 0xe14b41 : PAL.coral); m.set(8, 8, 2, PAL.gold);
-  const o = VOX.obj(m, WS, [0, 0, 1]); door.add(o); door.position.set(10, 0, 13); scene.add(door);
+  const o = VOX.obj(m, WS, [0, 0, 1]); door.add(o); door.position.set(CH.door[0], 0, CH.door[1]); scene.add(door);
 }
 let doorOpen = 0, doorTarget = 0;
 let doorCol = null;
 
 /* =================== personajes =================== */
 const michi = makeMichi(); scene.add(michi);
-const dani = makeDani(); scene.add(dani); dani.visible = false;
+const dani = makePerson(CH.owner); scene.add(dani); dani.visible = false;
 const roomba = makeRoomba(); scene.add(roomba); roomba.visible = false;
 const boss = makeBoss(); scene.add(boss); boss.visible = false;
 const C = {p:new T.Vector3(CAT_BED[0], 0, CAT_BED[1]), v:new T.Vector3(), yaw:Math.PI, ground:true, stun:0, paw:0, pawCd:0, zoom:0, zoomCd:0, ballCd:0, walk:0, blink:0, sit:0};
@@ -677,8 +662,8 @@ function catTick(dt) {
   const g = groundAt(C.p.x, C.p.z, Math.max(C.p.y, feet) + (C.ground ? .14 : .02), .1);
   if (C.p.y <= g) { if (!C.ground && C.v.y < -9) sfx.land(); C.p.y = g; C.v.y = 0; C.ground = true; } else if (C.p.y > g + .02) C.ground = false;
   // techo
-  if (C.p.y > HOUSE.wallH - .4) { C.p.y = HOUSE.wallH - .4; C.v.y = Math.min(0, C.v.y); }
-  C.p.x = clamp(C.p.x, .2, 19.8); C.p.z = clamp(C.p.z, .2, 12.8);
+  if (C.p.y > HOUSE.wallH - .4 && C.p.x > 0 && C.p.x < HOUSE.w && C.p.z > 0 && C.p.z < HOUSE.d) { C.p.y = HOUSE.wallH - .4; C.v.y = Math.min(0, C.v.y); }
+  C.p.x = clamp(C.p.x, CH.bounds[0], CH.bounds[1]); C.p.z = clamp(C.p.z, CH.bounds[2], CH.bounds[3]);
   // empuja cosas al caminar (¡las tira de la mesa!)
   const hsp = Math.hypot(C.v.x, C.v.z);
   for (const it of items) {
@@ -719,12 +704,12 @@ const DSEE = 7.5;
 function daniGo(path, then) { D.path = path.map(p => new T.Vector3(p[0], 0, p[1])); D.after = then; D.mode = 'walk'; }
 function daniEnter(room, stay) {
   D.on = true; dani.visible = true; D.p.set(ENTRY[0][0], 0, ENTRY[0][1]); doorTarget = 1; sfx.door();
-  const route = [ENTRY[1]].concat(room ? ROUTES[room] : []);
+  const route = ENTRY.slice(1).concat(room ? ROUTES[room] : []);
   daniGo(route, () => { D.mode = 'look'; D.t = stay; D.look = D.yaw; });
   D.room = room;
 }
 function daniLeave() {
-  const route = (D.room ? ROUTES[D.room].slice(0, -1).reverse() : []).concat([ENTRY[1], ENTRY[0]]);
+  const route = (D.room ? ROUTES[D.room].slice(0, -1).reverse() : []).concat(ENTRY.slice().reverse());
   daniGo(route, () => { D.on = false; dani.visible = false; D.mode = 'out'; doorTarget = 0; sfx.door(); });
 }
 function daniSees() {
@@ -799,7 +784,7 @@ function roombaTick(dt) {
   for (const F of FURNS) if (F.f.topple && F.state === 'up' && Math.abs(R.p.x - F.cx) < F.hx + .32 && Math.abs(R.p.z - F.cz) < F.hz + .32 && Math.random() < dt * .4) hitFurn(F, Math.sin(R.yaw), Math.cos(R.yaw), newChain(), 1);
 }
 function startBoss() {
-  B.on = true; B.hp = 6; B.cool = 0; B.wind = 0; B.lunge = 0; B.next = 3; B.hits = 0; boss.visible = true; B.p.set(10.5, 0, 2.2); boss.scale.setScalar(1);
+  B.on = true; B.hp = 6; B.cool = 0; B.wind = 0; B.lunge = 0; B.next = 3; B.hits = 0; boss.visible = true; B.p.set(CH.bossStart[0], 0, CH.bossStart[1]); boss.scale.setScalar(1);
   toast(tr('boss_in')); setMood('boss');
 }
 function hitBoss(n) {
@@ -825,7 +810,7 @@ function bossTick(dt) {
   }
   if (B.lunge <= 0) [mx, mz] = steer(mx, mz);
   B.p.x += mx * dt; B.p.z += mz * dt; pushOut(B.p, .32, 0, .8, 0);
-  B.p.x = clamp(B.p.x, .5, 19.5); B.p.z = clamp(B.p.z, .5, 12.5);
+  B.p.x = clamp(B.p.x, CH.bounds[0] + .3, CH.bounds[1] - .3); B.p.z = clamp(B.p.z, CH.bounds[2] + .3, CH.bounds[3] - .3);
   if (!nav) B.yaw = lerpAng(B.yaw, Math.atan2(tx, tz), dt * (B.lunge > 0 ? 2 : 6));
   boss.position.set(B.p.x + rnd(-1, 1) * shk, 0, B.p.z + rnd(-1, 1) * shk); boss.rotation.y = B.yaw;
   boss.visible = !(B.flash > 0 && Math.floor(B.flash * 20) % 2);
@@ -1021,7 +1006,7 @@ function startRound(day, perk) {
   balls.forEach(b => scene.remove(b.m)); balls.length = 0;
   C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.yaw = Math.PI; C.zoom = 0; C.zoomCd = 0; C.ballCd = 0; C.stun = 0; camYaw = 0; camTgt.set(C.p.x, .3, C.p.z);
   setTime(def.night ? 'night' : (day % 2 === 0 ? 'gold' : 'day'));
-  R.on = !!def.roomba && !def.boss; roomba.visible = R.on; R.p.set(16.5, 0, 9.5); R.tgt = null;
+  R.on = !!def.roomba && !def.boss; roomba.visible = R.on; R.p.set(CH.roombaStart[0], 0, CH.roombaStart[1]); R.tgt = null;
   B.on = false; boss.visible = false;
   D.blind = 0;
   if (def.visit) R0.events.push({t:rnd(.35, .6) * R0.left, k:'visit'});
@@ -1032,7 +1017,7 @@ function startRound(day, perk) {
   setMode('play'); applyLang();
   $('hdayn').textContent = tr('day_n', {n:day}); $('hdayt').textContent = dayTitle(day);
   if (def.boss) { R0.phase = 'play'; R0.on = true; startBoss(); say(tr('boss_say'), tr('boss_name')); D.on = false; dani.visible = false; }
-  else { daniEnter(null, 0); D.p.set(ENTRY[1][0], 0, ENTRY[1][1]); D.path = []; D.mode = 'look'; D.t = 2.6; D.yaw = Math.PI; D.onDone = () => { daniLeave(); }; say(tr('bye_' + Math.min(day, 7))); setMood(def.night ? 'night' : 'day'); }
+  else { daniEnter(null, 0); D.p.set(ENTRY[ENTRY.length - 1][0], 0, ENTRY[ENTRY.length - 1][1]); D.path = []; D.mode = 'look'; D.t = 2.6; D.yaw = Math.PI; D.onDone = () => { daniLeave(); }; say(tr('bye_' + Math.min(day, 7))); setMood(def.night ? 'night' : 'day'); }
   const hint = tr('hint_' + day); if (day <= 7 && hint !== 'hint_' + day) setTimeout(() => { if (mode === 'play') toast(hint); }, 3200);
   else if (def.tw) setTimeout(() => { if (mode === 'play') toast(def.tw.map(k => tr('tw_' + k)).join(' · ')); }, 3200);
   musicStart();
@@ -1043,13 +1028,13 @@ function dayTitle(n) { return n <= 7 ? tr('dt_' + n) : tr('dt_extra'); }
 function roundTick(dt) {
   if (mode !== 'play') return;
   R0.t += dt;
-  if (R0.phase === 'intro') { if (!D.on || D.mode === 'out' || (D.mode === 'walk' && D.path.length <= 1 && D.p.z > 12.5)) { R0.phase = 'play'; R0.on = true; toast(tr('go')); } return; }
+  if (R0.phase === 'intro') { if (!D.on || D.mode === 'out' || (D.mode === 'walk' && D.path.length <= 1)) { R0.phase = 'play'; R0.on = true; toast(tr('go')); } return; }
   if (R0.boss) { if (R0.t > R0.def.T && B.on) { B.on = false; boss.visible = false; endRound(); } return; }
   if (R0.phase === 'play') {
     R0.left -= dt;
     for (const ev of R0.events) if (!ev.done && R0.def.T + 8 * up('tiempo') - R0.left > ev.t) { ev.done = 1; runEvent(ev.k); }
     if (R0.left < 10 && !R0.keys) { R0.keys = 1; sfx.keys(); toast(tr('keys')); setMood('tense'); }
-    if (R0.left <= 0) { R0.phase = 'return'; R0.on = false; R0.left = 0; daniEnter('comedor', 99); D.speed = 2.4; say(tr('home')); }
+    if (R0.left <= 0) { R0.phase = 'return'; R0.on = false; R0.left = 0; daniEnter(CH.homeRoom, 99); D.speed = 2.4; say(tr('home')); }
   } else if (R0.phase === 'return') {
     if (D.mode === 'look') { R0.phase = 'done'; setTimeout(endRound, 900); }
   }
@@ -1102,7 +1087,7 @@ function showResults(st, bonus, earned, prev) {
       <div><b>${r.caught}</b><span>${tr('res_caught')}</span></div>
     </div>
     ${r.reto ? `<div class="rreto ${r.retoDone ? 'ok' : ''}">${r.retoDone ? '✓ ' + tr('reto_ok', {n:'$' + fmt(bonus)}) + ' · ' : '✗ '}${retoText(r.reto)}</div>` : ''}
-    <div class="rpost"><div class="rph"><i>D</i><b>dani_y_michi</b><span>${tr('posted')}</span></div><p>${cap}</p><div class="rpl">♥ ${fmt(likesFor(r))} ${tr('likes')}</div><button class="buy" id="rShare">📸 ${tr('make_card')}</button></div>
+    <div class="rpost"><div class="rph"><i>${tr('post_init')}</i><b>${tr('post_user')}</b><span>${tr('posted')}</span></div><p>${cap}</p><div class="rpl">♥ ${fmt(likesFor(r))} ${tr('likes')}</div><button class="buy" id="rShare">📸 ${tr('make_card')}</button></div>
     ${r.boss && r.bossWin ? `<p class="rteaser">${tr('teaser')}</p>` : ''}
     <div class="rearn">${tr('res_earn', {n:'$' + fmt(earned)})}</div>
     <div class="row"><button class="btn ghost" id="rRetry">${tr('retry')}</button><button class="btn" id="rNext">${st > 0 ? tr('continue') : tr('to_hub')}</button></div>
@@ -1203,10 +1188,11 @@ function renderTitle() {
 /* =================== la aspiradora sabe usar las puertas =================== */
 const DOORS = [];
 for (const w of WALLS) for (const h of w.holes) {
-  if (h[2] !== 'd' && h[2] !== 'a') continue;
+  if (h[2] !== 'd' && h[2] !== 'a' && h[2] !== 'f') continue;
   const mid = (h[0] + h[1]) / 2, A = w.ax === 'z' ? [w.at - .75, mid] : [mid, w.at - .75], Bp = w.ax === 'z' ? [w.at + .75, mid] : [mid, w.at + .75];
   const ra = roomAt(A[0], A[1]), rb = roomAt(Bp[0], Bp[1]); if (ra && rb && ra !== rb) DOORS.push({a:ra.id, b:rb.id, A, B:Bp});
 }
+for (const [a, b, A, Bp] of CH.links || []) DOORS.push({a, b, A, B:Bp});
 function firstDoor(from, to) {
   const prev = {[from]:null}, q = [from];
   while (q.length) { const r = q.shift(); if (r === to) break; for (const d of DOORS) { const n = d.a === r ? d.b : d.b === r ? d.a : null; if (n && !(n in prev)) { prev[n] = {r, d}; q.push(n); } } }
@@ -1281,63 +1267,6 @@ const resetPose = () => { const u = dani.userData; u.arms.forEach(a => a.rotatio
 const catBed = () => { placeCat(CAT_BED[0], 0, CAT_BED[1], 2.3); C.sit = 6; };
 const catHead = (dt, t) => { const u = michi.userData; u.head.rotation.z = Math.sin(t * 2) * .12; };
 const bossBob = (dt, t) => { boss.position.y = Math.abs(Math.sin(t * 8)) * .05; boss.rotation.y = B.yaw + Math.sin(t * 20) * .05; };
-const STORY = {
-  1:() => [
-    {cam:sh(10, .5, 6.5, .35, 19, 12), cut:1, who:'nar', k:'c1_1', do:() => { catBed(); dani.visible = false; setTime('gold'); }},
-    {cam:sh(CAT_BED[0], .2, CAT_BED[1], 2.35, 2.2, 1), who:'nar', k:'c1_2'},
-    {who:'nar', k:'c1_3'},
-    {cam:[7.5, .7, 6.75, 9.9, 1.1, 4.6], who:'dani', k:'c1_4', do:() => { placeDani(10.1, 4.2, faceTo(10.1, 4.2, CAT_BED[0], CAT_BED[1])); }, tick:wave},
-    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.2, 1.25, .2), who:'michi', k:'c1_5', do:() => { resetPose(); dani.visible = false; }, tick:catHead},
-    {who:'nar', k:'c1_6'},
-    {cam:sh(3, .75, 3.4, 2.7, 3.4, 1.7), cut:1, who:'nar', k:'c1_7'},
-    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.5, 1.5, .35), cut:1, who:'michi', k:'c1_8', tick:catHead}
-  ],
-  2:() => [
-    {cam:sh(CAT_BED[0], .2, CAT_BED[1], 2.6, 2.0, 1), cut:1, who:'nar', k:'c2_1', do:catBed},
-    {cam:sh(CAT_BED[0] + .3, .5, CAT_BED[1] - .3, 2.9, 1.8, .4), who:'michi', k:'c2_2', do:() => { if (TW.fly) { TW.fly.p.set(CAT_BED[0] + .5, .7, CAT_BED[1] - .6); } }},
-    {who:'nar', k:'c2_3'}
-  ],
-  3:() => [
-    {cam:sh(11.2, .6, 3.2, .45, 4.4, 1.8), cut:1, who:'dani', k:'c3_1', do:() => { placeDani(12.3, 3.3, -Math.PI / 2); placeCat(9.5, 0, 3.7, Math.PI / 2); roomba.visible = true; roomba.position.set(11.4, 0, 3.4); roomba.rotation.y = -Math.PI / 2; }, tick:talk},
-    {cam:sh(11.2, .2, 3.4, -.2, 1.6, .5), who:'roomba', k:'c3_2', sfx:'beep', do:resetPose, tick:(dt, t) => { roomba.rotation.y = -Math.PI / 2 + Math.sin(t * 6) * .3; }},
-    {cam:sh(9.5, .3, 3.7, 1.2, 1.3, .2), who:'michi', k:'c3_3', tick:catHead},
-    {cam:sh(10.5, .4, 3.5, .2, 5.5, 2.8), who:'nar', k:'c3_4', slow:1}
-  ],
-  4:() => [
-    {cam:sh(10.5, 1.1, 8.4, .4, 3.4, .9), cut:1, who:'dani', k:'c4_1', do:() => { placeDani(10.5, 8.3, 0.3); catBed(); }, tick:phone},
-    {cam:sh(10.5, 1, 6.5, .1, 9, 5), who:'nar', k:'c4_2', slow:1, do:resetPose},
-    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.6, 1.4, .3), who:'michi', k:'c4_3', tick:catHead}
-  ],
-  5:() => [
-    {cam:sh(10, .5, 6.5, .35, 19, 12), cut:1, who:'nar', k:'c5_1', sfx:'thunder', do:() => { catBed(); dani.visible = false; R0.storm = .8; }},
-    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.4, 1.5, .3), who:'nar', k:'c5_2', tick:catHead},
-    {who:'michi', k:'c5_3', sfx:'thunder', do:() => { R0.storm = .7; shake(.4); }},
-    {cam:sh(5, .1, 3, 2.6, 2.2, 1.4), cut:1, who:'nar', k:'c5_4', do:() => { if (TW.dot) TW.dot.visible = true; }}
-  ],
-  6:() => [
-    {cam:[9.6, 1.5, 6.2, 10.5, .8, .4], cut:1, who:'tv', k:'c6_1', do:() => { placeDani(11.9, 3.9, Math.PI); catBed(); if (TW.gran) TW.gran.g.visible = false; }, sfx:'beep'},
-    {cam:sh(11.9, 1.4, 3.9, 2.6, 2.2, .3), who:'dani', k:'c6_2', tick:talk},
-    {cam:sh(10.8, .7, 4.5, 2.9, 4, 1.6), cut:1, who:'dani', k:'c6_3', do:() => { if (TW.gran) TW.gran.g.visible = true; placeDani(12.4, 4.0, faceTo(12.4, 4.0, 11.6, .6)); }, tick:talk},
-    {cam:sh(10.2, .55, 4.8, 2.7, 1.8, .8), who:'abuela', k:'c6_4', do:resetPose},
-    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.35, 1.4, .25), who:'michi', k:'c6_5', tick:catHead}
-  ],
-  7:() => [
-    {cam:sh(10.3, .9, 2.2, .3, 4.8, 1.5), cut:1, who:'dani', k:'c7_1', do:() => { placeDani(11.7, 2.0, -1.7); placeCat(8.7, 0, 3.9, 1.2); boss.visible = true; boss.position.set(9.2, 0, 2.0); B.yaw = Math.PI / 2; boss.rotation.y = B.yaw; }, tick:talk},
-    {cam:sh(9.2, .7, 2.0, 1.1, 2.4, .4), who:'boss', k:'c7_2', sfx:'beep', do:resetPose},
-    {cam:sh(10.6, .8, 9, 0, 7, 4), who:'nar', k:'c7_3', sfx:'door', do:() => { dani.visible = false; doorTarget = 0; }},
-    {cam:sh(9.2, .6, 2.0, 1.8, 1.9, .3), cut:1, who:'boss', k:'c7_4', sfx:'alert', do:() => { B.yaw = faceTo(9.2, 2.0, 8.7, 3.9); setMood('boss'); }, tick:bossBob},
-    {cam:sh(8.7, .3, 3.9, 2.8, 1.3, .25), who:'michi', k:'c7_5', do:() => { boss.position.y = 0; }, tick:catHead}
-  ],
-  end:() => [
-    {cam:sh(10.5, .5, 4, 2.75, 5.2, 2.4), cut:1, who:'nar', k:'e_1', do:() => { setMood('hub'); setTime('gold'); boss.visible = true; boss.position.set(10.5, 0, 3.9); boss.rotation.set(0, 2.9, .12); placeCat(10.52, .64, 3.82, 2.9); dani.visible = false; burst(new T.Vector3(10.5, .3, 3.9), [PAL.dark, PAL.coral, PAL.sun, PAL.steel], 40, 1.5, .06); }},
-    {cam:sh(10.6, 1, 5, 2.85, 4.6, 1.2), who:'dani', k:'e_2', do:() => { placeDani(10.9, 6.1, Math.PI); }, tick:shock},
-    {cam:sh(10.52, .85, 3.82, 2.8, 1.3, .25), cut:1, who:'michi', k:'e_3', sfx:'purr', tick:catHead},
-    {cam:sh(10.9, 1, 3.8, -2.2, 3.4, .8), cut:1, who:'dani', k:'e_4', do:() => { resetPose(); placeDani(11.6, 3.5, faceTo(11.6, 3.5, 10.5, 3.9)); hug(); }},
-    {cam:sh(10.5, .5, 4.5, 2.8, 8, 5), who:'nar', k:'e_5', slow:1, do:resetPose},
-    {cam:sh(10.5, .45, 3.9, 2.75, 1.5, .1), cut:1, who:'boss', k:'e_6', sfx:'beep', do:() => { dani.visible = false; placeCat(CAT_BED[0], 0, CAT_BED[1], 0); }, tick:(dt, t) => { boss.visible = Math.sin(t * 9) > -.2; }},
-    {who:'nar', k:'e_7', do:() => { boss.visible = true; }}
-  ]
-};
 
 /* =================== eventos del día =================== */
 const TW = {};
@@ -1345,7 +1274,7 @@ const glowMat = c => new T.MeshBasicMaterial({color:c, toneMapped:false, transpa
 const flyMesh = (() => { const m = new VOX.Model(); m.box(0, 0, 0, 1, 1, 2, 0x1d1d26); m.set(0, 1, 2, 0xc0392b); m.set(1, 1, 2, 0xc0392b); m.box(-2, 2, 0, -1, 2, 1, 0xdff4ff); m.box(2, 2, 0, 3, 2, 1, 0xdff4ff); return VOX.mesh(m, .02, [.5, .5, 1]); })();
 const BALLOON_C = [PAL.coral, PAL.sun, 0x7b6fd6, 0x5fc6b8, 0xff8fb0];
 const balloonGeo = BALLOON_C.map(c => { const m = new VOX.Model(); m.ball(0, 0, 0, 4, 5, 4, (x, y, z) => (x === -2 && y === 2 && z === 3) ? 0xffffff : c); m.set(0, -6, 0, c); return VOX.mesh(m, .03, [0, 0, 0]); });
-const BALLOON_AT = [[3, 1.4, 4.5], [5.6, 1.3, 2], [9, 1.5, 2.5], [12, 1.35, 4.2], [10.5, 1.55, 6.2], [8.5, 1.4, 9.6], [12.4, 1.6, 10.5], [10.5, 1.8, 9.9], [16.5, 1.4, 3], [18.6, 1.5, 4.5], [2, 1.5, 9], [4.5, 1.3, 11], [16.5, 1.5, 9.5], [9.2, 1.7, 11.5]];
+const BALLOON_AT = CH.balloons;
 function twistSetup(def) {
   twistClear();
   const tw = def.tw || [];
@@ -1371,10 +1300,10 @@ function twistSetup(def) {
     }
   }
   if (tw.includes('abuela')) {
-    const g = new T.Group(), p = makePerson('abuela'); p.rotation.set(-Math.PI / 2, 0, 0); g.add(p); g.rotation.y = Math.PI / 2;
-    g.position.set(11.42, .5, 4.82); scene.add(g);
-    for (const it of items) if (it.alive && it.p.y > .4 && it.p.y < .6 && it.p.x > 9.3 && it.p.x < 11.7 && it.p.z > 4.4 && it.p.z < 5.4) { it.alive = 0; scene.remove(it.mesh); }
-    TW.gran = {g, p, wake:0, state:'sleep', t:0, z:0, head:new T.Vector3(9.75, .7, 4.82)};
+    const g = new T.Group(), p = makePerson('abuela'); p.rotation.set(-Math.PI / 2, 0, 0); g.add(p);
+    const GC = CH.gran; g.position.set(...GC.lie); g.rotation.y = GC.rot; scene.add(g);
+    for (const it of items) if (it.alive && it.p.y > .4 && it.p.y < .6 && it.p.x > GC.clear[0] && it.p.x < GC.clear[1] && it.p.z > GC.clear[2] && it.p.z < GC.clear[3]) { it.alive = 0; scene.remove(it.mesh); }
+    TW.gran = {g, p, wake:0, state:'sleep', t:0, z:0, head:new T.Vector3(...GC.head)};
   }
 }
 function twistClear() {
@@ -1447,13 +1376,13 @@ function granNoise(pos) {
 }
 function granWake() {
   const G = TW.gran; G.state = 'up'; G.t = 0; G.wake = 0;
-  G.g.rotation.set(0, 0, 0); G.p.rotation.set(0, 0, 0); G.g.position.set(10.2, 0, 4.1); G.p.rotation.y = faceTo(10.2, 4.1, C.p.x, C.p.z);
+  const st = CH.gran.stand; G.g.rotation.set(0, 0, 0); G.p.rotation.set(0, 0, 0); G.g.position.set(st[0], 0, st[1]); G.p.rotation.y = faceTo(st[0], st[1], C.p.x, C.p.z);
   say(tr('gran_wake'), tr('who_abuela')); sfx.alert(); shake(.25);
   const u = G.p.userData; u.arms[1].rotation.x = -2.8;
   // la pantufla vuela hacia Michi
   const m = new VOX.Model(); m.box(-1, 0, -3, 1, 1, 3, (x, y, z) => y === 0 ? 0x7a4a2c : 0xff8fb0); m.box(-1, 2, 1, 1, 2, 3, 0xff8fb0);
   const mesh = VOX.obj(m, .03, [0, 0, 0]); scene.add(mesh);
-  const from = new T.Vector3(10.2, 1.5, 4.1), to = C.p.clone();
+  const from = new T.Vector3(CH.gran.stand[0], 1.5, CH.gran.stand[1]), to = C.p.clone();
   TW.slipper = {m:mesh, from, to, k:0};
 }
 function granTick(dt) {
@@ -1465,7 +1394,7 @@ function granTick(dt) {
     if ((G.z -= dt) < 0 && mode === 'play') { G.z = 2.2; floatText('z Z z', G.head.clone().add(new T.Vector3(rnd(-.1, .1), .35, 0))); }
   } else {
     G.t += dt;
-    if (G.t > 6) { G.state = 'sleep'; G.p.userData.arms[1].rotation.x = 0; G.p.rotation.set(-Math.PI / 2, 0, 0); G.g.rotation.set(0, Math.PI / 2, 0); G.g.position.set(11.42, .5, 4.82); say(tr('gran_sleep'), tr('who_abuela')); }
+    if (G.t > 6) { G.state = 'sleep'; G.p.userData.arms[1].rotation.x = 0; G.p.rotation.set(-Math.PI / 2, 0, 0); G.g.rotation.set(0, CH.gran.rot, 0); G.g.position.set(...CH.gran.lie); say(tr('gran_sleep'), tr('who_abuela')); }
   }
   const S2 = TW.slipper;
   if (S2) {
@@ -1491,6 +1420,8 @@ function twistPaw() {
 }
 function twistLine(def) { return (def.tw || []).map(k => `<i class="tw">${tr('tw_' + k)}</i>`).join(''); }
 
+const STORY = CH.story({sh, catBed, placeDani, placeCat, faceTo, wave, talk, phone, shock, hug, resetPose, catHead, bossBob, setTime, setMood, dani, roomba, boss, michi, B, C, D, R0, TW, shake, burst, sfx, T, closeDoor:() => { doorTarget = 0; }, toby:() => DOG});
+
 /* =================== la publicación de Dani =================== */
 function postCaption(st, r) { return r.boss ? (r.bossWin ? tr('post_boss') : tr('post_bosslose')) : tr('post_' + st); }
 function likesFor(r) { return Math.max(3, Math.round(r.dmg * 2.7 + (r.chainBest || 0) * 40)); }
@@ -1507,8 +1438,8 @@ function makeShareCard(st, r, caption, done) {
     g.fillStyle = '#0f3d3e'; rr(g, 48, 56, W - 96, H - 104, 44); g.fill();
     g.fillStyle = '#fff8e7'; rr(g, 48, 48, W - 96, H - 104, 44); g.fill(); g.lineWidth = 6; g.strokeStyle = '#0f3d3e'; g.stroke();
     // cabecera
-    g.fillStyle = '#ff5a4e'; g.beginPath(); g.arc(128, 128, 40, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = '700 40px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('D', 128, 131);
-    g.textAlign = 'left'; g.fillStyle = '#0f3d3e'; g.font = '700 36px Fredoka, sans-serif'; g.fillText('dani_y_michi', 186, 116); g.font = '600 26px Figtree, sans-serif'; g.globalAlpha = .6; g.fillText(tr('day_n', {n:r.day}) + ' · ' + dayTitle(r.day), 186, 152); g.globalAlpha = 1;
+    g.fillStyle = '#ff5a4e'; g.beginPath(); g.arc(128, 128, 40, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = '700 40px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tr('post_init'), 128, 131);
+    g.textAlign = 'left'; g.fillStyle = '#0f3d3e'; g.font = '700 36px Fredoka, sans-serif'; g.fillText(tr('post_user'), 186, 116); g.font = '600 26px Figtree, sans-serif'; g.globalAlpha = .6; g.fillText(tr('day_n', {n:r.day}) + ' · ' + dayTitle(r.day), 186, 152); g.globalAlpha = 1;
     // foto
     const px = 84, py = 200, pw = W - 168, ph = 620;
     g.save(); rr(g, px, py, pw, ph, 28); g.clip();

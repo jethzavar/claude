@@ -48,3 +48,27 @@ const ROUTES = {
   bano:[[12.8, 11.9], [12.8, 10.1], [14, 10.1], [16, 9.8]]
 };
 const CAT_BED = [8.1, 6.35];
+
+// datos del capítulo para el motor
+const CH = {
+  id:1, key:'gdc-vox-1', owner:'dani', homeRoom:'comedor', bounds:[.2, 19.8, .2, 12.8], door:[10, 13], center:[10, 6.5], shadow:17,
+  bossStart:[10.5, 2.2], roombaStart:[16.5, 9.5], boss:'vacuum',
+  balloons:[[3, 1.4, 4.5], [5.6, 1.3, 2], [9, 1.5, 2.5], [12, 1.35, 4.2], [10.5, 1.55, 6.2], [8.5, 1.4, 9.6], [12.4, 1.6, 10.5], [10.5, 1.8, 9.9], [16.5, 1.4, 3], [18.6, 1.5, 4.5], [2, 1.5, 9], [4.5, 1.3, 11], [16.5, 1.5, 9.5], [9.2, 1.7, 11.5]],
+  gran:{lie:[11.42, .5, 4.82], rot:Math.PI / 2, head:[9.75, .7, 4.82], stand:[10.2, 4.1], clear:[9.3, 11.7, 4.4, 5.4]},
+  days:[
+    null,
+    {T:60, st:[300, 800, 1500], reto:{k:'break', n:12}},
+    {T:70, st:[700, 1600, 3000], reto:{k:'chain', n:4}, tw:['mosca']},
+    {T:75, st:[1100, 2500, 4500], roomba:1, reto:{k:'item', id:'abuela'}},
+    {T:80, st:[1600, 3500, 6000], roomba:1, visit:1, reto:{k:'nocatch'}, tw:['globos']},
+    {T:90, st:[2200, 4800, 8000], night:1, storm:1, roomba:1, visit:1, reto:{k:'item', id:'tele'}, tw:['laser']},
+    {T:90, st:[3000, 6500, 11000], roomba:1, golden:1, reto:{k:'chain', n:10}, tw:['abuela']},
+    {T:240, boss:1, st:[1, 2, 3]}
+  ],
+  extra(n, DAYS) {
+    const k = Math.pow(1.32, n - 6), b = DAYS[6].st;
+    const r = [{k:'break', n:20 + n}, {k:'chain', n:Math.min(14, 5 + (n >> 1))}, {k:'nocatch'}, {k:'item', id:'tele'}];
+    const pairs = [['mosca'], ['laser'], ['globos'], ['abuela'], ['mosca', 'laser'], ['globos', 'mosca'], ['laser', 'abuela'], ['globos', 'laser'], ['mosca', 'abuela'], ['globos', 'abuela']], tw = pairs[(n * 7) % 10];
+    return {T:90, st:b.map(x => Math.round(x * k / 50) * 50), roomba:1, visit:n % 2 === 0 && !tw.includes('abuela') ? 1 : 0, night:n % 3 === 0 ? 1 : 0, storm:n % 6 === 0 ? 1 : 0, golden:1, reto:r[n % 4], extra:1, tw};
+  }
+};
