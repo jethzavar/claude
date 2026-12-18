@@ -716,7 +716,7 @@ function setNight(on) {
   else if (D.sleep) { D.sleep = false; D.state = 'idle'; D.t = 2; D.p.set(bd.wake[0], bd.wake[1], bd.wake[2]); }
 }
 function startBoss(o) {
-  o = o || {}; V.active = true; V.hp = 3; vac.visible = true; V.sc = o.sc || 1; V.col = o.col || 0x2b2d42; V.area = o.area || [-9.6, 7.6, -5.6, 3.6]; V.chase = o.chase || 6;
+  o = o || {}; V.active = true; V.hp = 3; V.lunge = 0; V.wind = 0; V.cool = 0; V.next = 3; vac.visible = true; V.sc = o.sc || 1; V.col = o.col || 0x2b2d42; V.area = o.area || [-9.6, 7.6, -5.6, 3.6]; V.chase = o.chase || 6;
   vac.scale.setScalar(V.sc); V.p.set(...(o.at || [3, 0, -1.5])); toast(tr(o.msg || 'boss_here'));
 }
 
@@ -1235,17 +1235,33 @@ function step(dt) {
   if (mode === 'play' || mode === 'title') updateDani(dt);
   // aspiradora
   if (V.active) {
-    const dx = C.p.x - V.p.x, dz = C.p.z - V.p.z, d = Math.hypot(dx, dz);
-    let tx, tz;
-    if (d > .08) { tx = dx / d; tz = dz / d; } else { tx = 0; tz = 0; }
-    const vs = 2.3 * (V.sc > 1 ? 1.15 : 1) * Math.min(1, d * 2);
-    V.p.x += tx * vs * dt; V.p.z += tz * vs * dt;
+    // sabe dónde está Michi pero guarda distancia; cada tanto avisa (tiembla) y embiste en línea recta
+    const dx = C.p.x - V.p.x, dz = C.p.z - V.p.z, d = Math.max(.01, Math.hypot(dx, dz));
+    const tx = dx / d, tz = dz / d, high = C.p.y > .25, sc = V.sc;
+    let spd = 2.3 * (sc > 1 ? 1.15 : 1), want = 2.4 * sc, mx = 0, mz = 0, shake = 0;
+    V.cool = Math.max(0, (V.cool || 0) - dt);
+    if (V.lunge > 0) {
+      V.lunge -= dt; mx = V.ld[0] * spd * 2; mz = V.ld[1] * spd * 2;
+      if (V.lunge <= 0) V.cool = 1.6;
+    } else if (V.wind > 0) {
+      V.wind -= dt; shake = .05;
+      if (V.wind <= 0) { V.lunge = .75; V.ld = [tx, tz]; }
+    } else {
+      if (V.cool > 0) want = 3.3 * sc;
+      else if (high) want = .95 * sc;
+      const err = d - want, k = Math.max(-1, Math.min(1, err * 1.5));
+      mx = tx * k * spd; mz = tz * k * spd;
+      if (!high && V.cool <= 0 && Math.abs(err) < 1) { mx += -tz * spd * .35; mz += tx * spd * .35; }
+      V.next = (V.next == null ? 3 : V.next) - dt;
+      if (!high && V.cool <= 0 && V.next <= 0 && d < 4.5 * sc && mode === 'play') { V.wind = .8; V.next = 3.5 + Math.random() * 2.5; sfx.alert(); }
+    }
+    V.p.x += mx * dt; V.p.z += mz * dt;
     const before = V.p.clone(); collide(V.p, .36 * V.sc, 0, .2); if (before.distanceTo(V.p) > .001) V.t = 0;
     V.p.x = clamp(V.p.x, V.area[0], V.area[1]); V.p.z = clamp(V.p.z, V.area[2], V.area[3]);
-    if (d > .08) V.yaw = lerpAng(V.yaw, Math.atan2(tx, tz), dt * 6);
-    vac.position.set(V.p.x, 0, V.p.z); vac.rotation.y = V.yaw;
+    V.yaw = lerpAng(V.yaw, Math.atan2(tx, tz), dt * (V.lunge > 0 ? 2 : 6));
+    vac.position.set(V.p.x + (Math.random() - .5) * shake, 0, V.p.z + (Math.random() - .5) * shake); vac.rotation.y = V.yaw;
     V.flash -= dt; vac.children[0].material = V.flash > 0 && (now * 20 | 0) % 2 ? TM(0xffffff) : TM(V.col);
-    if (d < .55 * V.sc && C.p.y < .25 && C.stun <= 0 && mode === 'play') { C.v.set(dx / d * 7, 6, dz / d * 7); C.stun = .8; combo = 0; sfx.meow(); toast(tr('vac_scare')); }
+    if (d < .55 * V.sc && C.p.y < .25 && C.stun <= 0 && mode === 'play') { C.v.set(dx / d * 7, 6, dz / d * 7); C.stun = .8; combo = 0; V.cool = 2.2; V.lunge = 0; V.wind = 0; sfx.meow(); toast(tr('vac_scare')); }
   }
   marker.rotation.y += dt * 2; marker.position.y += Math.sin(now * 3) * .002;
   sockMeshes.forEach(m => { m.rotation.y += dt * 1.5; });
