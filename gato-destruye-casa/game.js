@@ -8,11 +8,14 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const U = ['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No'];
 const LANGS = window.GDC_LANG;
-const KEY = 'gdc-v2';
+// versión de prueba de un solo capítulo: el index.html define window.GDC_START = número de capítulo
+const DEV = typeof window.GDC_START === 'number' ? window.GDC_START : null;
+const KEY = DEV != null ? 'gdc-dev-ch' + DEV : 'gdc-v2';
+const DEV_KIT = [{}, {up:{jump:1, claw:2}, chaos:2000}, {up:{jump:2, claw:4, combo:1}, chaos:30000}];
 // campos que pertenecen a cada capítulo (se guardan aparte en S.prog al cambiar)
 const CHF = ['q', 'qp', 'done', 'socks', 'doors', 'night', 'mouse', 'flags'];
 const freshCh = () => ({q:0, qp:0, done:false, socks:[], doors:[], night:false, mouse:false, flags:{}});
-const fresh = () => Object.assign(freshCh(), {chaos:0, all:0, up:{}, band:{}, hats:['none'], hat:'none', broken:0, unseen:0, caught:0, cuddles:0, gnomes:0, ach:[], tb:{}, bestCombo:0, wet:0, carHit:0, bigFall:0, roofs:0, rf:[], qv:2, ch:0, chMax:0, prog:{}, last:Date.now(), started:false, lang:null, music:true, sfx:true, photos:0});
+const fresh = () => Object.assign(freshCh(), {chaos:0, all:0, up:{}, band:{}, hats:['none'], hat:'none', broken:0, unseen:0, caught:0, cuddles:0, gnomes:0, ach:[], tb:{}, bestCombo:0, wet:0, carHit:0, bigFall:0, roofs:0, rf:[], qv:2, ch:0, chMax:0, prog:{}, last:Date.now(), started:false, lang:null, music:true, sfx:true, photos:0}, DEV != null ? {ch:DEV, chMax:DEV, up:Object.assign({}, DEV_KIT[DEV].up), chaos:DEV_KIT[DEV].chaos || 0} : {});
 let S = fresh();
 // partidas de antes: se agregaron 2 misiones en los capítulos 1 y 2, así que se recorre el número de misión
 function loadSave(raw) {
@@ -982,7 +985,7 @@ function renderMenu() {
     h += `<h3>${tr('diary_t')}</h3><div class="grid2">` + [['st_broken', fmt(S.broken)], ['st_unseen', fmt(S.unseen)], ['st_caught', S.caught], ['st_cuddles', S.cuddles], ['st_socks', allSocks() + '/' + totalSocks()], ['st_ach', S.ach.length + '/' + ACH.length], ['st_all', fmt(S.all)]].map(([a, v]) => `<div class="stat"><b>${v}</b>${tr(a)}</div>`).join('') + '</div>';
     h += `<h3>${tr('socks_t')}</h3><p class="n">${tr('socks_d')}</p>`;
     h += `<h3>${tr('chap_t')}</h3>` + lx.chapters.map((c, i) => {
-      const open = i < CHAPTERS.length && i <= S.chMax, pr = chProg(i);
+      const open = i < CHAPTERS.length && (DEV != null ? i === DEV : i <= S.chMax), pr = chProg(i);
       const st = !open ? tr('ch_dev') : i === S.ch ? (S.done ? tr('ch_done') : tr('ch_now', {q:S.q + 1, n:QUESTS.length})) : (pr.done ? tr('ch_done') + ' · ' : '') + tr('ch_go');
       return `<div class="chap ${open ? '' : 'lock'} ${open && i !== S.ch ? 'go' : ''}" ${open && i !== S.ch ? `data-c="${i}"` : ''}><i>${i + 1}</i><div><b>${c}</b><br><small>${st}</small></div></div>`; }).join('');
   }
@@ -1020,10 +1023,11 @@ $('pane').addEventListener('click', e => {
 function showEnd() {
   const k = ['end_', 'end2_', 'end3_'][S.ch] || 'end3_';
   for (const [id, suf] of [['eChip', 'chip'], ['eH', 'h'], ['eP1', 'p1'], ['eP2', 'p2'], ['bEnd', 'btn']]) $(id).dataset.t = k + suf;
-  $('bStay').hidden = !CHAPTERS[S.ch + 1];
+  if (DEV != null) $('bEnd').dataset.t = 'end3_btn';
+  $('bStay').hidden = !CHAPTERS[S.ch + 1] || DEV != null;
   applyLang(); $('end').classList.add('on'); mode = 'menu';
 }
-$('bEnd').addEventListener('click', () => { $('end').classList.remove('on'); mode = 'play'; if (CHAPTERS[S.ch + 1]) switchChapter(S.ch + 1); });
+$('bEnd').addEventListener('click', () => { $('end').classList.remove('on'); mode = 'play'; if (CHAPTERS[S.ch + 1] && DEV == null) switchChapter(S.ch + 1); });
 $('bStay').addEventListener('click', () => { $('end').classList.remove('on'); mode = 'play'; });
 document.querySelectorAll('.lg').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 
@@ -1233,12 +1237,12 @@ function step(dt) {
   if (V.active) {
     const dx = C.p.x - V.p.x, dz = C.p.z - V.p.z, d = Math.hypot(dx, dz);
     let tx, tz;
-    if (d < V.chase && C.p.y < .2) { tx = dx / d; tz = dz / d; } else { V.t -= dt; if (V.t <= 0) { V.t = rnd(1.5, 3); const a = rnd(0, 7); V.dir.set(Math.sin(a), 0, Math.cos(a)); } tx = V.dir.x; tz = V.dir.z; }
-    const vs = (d < V.chase ? 2.3 : 1.2) * (V.sc > 1 ? 1.15 : 1);
+    if (d > .08) { tx = dx / d; tz = dz / d; } else { tx = 0; tz = 0; }
+    const vs = 2.3 * (V.sc > 1 ? 1.15 : 1) * Math.min(1, d * 2);
     V.p.x += tx * vs * dt; V.p.z += tz * vs * dt;
     const before = V.p.clone(); collide(V.p, .36 * V.sc, 0, .2); if (before.distanceTo(V.p) > .001) V.t = 0;
     V.p.x = clamp(V.p.x, V.area[0], V.area[1]); V.p.z = clamp(V.p.z, V.area[2], V.area[3]);
-    V.yaw = lerpAng(V.yaw, Math.atan2(tx, tz), dt * 6);
+    if (d > .08) V.yaw = lerpAng(V.yaw, Math.atan2(tx, tz), dt * 6);
     vac.position.set(V.p.x, 0, V.p.z); vac.rotation.y = V.yaw;
     V.flash -= dt; vac.children[0].material = V.flash > 0 && (now * 20 | 0) % 2 ? TM(0xffffff) : TM(V.col);
     if (d < .55 * V.sc && C.p.y < .25 && C.stun <= 0 && mode === 'play') { C.v.set(dx / d * 7, 6, dz / d * 7); C.stun = .8; combo = 0; sfx.meow(); toast(tr('vac_scare')); }
@@ -2008,6 +2012,7 @@ function begin(isNew) {
   save();
 }
 function switchChapter(n) {
+  if (DEV != null && n !== DEV) return;
   if (n === S.ch || !CHAPTERS[n]) return;
   const snap = {}; CHF.forEach(k => { snap[k] = S[k]; }); S.prog[S.ch] = snap;
   S.ch = n; S.chMax = Math.max(S.chMax, n);

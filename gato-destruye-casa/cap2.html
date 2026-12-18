@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Gato destruye casa · Capítulo 2 (prueba)</title>
+<meta name="claude:search" content="Juego de aventura y sigilo en 3D: controlas a Michi, un gato naranja que explora una casa, salta sobre los muebles y tira cosas para juntar caos sin que el humano lo vea. Tiene historia por capítulos con misiones, mejoras de salto que abren zonas nuevas, calcetines escondidos, sombreros y una banda que genera caos sola. Estilo cartoon, parecido a un juego de gato travieso en tercera persona con progresión incremental.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0f3d3e;--teal2:#16524f;--cream:#fff8e7;--coral:#ff5a4e;--sun:#ffc533;--mint:#a9d6cc;--ink:#14302f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--teal);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;min-height:44px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+#app{position:fixed;inset:0;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{position:absolute;background:var(--cream);border:3px solid var(--teal);border-radius:16px;box-shadow:4px 4px 0 var(--teal);padding:10px 14px}
+.chip{display:inline-block;background:var(--teal);color:var(--cream);font:600 13px/1 Fredoka,sans-serif;padding:5px 9px;border-radius:999px}
+.chip.hot{background:var(--coral)}
+.chip.gold{background:var(--sun);color:var(--ink)}
+#chaosCard{top:12px;left:12px;min-width:200px}
+#chaosCard .lbl{font:600 14px Fredoka,sans-serif;color:#5d6f6c}
+#chaos{font:700 38px/1 Fredoka,sans-serif;color:var(--ink);margin:2px 0 6px}
+#chaosCard .row{display:flex;gap:6px;flex-wrap:wrap}
+#susCard{top:128px;left:12px;width:200px;padding:8px 12px}
+#susCard b{font:600 14px Fredoka,sans-serif}
+.bar{height:10px;border:2px solid var(--teal);border-radius:8px;overflow:hidden;background:#fff;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+#susBar{background:var(--coral)!important}
+#questCard{top:12px;right:12px;width:min(300px,calc(100vw - 250px))}
+#questCard .ch{font:600 12px Fredoka,sans-serif;color:var(--coral)}
+#qTitle{font:700 20px/1.1 Fredoka,sans-serif;margin:2px 0 4px}
+#qDesc{font-size:14px;margin:0}
+#qBar{margin-top:6px}
+#mapCard{top:auto;right:12px;bottom:12px;padding:6px}
+#map{display:block;width:224px;height:80px}
+#tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+#tools button{background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 16px;font:600 18px Fredoka,sans-serif}
+#tools #photoBtn{background:var(--sun);color:var(--ink)}
+#saved{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--teal);color:var(--cream);font:600 14px Fredoka,sans-serif;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:5}
+#saved.on{opacity:.9}
+#pane textarea{width:100%;font:13px/1.3 ui-monospace,monospace;border:2px solid var(--teal);border-radius:12px;padding:8px;background:#fff;color:var(--ink);resize:vertical;-webkit-user-select:text;user-select:text;word-break:break-all}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(15,61,62,.35))}
+#langs{margin-top:14px;display:flex;gap:8px;justify-content:center}
+.lg{background:rgba(255,248,231,.2);color:var(--cream);border:2px solid var(--cream);border-radius:999px;padding:0 16px;font:600 15px Fredoka,sans-serif}
+.lg.on{background:var(--cream);color:var(--ink)}
+#photo .card{position:relative;max-width:min(440px,100%);max-height:94vh;overflow:auto;text-align:center;padding:12px}
+#phImg{display:block;width:auto;max-width:100%;max-height:calc(94vh - 190px);margin:0 auto;border-radius:12px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#photo .n{font-size:14px;color:#5d6f6c;margin:8px 0}
+.pbtns{display:flex;flex-wrap:wrap;justify-content:center}
+.pbtns .btn{font-size:16px;padding:0 14px}
+#keys{position:absolute;left:210px;bottom:16px;color:var(--cream);font-size:13px;background:rgba(15,61,62,.75);padding:6px 10px;border-radius:10px}
+#bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--teal);border-radius:14px;padding:6px 10px;font:600 15px/1.2 Fredoka,sans-serif;max-width:220px;text-align:center;pointer-events:none;display:none}
+#bubble::after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--teal);border-bottom:0}
+#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;background:var(--sun);border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:8px 16px;font:600 17px Fredoka,sans-serif;max-width:min(90vw,420px);text-align:center;pointer-events:none;z-index:5}
+#toast.on{transform:translate(-50%,0)}
+#floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;font:700 22px/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px var(--teal);paint-order:stroke;white-space:nowrap;transform:translate(-50%,0);animation:up 1.1s ease-out forwards}
+.fl.big{color:var(--sun);font-size:30px}
+@keyframes up{to{transform:translate(-50%,-64px);opacity:0}}
+#dialog{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));display:none;z-index:4;cursor:pointer}
+#dialog .card{position:relative;padding:14px 18px 12px}
+#dName{position:absolute;top:-16px;left:16px}
+#dText{font:500 19px/1.35 Fredoka,sans-serif;margin:6px 0 4px;min-height:52px}
+#dNext{text-align:right;font-size:13px;color:#5d6f6c;font-weight:700}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(15,61,62,.55);z-index:6;padding:16px}
+.ov.on{display:grid}
+#title{background:linear-gradient(transparent 30%,rgba(15,61,62,.75))}
+#title .box{text-align:center;color:var(--cream)}
+#title h1{font:700 clamp(44px,9vw,92px)/.95 Fredoka,sans-serif;margin:0;color:var(--cream);-webkit-text-stroke:3px var(--teal);paint-order:stroke;text-shadow:6px 6px 0 var(--teal)}
+#title h1 span{color:var(--sun)}
+#title p{font:600 18px Fredoka,sans-serif;margin:10px 0 18px;text-shadow:0 2px 0 var(--teal)}
+.btn{background:var(--coral);color:#fff;border:3px solid var(--teal);box-shadow:4px 4px 0 var(--teal);border-radius:14px;padding:0 24px;font:600 20px Fredoka,sans-serif;margin:6px}
+.btn.alt{background:var(--cream);color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--teal)}
+#menu .card{position:relative;width:min(640px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;padding:0;overflow:hidden}
+#tabs{display:flex;gap:6px;padding:12px 12px 0;flex-wrap:wrap}
+#tabs button{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:0 14px;font:600 16px Fredoka,sans-serif}
+#tabs button.on{background:var(--teal);color:var(--cream)}
+#tabs .x{margin-left:auto;background:var(--coral);color:#fff}
+#pane{overflow-y:auto;padding:12px}
+#pane h3{font:700 20px Fredoka,sans-serif;margin:10px 0 6px}
+#pane p.n{margin:0 0 10px;color:#5d6f6c;font-size:14px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:#fff;border:2px solid var(--teal);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.it b{font:600 17px Fredoka,sans-serif}
+.it b em{font-style:normal;margin-left:6px}
+.it p{margin:0;font-size:13px;color:#5d6f6c;grid-column:1}
+.it button{grid-row:1/3;grid-column:2;background:var(--coral);color:#fff;border-radius:12px;padding:0 14px;min-width:96px;font:600 16px Fredoka,sans-serif;border:2px solid var(--teal)}
+.it button:disabled{background:#d9e4e1;color:#7f9490;cursor:not-allowed}
+.it.lock{opacity:.6}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stat{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:8px 10px;font-size:13px;color:#5d6f6c}
+.stat b{display:block;font:700 22px Fredoka,sans-serif;color:var(--ink)}
+.chap{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--teal);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.chap i{font:700 22px Fredoka,sans-serif;font-style:normal;width:30px;text-align:center;color:var(--coral)}
+.chap.lock{opacity:.55}
+.chap.go{cursor:pointer;box-shadow:3px 3px 0 var(--teal)}.chap.go:hover{background:#fff1c9}
+#end .card{position:relative;text-align:center;max-width:520px}
+#end h2{font:700 34px/1.05 Fredoka,sans-serif;margin:4px 0 8px}
+#touch{display:none}
+@media (pointer:coarse){
+ #touch{display:block}
+ #keys{display:none}
+ #joy{position:absolute;left:0;bottom:0;width:50%;height:55%}
+ #knob{position:absolute;width:110px;height:110px;border-radius:50%;border:3px solid rgba(255,248,231,.8);background:rgba(15,61,62,.25);display:none;transform:translate(-50%,-50%)}
+ #knob i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--cream);border:3px solid var(--teal)}
+ .tb{position:absolute;border-radius:50%;border:3px solid var(--teal);box-shadow:3px 3px 0 var(--teal);font:600 15px Fredoka,sans-serif;color:#fff}
+ #bPaw{right:20px;bottom:96px;width:84px;height:84px;background:var(--coral)}
+ #bJump{right:112px;bottom:30px;width:74px;height:74px;background:var(--teal2)}
+ #bDash{right:24px;bottom:16px;width:64px;height:64px;background:var(--sun);color:var(--ink);display:none}
+ #mapCard{display:none}
+}
+@media (max-width:700px){
+ #chaosCard{min-width:0;padding:8px 10px}
+ #chaos{font-size:28px}
+ #susCard{top:100px;width:160px}
+ #questCard{width:calc(100vw - 200px);padding:8px 10px}
+ #qTitle{font-size:16px}#qDesc{font-size:13px}
+}
+@media (pointer:coarse){#tools{bottom:auto;top:178px}#tools button{font-size:15px;min-height:40px;padding:0 12px}}
+@media (pointer:coarse) and (max-width:700px){#tools{top:166px}}
+@media (prefers-reduced-motion:reduce){.fl{animation-duration:.01s}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <canvas id="c"></canvas>
+ <div id="floats"></div>
+ <div id="bubble"></div>
+ <div id="vig"></div>
+ <div id="hud" hidden>
+  <div id="chaosCard" class="card"><div class="lbl" data-t="chaos">Caos</div><div id="chaos">0</div><div class="row"><span class="chip" id="cps">+0/s</span><span class="chip" id="combo" hidden></span></div></div>
+  <div id="susCard" class="card"><b id="susTxt">Dani</b><div class="bar"><i id="susBar"></i></div></div>
+  <div id="questCard" class="card"><div class="ch" id="qCh" data-t="title_sub">Capítulo 1 · La Aspiradora 3000</div><div id="qTitle"></div><p id="qDesc"></p><div class="bar" id="qBar"><i id="qFill"></i></div></div>
+  <div id="mapCard" class="card"><canvas id="map" width="448" height="160"></canvas></div>
+  <div id="tools"><button id="menuBtn" data-t="menu">Menú</button><button id="photoBtn" data-t="photo">Foto</button></div>
+  <div id="keys" data-t="keys"></div>
+  <div id="touch"><div id="joy"><div id="knob"><i></i></div></div><button class="tb" id="bJump" data-t="jump">Saltar</button><button class="tb" id="bPaw" data-t="paw">Patazo</button><button class="tb" id="bDash" data-t="zoom">Zoom</button></div>
+ </div>
+ <div id="toast"></div>
+ <div id="saved" data-t="saved">Guardado ✓</div>
+ <div id="dialog"><div class="card"><span class="chip" id="dName"></span><p id="dText"></p><div id="dNext" data-t="next"></div></div></div>
+ <div id="title" class="ov on"><div class="box"><h1 data-t="title_h">Gato<br><span>destruye</span> casa</h1><p id="tSub" data-t="title_sub">Capítulo 1 · La Aspiradora 3000</p><div id="tBtns"><button class="btn" id="bNew" data-t="new">Nueva partida</button></div><div id="langs"><button class="lg" data-l="es">Español</button><button class="lg" data-l="en">English</button></div></div></div>
+ <div id="menu" class="ov"><div class="card"><div id="tabs"></div><div id="pane"></div></div></div>
+ <div id="photo" class="ov"><div class="card"><img id="phImg" alt=""><p class="n" data-t="ph_hint"></p><div class="pbtns"><button class="btn" id="phCopy" data-t="ph_copy"></button><button class="btn alt" id="phAgain" data-t="ph_again"></button><button class="btn alt" id="phBack" data-t="ph_back"></button></div></div></div>
+ <div id="end" class="ov"><div class="card"><span class="chip hot" id="eChip" data-t="end_chip"></span><h2 id="eH" data-t="end_h"></h2><p id="eP1" data-t="end_p1"></p><p id="eP2" data-t="end_p2"></p><div class="pbtns"><button class="btn" id="bEnd" data-t="end_btn"></button><button class="btn alt" id="bStay" data-t="stay" hidden></button></div></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lang.js"></script>
+<script>window.GDC_START = 1;</script>
+<script src="game.js"></script>
+</body>
+</html>
