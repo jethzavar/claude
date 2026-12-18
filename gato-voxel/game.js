@@ -901,7 +901,10 @@ function dogStart(def) {
 }
 function dogRest() { DOG.on = false; if (!CH.dogStart) return; dog.visible = true; DOG.p.set(CH.dogStart[0], 0, CH.dogStart[1]); DOG.yaw = CH.dogStart[2] || 0; DOG.state = 'sleep'; DOG.moving = 0; dogPose(); }
 function dogNoise(pos) {
-  if (!DOG.on || DOG.state !== 'sleep' || !R0.on || Math.hypot(pos.x - DOG.p.x, pos.z - DOG.p.z) > 3.2) return;
+  if (!DOG.on || DOG.state !== 'sleep' || !R0.on || Math.hypot(pos.x - DOG.p.x, pos.z - DOG.p.z) > 4) return;
+  dogWake();
+}
+function dogWake() {
   DOG.state = 'wander'; DOG.biteCd = 1.2; floatText('!', DOG.p.clone().add(new T.Vector3(0, .8, 0)), true, 1); toast(tr('dog_wake')); sfx.bark();
 }
 function dogBite() {
@@ -929,6 +932,8 @@ function dogTick(dt) {
   const bark = () => { if (DOG.barkT > 0) return; DOG.barkT = .9; sfx.bark(); floatText(tr('dog_woof'), DOG.p.clone().add(new T.Vector3(0, .75, 0))); if (D.on && D.mode !== 'out') daniNoise(C.p); };
   if (TW.bone && TW.bone.held && !DOG.friend && DOG.state !== 'sleep' && d < 1.3) { giveBone(); befriend(); }
   if (DOG.state === 'sleep') {
+    if (catYard && !high && d < 2.4 && R0.on) { DOG.stir = (DOG.stir || 0) + dt; if (DOG.stir > 1.2) { DOG.stir = 0; dogWake(); } else if (DOG.stir < dt * 1.5) floatText('¿…?', DOG.p.clone().add(new T.Vector3(0, .6, 0))); }
+    else DOG.stir = Math.max(0, (DOG.stir || 0) - dt);
     if ((DOG.zz -= dt) < 0 && mode === 'play') { DOG.zz = 2.4; floatText('z Z z', DOG.p.clone().add(new T.Vector3(0, .55, 0))); }
   } else if (DOG.friend) {
     if (DOG.job) {
@@ -972,6 +977,7 @@ function dogPose() {
   const sleep = DOG.state === 'sleep';
   u.legs[0].rotation.x = sleep ? -1.45 : sw; u.legs[3].rotation.x = sleep ? 1.45 : sw; u.legs[1].rotation.x = sleep ? -1.45 : -sw; u.legs[2].rotation.x = sleep ? 1.45 : -sw;
   dog.position.y = sleep ? -.16 : 0;
+  u.body.scale.y = sleep ? 1 + Math.sin(now * 2.2) * .05 : 1;
   u.head.rotation.x = sleep ? .35 : (DOG.state === 'bark' && DOG.barkT > .6 ? -.35 : 0);
   u.tail.rotation.y = Math.sin(now * (DOG.friend || DOG.state === 'yarn' ? 22 : DOG.state === 'chase' ? 14 : 4)) * (sleep ? .05 : .5);
   u.tail.rotation.x = DOG.state === 'chase' || DOG.friend ? -.4 : .2;
@@ -1187,7 +1193,7 @@ function startRound(day, perk) {
   twistSetup(def);
   const go = () => {
   C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.yaw = Math.PI; camYaw = 0; camTgt.set(C.p.x, .3, C.p.z); dani.visible = false; roomba.visible = R.on; boss.visible = false; boss.rotation.set(0, 0, 0);
-  setMode('play'); applyLang(); if (DOG.on) dogStart(def);
+  setMode('play'); applyLang(); dogStart(def);
   $('hdayn').textContent = tr('day_n', {n:day}); $('hdayt').textContent = dayTitle(day);
   if (def.boss) { R0.phase = 'play'; R0.on = true; startBoss(); say(tr('boss_say'), tr('boss_name')); D.on = false; dani.visible = false; }
   else { daniEnter(null, 0); D.p.set(ENTRY[ENTRY.length - 1][0], 0, ENTRY[ENTRY.length - 1][1]); D.path = []; D.mode = 'look'; D.t = 2.6; D.yaw = Math.PI; D.onDone = () => { daniLeave(); }; say(tr('bye_' + Math.min(day, 7))); setMood(def.night ? 'night' : 'day'); }
