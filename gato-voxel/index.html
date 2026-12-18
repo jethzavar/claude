@@ -48,7 +48,7 @@ body[data-mode=hub] #hub{display:flex}
 .card span{display:block;font-size:13.5px;font-weight:500;opacity:.85}
 .card.col{flex-direction:column;align-items:stretch}
 .card.have{background:var(--mint)}
-.card.day{cursor:pointer}.card.day.sel{background:#fff1c2}
+.card.day{cursor:pointer}.rew{min-width:44px;padding:8px}.card.day.sel{background:#fff1c2}
 textarea{font:13px ui-monospace,monospace;border:2px solid var(--teal);border-radius:10px;padding:8px;resize:none;width:100%;background:var(--cream);color:var(--teal);user-select:text;-webkit-user-select:text}
 .buy{font:600 15px Fredoka,sans-serif;background:var(--sun);color:var(--teal);border:2px solid var(--teal);border-radius:12px;padding:8px 12px;min-width:84px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 var(--teal)}
 .buy:disabled{background:#e6e0d0;color:#8a948f;box-shadow:none;cursor:default}
@@ -70,7 +70,8 @@ textarea{font:13px ui-monospace,monospace;border:2px solid var(--teal);border-ra
 #pause{display:none;flex-direction:column}body[data-mode=pause] #pause{display:flex}
 #pause .tabbody{text-align:left;margin:12px 0}
 .rhead span{font-size:14px;opacity:.75}.rhead b{display:block;font-size:30px;line-height:1.1;margin-top:2px}
-.rstars{margin:12px 0 6px;display:flex;justify-content:center;gap:8px}
+.rline{margin:6px auto 0;max-width:380px;font-size:15px;font-weight:500;font-style:italic}.rline em{font-style:normal;font-weight:700;color:var(--coral)}
+.rstars{margin:8px 0 4px;display:flex;justify-content:center;gap:8px}
 .rstars i{width:46px;height:46px;transform:scale(.4)}
 .rstars i.on{animation:star .5s cubic-bezier(.3,1.8,.5,1) both;background:var(--sun)}
 .rstars i:not(.on){transform:scale(1)}
@@ -129,6 +130,39 @@ textarea{font:13px ui-monospace,monospace;border:2px solid var(--teal);border-ra
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--cream);border:3px solid var(--teal);box-shadow:0 3px 0 var(--teal)}
 @media (pointer:coarse){#joy{display:block}.act kbd{display:none}}
 @media (max-width:640px){#hleft{padding:6px 10px;min-width:0;left:10px;top:10px}#timer{top:10px}#bPause{right:10px;top:10px}#dmg{font-size:24px}#time{font-size:24px}#timer{min-width:110px;padding:5px 10px}#goal{display:none}#reto{top:92px;font-size:12px}#toast{top:124px}#chain{font-size:48px}.act{width:62px;height:62px;font-size:12px}#bPaw{width:76px;height:76px}#hub{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:72%}#title{top:auto;bottom:16px;transform:none;left:16px}#saved{display:none}#hday{display:none}}
+/* cinemáticas */
+#cine{position:fixed;inset:0;z-index:7;display:none;cursor:pointer}
+#cine.on{display:block}
+.bar{position:absolute;left:0;right:0;height:8vh;background:#0b1f20;animation:barin .5s ease-out both}
+.bar.t{top:0}.bar.b{bottom:0;animation-name:barin2}
+@keyframes barin{from{transform:translateY(-100%)}}@keyframes barin2{from{transform:translateY(100%)}}
+#cbox{position:absolute;left:50%;bottom:calc(8vh + 14px);transform:translateX(-50%) translateY(8px);width:min(700px,calc(100% - 24px));padding:12px 18px 16px;opacity:0;transition:.2s}
+#cbox.on{opacity:1;transform:translateX(-50%)}
+#cwho{display:inline-block;font-size:14px;background:var(--coral);color:#fff;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+#cbox[data-who=nar] #cwho{background:var(--teal)}#cbox[data-who=nar] #ctext{font-style:italic}
+#cbox[data-who=michi]{background:#fff1c2}#cbox[data-who=michi] #cwho{background:var(--sun);color:var(--teal)}
+#cbox[data-who=boss] #cwho,#cbox[data-who=roomba] #cwho{background:#2a2a35;color:#ff6b6b}#cbox[data-who=boss] #ctext,#cbox[data-who=roomba] #ctext{font-family:ui-monospace,monospace;letter-spacing:.02em}
+#cbox[data-who=tv] #cwho{background:#7b6fd6}#cbox[data-who=abuela] #cwho{background:#9a7fc4}
+#ctext{margin:0;font-size:clamp(17px,2.3vw,21px);font-weight:600;min-height:2.8em}
+.cnext{position:absolute;right:16px;bottom:8px;font-size:14px;animation:bob .7s infinite alternate}
+@keyframes bob{to{transform:translateY(4px)}}
+#cskip{position:absolute;right:14px;top:calc(8vh + 12px);font:600 15px Fredoka,sans-serif;background:rgba(255,248,231,.92);border:2px solid var(--teal);border-radius:99px;padding:8px 16px;color:var(--teal);cursor:pointer;min-height:44px}
+/* tarjeta para compartir */
+#shot{position:fixed;inset:0;z-index:9;background:rgba(11,31,32,.78);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#shot.on{display:flex}
+#shot img{max-width:min(92vw,520px);max-height:72vh;border-radius:18px;box-shadow:0 8px 0 #0b1f20;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+#shot p{margin:0;color:var(--cream);font-size:14px;text-align:center}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.twl{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tw{font-style:normal;font-size:13px;background:var(--sun);border:2px solid var(--teal);border-radius:99px;padding:2px 10px;font-weight:700;color:var(--teal)}
+.ptw{justify-content:center;margin:-6px 0 14px;color:var(--cream);font:600 16px Fredoka,sans-serif;text-shadow:0 2px 0 var(--teal)}
+body.frenzy #hleft{background:var(--sun);animation:fz .25s infinite alternate}
+@keyframes fz{to{transform:rotate(-2deg) scale(1.05)}}
+.rpost{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:10px 12px;text-align:left;margin-bottom:10px}
+.rph{display:flex;align-items:center;gap:8px}.rph i{width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font:700 15px Fredoka;font-style:normal;display:flex;align-items:center;justify-content:center}
+.rph b{font-size:14px}.rph span{margin-left:auto;font-size:12px;opacity:.6}
+.rpost p{margin:6px 0 4px;font-size:15px;font-weight:600}.rpl{font:700 14px Fredoka;color:var(--coral)}
+#rShare{width:100%;margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head>
@@ -156,6 +190,8 @@ textarea{font:13px ui-monospace,monospace;border:2px solid var(--teal);border-ra
     <button class="act" id="bPaw"><span data-t="b_paw">Zarpazo</span><kbd>E</kbd></button>
   </div>
 </div>
+<div id="cine"><i class="bar t"></i><i class="bar b"></i><div id="cbox" class="card"><b id="cwho"></b><p id="ctext"></p><span class="cnext">▼</span></div><button id="cskip" data-t="skip">Saltar</button></div>
+<div id="shot"></div>
 <div id="fx"></div>
 <script src="lib/three.min.js"></script>
 <script src="lib/CopyShader.js"></script>

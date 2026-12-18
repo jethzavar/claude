@@ -62,36 +62,68 @@ function makeMichi() {
   return g;
 }
 
-/* ---------- Dani ---------- */
-function makeDani() {
-  const g = new THREE.Group(), s = S_PERSON;
+/* ---------- personas (Dani, la abuela) ---------- */
+// proporciones de persona: cabeza ~1/6 de la altura, voxeles de 3.5 cm
+const PERSONS = {
+  dani:{top:PAL.tealL, top2:0x23706a, trim:0x268c84, legs:PAL.jeans, shoes:PAL.coral, hair:PAL.hair, skin:PAL.skin, style:'short'},
+  abuela:{top:0xb79ad6, top2:0x8e74b5, trim:0xd8c8ee, legs:0x6b5b95, shoes:0x5a3f28, hair:0xdedde6, skin:0xf0c7a8, style:'bun', glasses:1, skirt:1}
+};
+function makePerson(kind) {
+  const o = PERSONS[kind || 'dani'], s = .035, g = new THREE.Group();
+  const HIP = .84, SH = 1.36, NECK = 1.46;
   const legs = [], arms = [];
-  for (const x of [-3, 1]) {
-    const m = new V(); m.box(0, -15, -1, 1, -1, 1, (xx, y, z) => y <= -14 ? (z === 1 ? PAL.white : PAL.coral) : PAL.jeans);
-    m.set(0, -15, 2, PAL.white); m.set(1, -15, 2, PAL.white);
-    const pv = new THREE.Group(); pv.position.set(x * s + s, .76, 0); pv.add(VOX.obj(m, s, [1, 0, .5])); g.add(pv); legs.push(pv);
+  for (const sx of [-1, 1]) {
+    const m = new V();
+    m.box(0, -24, 0, 3, -1, 3, (x, y) => y <= -22 ? (y === -24 ? 0xf4efe6 : o.shoes) : (o.skirt && y >= -10 ? o.legs : (o.skirt ? o.skin : o.legs)));
+    m.box(0, -24, 4, 3, -23, 4, (x, y) => y === -24 ? 0xf4efe6 : o.shoes);
+    if (!o.skirt) for (let x = 0; x <= 3; x++) m.set(x, -21, 3, VOX.mix(o.legs, 0x000000, .15));
+    const pv = new THREE.Group(); pv.position.set(sx * .1, HIP, 0); pv.add(VOX.obj(m, s, [2, 0, 2])); g.add(pv); legs.push(pv);
   }
-  const t = new V(); t.box(-4, 0, -2, 3, 10, 1, (x, y, z) => (z === 1 && y <= 3 && x >= -2 && x <= 1) ? 0x268c84 : (y <= 0 ? 0x23706a : PAL.tealL));
-  t.set(-1, 8, 2, PAL.white); t.set(-1, 7, 2, PAL.white); t.set(0, 8, 2, PAL.white); t.set(0, 6, 2, PAL.white);
-  t.box(-3, 10, -3, 2, 11, -2, PAL.tealL); // capucha
-  const tm = VOX.obj(t, s, [0, 0, 0]); tm.position.y = .76; g.add(tm);
-  for (const x of [-6, 4]) {
-    const m = new V(); m.box(0, -10, -1, 1, 0, 0, (xx, y) => y <= -9 ? PAL.skin : (y === -8 ? 0x23706a : PAL.tealL));
-    const pv = new THREE.Group(); pv.position.set(x * s + s, 1.29, 0); pv.add(VOX.obj(m, s, [1, 0, .5])); g.add(pv); arms.push(pv);
+  const t = new V();
+  t.box(-6, 0, -3, 5, 15, 2, (x, y, z) => {
+    if (y <= 1) return o.skirt ? o.legs : (y === 1 && x === -1 && z === 2 ? 0xd9b45a : 0x5b4636);
+    if (y === 2) return o.top2;
+    if (z === 2 && y >= 3 && y <= 5 && x >= -3 && x <= 2) return o.top2;
+    return o.top;
+  });
+  if (o.skirt) { t.box(-7, -1, -4, 6, 1, 3, o.legs); t.box(-7, -4, -4, 6, -2, 3, (x, y) => y === -4 ? VOX.mix(o.legs, 0x000000, .2) : o.legs); }
+  for (const x of [-6, 5]) for (const z of [-3, 2]) t.set(x, 15, z, null);
+  for (let z = -3; z <= 2; z++) { t.set(-6, 15, z, null); t.set(5, 15, z, null); }
+  if (kind === 'abuela') { for (let y = 3; y <= 14; y++) t.set(-1, y, 2, o.trim); for (const y of [6, 9, 12]) t.set(-1, y, 3, 0xffffff); }
+  else {
+    t.set(-2, 13, 3, 0xffffff); t.set(-2, 12, 3, 0xffffff); t.set(1, 13, 3, 0xffffff); t.set(1, 11, 3, 0xffffff);
+    // huellita en el pecho
+    t.box(2, 8, 2, 3, 9, 2, PAL.coral); t.set(1, 10, 2, PAL.coral); t.set(2, 11, 2, PAL.coral); t.set(4, 10, 2, PAL.coral);
+    t.box(-4, 14, -4, 3, 16, -4, o.top); t.box(-4, 16, -3, 3, 16, -3, o.top);
+  }
+  t.box(-2, 16, -2, 1, 17, 1, o.skin);
+  const tm = VOX.obj(t, s, [0, 0, 0]); tm.position.y = HIP; g.add(tm);
+  for (const sx of [-1, 1]) {
+    const m = new V();
+    m.box(0, -17, 0, 2, 0, 2, (x, y) => y <= -15 ? o.skin : (y === -14 ? o.top2 : o.top));
+    const pv = new THREE.Group(); pv.position.set(sx * .262, SH, 0); pv.add(VOX.obj(m, s, [1.5, 0, 1.5])); g.add(pv); arms.push(pv);
   }
   const h = new V();
-  h.box(-4, 0, -4, 4, 8, 4, PAL.skin);
-  h.box(-5, 5, -5, 5, 9, 4, PAL.hair); h.box(-5, 1, -5, 5, 5, -2, PAL.hair); h.box(-4, 9, -4, 4, 9, 3, PAL.hair);
-  for (let x = -4; x <= 4; x++) for (let y = 5; y <= 9; y++) for (let z = -1; z <= 4; z++) if (z === 4 && y <= 6 && x > -3 && x < 3) h.set(x, y, z, null);
-  h.box(-3, 5, 4, 3, 6, 4, PAL.skin); h.set(-4, 6, 5, PAL.hair); h.set(-3, 7, 5, PAL.hair); h.set(4, 6, 5, PAL.hair); h.box(-2, 7, 5, 2, 7, 5, PAL.hair);
-  for (const x of [-3, 1]) { h.box(x, 3, 5, x + 1, 4, 5, PAL.eye); h.set(x, 4, 5, 0xffffff | VOX.GLOW); }
-  h.set(-4, 2, 5, 0xf4a3a3); h.set(3, 2, 5, 0xf4a3a3); h.box(-1, 1, 5, 0, 1, 5, 0x9b4b4b);
-  h.box(-5, 8, -2, -5, 9, 2, PAL.hair); h.box(5, 8, -2, 5, 9, 2, PAL.hair);
-  h.box(-1, 10, -2, 1, 10, 1, PAL.hair); h.set(0, 11, 0, PAL.hair);
-  const hp = new THREE.Group(); hp.position.set(0, 1.31, 0); g.add(hp); hp.add(VOX.obj(h, s, [0, 0, 0]));
-  g.userData = {legs, arms, head:hp};
+  h.box(-4, 0, -4, 3, 7, 3, o.skin);
+  // pelo
+  h.box(-5, 6, -5, 4, 8, 4, o.hair);
+  h.box(-5, 1, -5, 4, 5, -4, o.hair);
+  h.box(-5, 3, -4, -5, 5, 1, o.hair); h.box(4, 3, -4, 4, 5, 1, o.hair);
+  for (let x = -5; x <= 4; x++) for (let z = -3; z <= 4; z++) if (z === 4) { h.set(x, 6, z, (x >= -1 && x <= 0) ? null : o.hair); }
+  if (o.style === 'short') { h.set(-5, 5, 2, o.hair); h.set(4, 5, 2, o.hair); h.box(-3, 9, -2, 1, 9, 2, o.hair); h.set(0, 10, 0, o.hair); h.set(-4, 5, 4, o.hair); h.set(3, 5, 4, o.hair); }
+  else { h.box(-2, 9, -4, 1, 11, -1, o.hair); h.box(-1, 12, -3, 0, 12, -2, o.hair); h.set(-3, 10, -3, 0xb79ad6); }
+  // cara
+  for (const x of [-3, 1]) { h.box(x, 2, 3, x + 1, 3, 3, PAL.eye); h.set(x, 3, 3, 0xffffff | VOX.GLOW); }
+  h.set(-4, 1, 3, 0xf4a3a3); h.set(3, 1, 3, 0xf4a3a3);
+  h.box(-1, 2, 3, 0, 2, 3, VOX.mix(o.skin, 0x9b4b4b, .25));
+  h.box(-1, 0, 3, 0, 0, 3, 0x9b4b4b);
+  h.set(-5, 3, 0, o.skin); h.set(4, 3, 0, o.skin);
+  if (o.glasses) for (const x0 of [-3, 1]) for (let x = x0 - 1; x <= x0 + 2; x++) for (let y = 1; y <= 4; y++) if (y >= 2 && (y === 4 ? x >= x0 && x <= x0 + 1 : (x === x0 - 1 || x === x0 + 2))) h.set(x, y, 4, 0xc9a24a);
+  const hp = new THREE.Group(); hp.position.set(0, NECK, 0); g.add(hp); hp.add(VOX.obj(h, s, [0, 0, 0]));
+  g.userData = {legs, arms, head:hp, kind};
   return g;
 }
+const makeDani = () => makePerson('dani');
 
 /* ---------- Roomba y Aspiradora 3000 ---------- */
 function makeRoomba() {
@@ -103,12 +135,14 @@ function makeRoomba() {
 function makeBoss() {
   const m = new V();
   m.box(-6, 0, -5, 6, 3, 6, PAL.dark); m.box(-7, 0, 4, 7, 1, 7, PAL.coral);
-  m.box(-4, 4, -4, 4, 14, 2, 0x2b2d42); m.box(-4, 9, 3, 4, 11, 3, PAL.sun);
+  m.box(-4, 4, -4, 4, 14, 2, 0x2b2d42); m.box(-4, 7, 3, 4, 10, 3, (x, y) => (x + 4) % 2 === 0 && y > 7 && y < 10 ? PAL.dark : PAL.sun);
   m.box(-3, 12, 3, -2, 13, 3, 0xff2d2d | VOX.GLOW); m.box(2, 12, 3, 3, 13, 3, 0xff2d2d | VOX.GLOW);
+  m.set(-4, 15, 3, PAL.dark); m.set(-3, 15, 3, PAL.dark); m.set(-2, 14, 3, PAL.dark); m.set(2, 14, 3, PAL.dark); m.set(3, 15, 3, PAL.dark); m.set(4, 15, 3, PAL.dark);
+  m.box(-5, 6, -8, 5, 12, -5, (x, y, z) => VOX.hash(x, y, z) > .7 ? 0xd95a4e : PAL.coral);
   m.box(-1, 15, -2, 0, 26, -1, PAL.steel); m.box(-3, 26, -2, 2, 27, -1, PAL.dark);
   m.box(-5, 4, -5, 5, 5, -5, PAL.coral);
   for (const x of [-6, 6]) m.cyl(x, -3, 2.2, 0, 0, PAL.dark);
-  const g = new THREE.Group(); g.add(VOX.obj(m, .06, [0, 0, 0])); return g;
+  const g = new THREE.Group(); g.add(VOX.obj(m, .043, [0, 0, 0])); return g;
 }
 
 /* ---------- objetos ---------- */

@@ -9,7 +9,7 @@ const fmt = n => { n = Math.floor(n); if (n < 1e4) return n.toLocaleString('en-U
 
 /* =================== guardado =================== */
 const KEY = 'gdc-vox-1';
-const fresh = () => ({day:1, maxDay:1, bank:0, total:0, up:{}, stars:{}, best:{}, cat:0, lang:null, music:true, sfx:true, q:null, broken:0, rounds:0, chainBest:0, bossDone:false, last:Date.now()});
+const fresh = () => ({day:1, maxDay:1, bank:0, total:0, up:{}, stars:{}, best:{}, cat:0, lang:null, music:true, sfx:true, q:null, broken:0, rounds:0, chainBest:0, bossDone:false, seen:{}, last:Date.now()});
 let S = fresh();
 function load() { try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
 let savedFlash = 0;
@@ -41,18 +41,19 @@ const PERKS = ['mantequilla', 'domino', 'cafe', 'hora', 'explosivo', 'iman', 're
 const DAYS = [
   null,
   {T:60, st:[300, 800, 1500], reto:{k:'break', n:12}},
-  {T:70, st:[700, 1600, 3000], reto:{k:'chain', n:4}},
+  {T:70, st:[700, 1600, 3000], reto:{k:'chain', n:4}, tw:['mosca']},
   {T:75, st:[1100, 2500, 4500], roomba:1, reto:{k:'item', id:'abuela'}},
-  {T:80, st:[1600, 3500, 6000], roomba:1, visit:1, reto:{k:'nocatch'}},
-  {T:90, st:[2200, 4800, 8000], night:1, storm:1, roomba:1, visit:1, reto:{k:'item', id:'tele'}},
-  {T:90, st:[3000, 6500, 11000], roomba:1, visit:1, golden:1, reto:{k:'chain', n:10}},
+  {T:80, st:[1600, 3500, 6000], roomba:1, visit:1, reto:{k:'nocatch'}, tw:['globos']},
+  {T:90, st:[2200, 4800, 8000], night:1, storm:1, roomba:1, visit:1, reto:{k:'item', id:'tele'}, tw:['laser']},
+  {T:90, st:[3000, 6500, 11000], roomba:1, golden:1, reto:{k:'chain', n:10}, tw:['abuela']},
   {T:240, boss:1, st:[1, 2, 3]}
 ];
 function dayDef(n) {
   if (n <= 7) return DAYS[n];
   const k = Math.pow(1.32, n - 6), b = DAYS[6].st;
   const r = [{k:'break', n:20 + n}, {k:'chain', n:Math.min(14, 5 + (n >> 1))}, {k:'nocatch'}, {k:'item', id:'tele'}];
-  return {T:90, st:b.map(x => Math.round(x * k / 50) * 50), roomba:1, visit:n % 2 === 0 ? 1 : 0, night:n % 3 === 0 ? 1 : 0, storm:n % 6 === 0 ? 1 : 0, golden:1, reto:r[n % 4], extra:1};
+  const pairs = [['mosca'], ['laser'], ['globos'], ['abuela'], ['mosca', 'laser'], ['globos', 'mosca'], ['laser', 'abuela'], ['globos', 'laser'], ['mosca', 'abuela'], ['globos', 'abuela']], tw = pairs[(n * 7) % 10];
+  return {T:90, st:b.map(x => Math.round(x * k / 50) * 50), roomba:1, visit:n % 2 === 0 && !tw.includes('abuela') ? 1 : 0, night:n % 3 === 0 ? 1 : 0, storm:n % 6 === 0 ? 1 : 0, golden:1, reto:r[n % 4], extra:1, tw};
 }
 
 /* =================== render =================== */
@@ -438,6 +439,7 @@ function newChain() { chainSeq++; chains[chainSeq] = {n:0, t:0, best:0}; return 
 function mult(it) {
   let m = 1 + .2 * up('garras');
   if (R0.perk === 'iman') m *= 1.15;
+  if (R0.frenzy > 0) m *= 2;
   if (R0.perk === 'mantequilla' && it && ['vaso', 'plato', 'taza', 'copa', 'vajilla'].includes(it.type)) m *= 2;
   if (timeNow === 'night') m *= 1.15;
   if (it && it.golden) m *= 5;
@@ -460,6 +462,7 @@ function score(base, it, cid, pos, label) {
   R0.dmg += v; R0.broken++;
   floatText('+$' + fmt(v), pos, cm > 1.5 || v > 150);
   if (D.on) daniNoise(pos);
+  granNoise(pos);
   if (D.on && daniSees()) caught();
   if (it && R0.reto && R0.reto.k === 'item' && R0.reto.id === it.type) R0.retoDone = 1;
   if (it && it.golden) toast(tr('golden'));
@@ -525,7 +528,7 @@ function itemsTick(dt) {
       }
     }
     // golpea a la Aspiradora 3000
-    if (B.on && sp > 2.5 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .9 && it.p.y < 1.5) { hitBoss(1); if (it.d.fr) breakItem(it); else it.v.multiplyScalar(-.3); }
+    if (B.on && sp > 2.5 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .7 && it.p.y < 1.3) { hitBoss(1); if (it.d.fr) breakItem(it); else it.v.multiplyScalar(-.3); }
   }
   // objetos que se quedan sin apoyo
   R0.supT = (R0.supT || 0) - dt;
@@ -567,7 +570,7 @@ function furnTick(dt) {
       burst(new T.Vector3(ex, .1, ez), [0xe8dccb, 0xd9c9b0, 0xffffff], 14, 1.4, .05);
       for (const it of items) if (it.alive && Math.abs(it.p.x - ex) < wx / 2 + .1 && Math.abs(it.p.z - ez) < wz / 2 + .1 && it.p.y < 1.2) knock(it, F.dir[0] * rnd(2, 4) + rnd(-1, 1), rnd(2, 4), F.dir[1] * rnd(2, 4) + rnd(-1, 1), F.cid);
       for (const O of FURNS) if (O !== F && O.state === 'up' && O.f.topple && Math.abs(O.cx - ex) < wx / 2 + O.hx && Math.abs(O.cz - ez) < wz / 2 + O.hz) { O.hp = 1; hitFurn(O, F.dir[0], F.dir[1], F.cid, 1); }
-      if (B.on && Math.abs(B.p.x - ex) < wx / 2 + .6 && Math.abs(B.p.z - ez) < wz / 2 + .6) hitBoss(2);
+      if (B.on && Math.abs(B.p.x - ex) < wx / 2 + .45 && Math.abs(B.p.z - ez) < wz / 2 + .45) hitBoss(2);
       score(F.f.topple.v, null, F.cid, new T.Vector3(ex, 1, ez));
       if (R0.on) R0.topples++;
     }
@@ -585,6 +588,7 @@ function resetFurniture() {
 const K = {};
 addEventListener('keydown', e => {
   if (e.repeat) return; const k = e.key.toLowerCase(); K[k] = 1;
+  if (mode === 'cine') { if (k === ' ' || k === 'enter' || k === 'e') { e.preventDefault(); cineAdvance(); } if (k === 'escape') cineSkip(); return; }
   if (mode !== 'play') { if (k === 'escape' && mode === 'pause') resume(); return; }
   if (k === ' ') { e.preventDefault(); jump(); }
   if (k === 'e' || k === 'j') paw();
@@ -606,6 +610,7 @@ function paw() {
     const dot = (dx * fx + dz * fz) / (d || 1); if (dot < .2 && d > .2) continue;
     const sc = d - dot * .3; if (sc < bd) { bd = sc; best = it; }
   }
+  if (twistPaw()) return;
   const cid = newChain();
   if (best) {
     const dx = best.p.x - C.p.x, dz = best.p.z - C.p.z, d = Math.hypot(dx, dz) || 1, pw = 3.2 + up('garras') * .05;
@@ -633,7 +638,7 @@ function ballsTick(dt) {
     let hit = false;
     for (const it of items) if (it.alive && Math.abs(it.p.x - b.p.x) < it.hx + .07 && Math.abs(it.p.z - b.p.z) < it.hz + .07 && b.p.y > it.p.y - .05 && b.p.y < it.p.y + it.hy + .07) { knock(it, b.v.x * .55, 3, b.v.z * .55, b.cid); hit = true; break; }
     if (!hit) for (const F of FURNS) if (F.f.topple && F.state === 'up' && Math.abs(b.p.x - F.cx) < F.hx && Math.abs(b.p.z - F.cz) < F.hz && b.p.y < F.f.h) { hitFurn(F, b.v.x, b.v.z, b.cid, 2); hit = true; break; }
-    if (!hit && B.on && Math.hypot(b.p.x - B.p.x, b.p.z - B.p.z) < .8 && b.p.y < 1.6) { hitBoss(1); hit = true; }
+    if (!hit && B.on && Math.hypot(b.p.x - B.p.x, b.p.z - B.p.z) < .65 && b.p.y < 1.3) { hitBoss(1); hit = true; }
     if (!hit && (b.p.y < groundAt(b.p.x, b.p.z, b.p.y + .1, .03) || pushOut(b.p.clone(), .05, b.p.y, .1, 0) || b.t > 3)) hit = true;
     if (hit) { burst(b.p, [PAL.orange, PAL.stripe], 6, 1, .025); scene.remove(b.m); balls.splice(i, 1); }
   }
@@ -799,7 +804,7 @@ function startBoss() {
 }
 function hitBoss(n) {
   if (!B.on || B.inv > 0) return; B.inv = .6; B.hp -= n; B.flash = .5; sfx.crash(true); shake(.4); burst(B.p.clone().add(new T.Vector3(0, 1, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel], 18, 2.5, .06);
-  floatText(tr('boss_hit'), B.p.clone().add(new T.Vector3(0, 1.8, 0)), true);
+  floatText(tr('boss_hit'), B.p.clone().add(new T.Vector3(0, 1.4, 0)), true);
   if (B.hp <= 0) { B.on = false; boss.visible = false; burst(B.p.clone().add(new T.Vector3(0, .8, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel, 0x2b2d42], 90, 4, .07); shake(1); sfx.crash(true); R0.bossWin = 1; endRound(); }
 }
 function bossTick(dt) {
@@ -808,7 +813,9 @@ function bossTick(dt) {
   const dx = C.p.x - B.p.x, dz = C.p.z - B.p.z, d = Math.max(.01, Math.hypot(dx, dz)), tx = dx / d, tz = dz / d, high = C.p.y > .3;
   const spd = 2.4 + (6 - B.hp) * .15; let want = 2.6, mx = 0, mz = 0, shk = 0;
   B.cool = Math.max(0, B.cool - dt);
-  if (B.lunge > 0) { B.lunge -= dt; mx = B.ld[0] * spd * 2.3; mz = B.ld[1] * spd * 2.3; if (B.lunge <= 0) B.cool = 1.4; }
+  const nav = bossNav();
+  if (nav && B.lunge <= 0) { B.wind = 0; const nx = nav[0] - B.p.x, nz = nav[1] - B.p.z, nd = Math.hypot(nx, nz) || 1; mx = nx / nd * spd * 1.15; mz = nz / nd * spd * 1.15; B.yaw = lerpAng(B.yaw, Math.atan2(nx, nz), dt * 6); }
+  else if (B.lunge > 0) { B.lunge -= dt; mx = B.ld[0] * spd * 2.3; mz = B.ld[1] * spd * 2.3; if (B.lunge <= 0) B.cool = 1.4; }
   else if (B.wind > 0) { B.wind -= dt; shk = .06; if (B.wind <= 0) { B.lunge = .8; B.ld = [tx, tz]; } }
   else {
     if (B.cool > 0) want = 3.4; else if (high) want = 1.1;
@@ -816,24 +823,42 @@ function bossTick(dt) {
     if (!high && B.cool <= 0 && Math.abs(err) < 1) { mx += -tz * spd * .4; mz += tx * spd * .4; }
     B.next -= dt; if (!high && B.cool <= 0 && B.next <= 0 && d < 5) { B.wind = .75; B.next = rnd(2.8, 4.5); sfx.alert(); }
   }
-  B.p.x += mx * dt; B.p.z += mz * dt; pushOut(B.p, .45, 0, .8, 0);
-  B.p.x = clamp(B.p.x, 7.6, 13.5); B.p.z = clamp(B.p.z, .8, 12.4);
-  B.yaw = lerpAng(B.yaw, Math.atan2(tx, tz), dt * (B.lunge > 0 ? 2 : 6));
+  if (B.lunge <= 0) [mx, mz] = steer(mx, mz);
+  B.p.x += mx * dt; B.p.z += mz * dt; pushOut(B.p, .32, 0, .8, 0);
+  B.p.x = clamp(B.p.x, .5, 19.5); B.p.z = clamp(B.p.z, .5, 12.5);
+  if (!nav) B.yaw = lerpAng(B.yaw, Math.atan2(tx, tz), dt * (B.lunge > 0 ? 2 : 6));
   boss.position.set(B.p.x + rnd(-1, 1) * shk, 0, B.p.z + rnd(-1, 1) * shk); boss.rotation.y = B.yaw;
   boss.visible = !(B.flash > 0 && Math.floor(B.flash * 20) % 2);
-  if (d < .75 && C.p.y < .35 && C.stun <= 0) { scare(B.p, 1); B.cool = 2.2; B.lunge = 0; B.wind = 0; B.hits++; }
+  if (d < .62 && C.p.y < .35 && C.stun <= 0) { scare(B.p, 1); B.cool = 2.2; B.lunge = 0; B.wind = 0; B.hits++; }
   // su succión arrastra objetos del piso
   for (const it of items) if (it.alive && it.sleep && it.p.y < .05 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .7) { it.alive = 0; scene.remove(it.mesh); }
 }
 
+// rodea muebles: prueba direcciones cercanas hasta encontrar una libre
+const _sq = new T.Vector3();
+function steer(mx, mz) {
+  const sp = Math.hypot(mx, mz); if (sp < .05) return [mx, mz];
+  const a0 = Math.atan2(mx, mz);
+  for (const da of [0, .45, -.45, .9, -.9, 1.35, -1.35, 1.8, -1.8]) {
+    const a = a0 + da * (B.side || 1); _sq.set(B.p.x + Math.sin(a) * .5, 0, B.p.z + Math.cos(a) * .5);
+    if (!pushOut(_sq, .32, 0, .8, 0)) { if (da) B.side = Math.sign(da) * (B.side || 1); return [Math.sin(a) * sp, Math.cos(a) * sp]; }
+  }
+  return [mx, mz];
+}
 /* =================== cámara =================== */
 let camYaw = 0, camDist = 7.2, camPitch = .92, shakeT = 0;
 const camTgt = new T.Vector3(C.p.x, .3, C.p.z);
 function shake(t) { shakeT = Math.max(shakeT, t); }
 function camTick(dt) {
   const pitch = camPitch, dist = (window.__dist || camDist) * (innerWidth < innerHeight ? 1.05 : 1);
-  camTgt.lerp(new T.Vector3(C.p.x, C.p.y * .6 + .3, C.p.z), clamp(dt * 5, 0, 1));
-  cam.position.set(camTgt.x + Math.sin(camYaw) * Math.cos(pitch) * dist, camTgt.y + Math.sin(pitch) * dist, camTgt.z + Math.cos(camYaw) * Math.cos(pitch) * dist);
+  if (mode === 'cine') {
+    const port = innerWidth < innerHeight ? 1.35 : 1;
+    cam.position.copy(CINE.look).addScaledVector(CINE.pos.clone().sub(CINE.look), port);
+    camTgt.copy(CINE.look); camYaw = Math.atan2(CINE.pos.x - CINE.look.x, CINE.pos.z - CINE.look.z);
+  } else {
+    camTgt.lerp(new T.Vector3(C.p.x, C.p.y * .6 + .3, C.p.z), clamp(dt * 5, 0, 1));
+    cam.position.set(camTgt.x + Math.sin(camYaw) * Math.cos(pitch) * dist, camTgt.y + Math.sin(pitch) * dist, camTgt.z + Math.cos(camYaw) * Math.cos(pitch) * dist);
+  }
   if (shakeT > 0) { shakeT -= dt; const k = shakeT * .25; cam.position.x += rnd(-k, k); cam.position.y += rnd(-k, k); }
   cam.lookAt(camTgt);
   // paredes que tapan a Michi se bajan
@@ -940,6 +965,10 @@ const sfx = {
   keys:() => { for (let i = 0; i < 4; i++) tone(2400 + i * 300, 2200, .06, 'triangle', .04, i * .07); },
   thunder:() => { noise(1.6, 120, .6, 'lowpass'); noise(.5, 800, .2); },
   star:i => tone(700 + i * 200, 1400 + i * 300, .25, 'triangle', .07),
+  blip:who => { const f = {dani:520, michi:880, nar:300, boss:180, roomba:1300, tv:640, abuela:420}[who] || 500; tone(f * rnd(.95, 1.08), f * rnd(.9, 1.05), .045, who === 'boss' || who === 'roomba' ? 'square' : 'triangle', .025); },
+  beep:() => { tone(1500, 1500, .09, 'square', .04); tone(1100, 1100, .12, 'square', .04, .12); },
+  buzz:() => tone(rnd(180, 230), rnd(200, 260), .35, 'sawtooth', .012),
+  popBig:() => { noise(.12, 2500, .5, 'highpass'); tone(900, 200, .08, 'square', .05); },
   win:() => [0, 4, 7, 12].forEach((n, i) => tone(mtof(72 + n), mtof(72 + n), .3, 'triangle', .07, i * .12))
 };
 
@@ -997,12 +1026,18 @@ function startRound(day, perk) {
   D.blind = 0;
   if (def.visit) R0.events.push({t:rnd(.35, .6) * R0.left, k:'visit'});
   if (def.storm) for (let t = 6; t < R0.left - 4; t += rnd(7, 12)) R0.events.push({t, k:'storm'});
+  twistSetup(def);
+  const go = () => {
+  C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.yaw = Math.PI; camYaw = 0; camTgt.set(C.p.x, .3, C.p.z); dani.visible = false; roomba.visible = R.on; boss.visible = false; boss.rotation.set(0, 0, 0);
   setMode('play'); applyLang();
   $('hdayn').textContent = tr('day_n', {n:day}); $('hdayt').textContent = dayTitle(day);
   if (def.boss) { R0.phase = 'play'; R0.on = true; startBoss(); say(tr('boss_say'), tr('boss_name')); D.on = false; dani.visible = false; }
   else { daniEnter(null, 0); D.p.set(ENTRY[1][0], 0, ENTRY[1][1]); D.path = []; D.mode = 'look'; D.t = 2.6; D.yaw = Math.PI; D.onDone = () => { daniLeave(); }; say(tr('bye_' + Math.min(day, 7))); setMood(def.night ? 'night' : 'day'); }
   const hint = tr('hint_' + day); if (day <= 7 && hint !== 'hint_' + day) setTimeout(() => { if (mode === 'play') toast(hint); }, 3200);
+  else if (def.tw) setTimeout(() => { if (mode === 'play') toast(def.tw.map(k => tr('tw_' + k)).join(' · ')); }, 3200);
   musicStart();
+  };
+  if (STORY[day] && !S.seen[day]) { S.seen[day] = 1; save(); musicStart(); setMood(def.night ? 'night' : 'hub'); playCine(STORY[day](), go); } else go();
 }
 function dayTitle(n) { return n <= 7 ? tr('dt_' + n) : tr('dt_extra'); }
 function roundTick(dt) {
@@ -1047,14 +1082,17 @@ function endRound() {
   if (st > 0 && R0.day === S.maxDay) { S.maxDay++; S.day = S.maxDay; }
   if (R0.boss && R0.bossWin) S.bossDone = true;
   save(true);
-  showResults(st, bonus, earned, prev);
+  twistClear();
+  if (R0.boss && R0.bossWin && !S.seen.end) { S.seen.end = 1; save(); setTimeout(() => playCine(STORY.end(), () => showResults(st, bonus, earned, prev)), 300); }
+  else showResults(st, bonus, earned, prev);
 }
 function showResults(st, bonus, earned, prev) {
   setMode('results'); setMood('hub');
   D.on = false; dani.visible = false; visCone.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false;
-  const r = R0, line = r.boss ? (r.bossWin ? tr('boss_win_line') : tr('boss_lose_line')) : tr('react_' + st);
+  const r = R0, line = r.boss ? (r.bossWin ? tr('boss_win_line') : tr('boss_lose_line')) : tr('react_' + st), cap = postCaption(st, r);
+  snapReq = 1;
   $('res').innerHTML = `
-    <div class="rhead"><span>${tr('day_n', {n:r.day})} · ${dayTitle(r.day)}</span><b>${r.boss ? (r.bossWin ? tr('boss_win') : tr('boss_lose')) : tr('res_title')}</b></div>
+    <div class="rhead"><span>${tr('day_n', {n:r.day})} · ${dayTitle(r.day)}</span><b>${r.boss ? (r.bossWin ? tr('boss_win') : tr('boss_lose')) : tr('res_title')}</b><p class="rline"><em>${tr('dani')}:</em> «${line}»</p></div>
     <div class="rstars">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}" style="animation-delay:${.25 + i * .25}s"></i>`).join('')}</div>
     <div class="rbig"><small>${tr('res_dmg')}</small>$${fmt(r.dmg)}</div>
     <div class="rgrid">
@@ -1063,14 +1101,15 @@ function showResults(st, bonus, earned, prev) {
       <div><b>${r.topples}</b><span>${tr('res_topples')}</span></div>
       <div><b>${r.caught}</b><span>${tr('res_caught')}</span></div>
     </div>
-    ${r.reto ? `<div class="rreto ${r.retoDone ? 'ok' : ''}">${r.retoDone ? tr('reto_ok', {n:'$' + fmt(bonus)}) : tr('reto_no')}: ${retoText(r.reto)}</div>` : ''}
-    <p class="rdani"><b>${tr('dani')}</b>${line}</p>
+    ${r.reto ? `<div class="rreto ${r.retoDone ? 'ok' : ''}">${r.retoDone ? '✓ ' + tr('reto_ok', {n:'$' + fmt(bonus)}) + ' · ' : '✗ '}${retoText(r.reto)}</div>` : ''}
+    <div class="rpost"><div class="rph"><i>D</i><b>dani_y_michi</b><span>${tr('posted')}</span></div><p>${cap}</p><div class="rpl">♥ ${fmt(likesFor(r))} ${tr('likes')}</div><button class="buy" id="rShare">📸 ${tr('make_card')}</button></div>
     ${r.boss && r.bossWin ? `<p class="rteaser">${tr('teaser')}</p>` : ''}
     <div class="rearn">${tr('res_earn', {n:'$' + fmt(earned)})}</div>
     <div class="row"><button class="btn ghost" id="rRetry">${tr('retry')}</button><button class="btn" id="rNext">${st > 0 ? tr('continue') : tr('to_hub')}</button></div>
     <small class="tag">${tr('share_tag')}</small>`;
   $('rRetry').onclick = () => openPerks(r.day);
   $('rNext').onclick = () => openHub();
+  $('rShare').onclick = () => openShare(st, r, cap);
   for (let i = 0; i < st; i++) setTimeout(() => sfx.star(i), 300 + i * 250);
   if (st === 3) setTimeout(() => sfx.win(), 1100);
 }
@@ -1085,7 +1124,7 @@ function openHub() {
 function renderHub() {
   const nd = S.day, def = dayDef(nd);
   let h = `<div class="hhead"><div><small>${tr('bank')}</small><b>$${fmt(S.bank)}</b></div><button class="btn" id="hPlay">${tr('play_day', {n:nd})}</button></div>
-  <div class="hday"><b>${tr('day_n', {n:nd})} · ${dayTitle(nd)}</b><span>${tr('dd_' + Math.min(nd, 8))}</span></div>
+  <div class="hday"><b>${tr('day_n', {n:nd})} · ${dayTitle(nd)}</b><span>${tr('dd_' + Math.min(nd, 8))}</span>${def.tw ? `<div class="twl">${twistLine(def)}</div>` : ''}</div>
   <div class="tabs">${['up', 'cat', 'days', 'opt'].map(t => `<button data-tab="${t}" class="${hubTab === t ? 'on' : ''}">${tr('tab_' + t)}</button>`).join('')}</div><div class="tabbody">`;
   if (hubTab === 'up') {
     h += UPS.map(u => {
@@ -1100,7 +1139,8 @@ function renderHub() {
     }).join('');
   } else if (hubTab === 'days') {
     const n = Math.max(S.maxDay, 1);
-    for (let d = 1; d <= n; d++) h += `<div class="card day ${d === S.day ? 'sel' : ''}" data-day="${d}"><div><b>${tr('day_n', {n:d})} · ${dayTitle(d)}</b><span>${S.best[d] ? tr('best', {n:'$' + fmt(S.best[d])}) : tr('new')}</span></div><div class="mini">${[0, 1, 2].map(i => `<i class="${i < (S.stars[d] || 0) ? 'on' : ''}"></i>`).join('')}</div></div>`;
+    for (let d = 1; d <= n; d++) h += `<div class="card day ${d === S.day ? 'sel' : ''}" data-day="${d}"><div><b>${tr('day_n', {n:d})} · ${dayTitle(d)}</b><span>${S.best[d] ? tr('best', {n:'$' + fmt(S.best[d])}) : tr('new')}</span></div><div class="mini">${[0, 1, 2].map(i => `<i class="${i < (S.stars[d] || 0) ? 'on' : ''}"></i>`).join('')}</div>${STORY[d] ? `<button class="buy rew" data-cine="${d}" aria-label="${tr('rewatch')}">▶</button>` : ''}</div>`;
+    if (S.seen.end) h += `<div class="card day"><div><b>${tr('the_end')}</b><span>${tr('rewatch')}</span></div><button class="buy rew" data-cine="end">▶</button></div>`;
   } else {
     h += optionsHTML();
   }
@@ -1111,6 +1151,7 @@ function renderHub() {
   $('hub').querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const u = UPS.find(x => x.id === b.dataset.up), c = Math.round(u.c(up(u.id))); if (S.bank >= c && up(u.id) < u.max) { S.bank -= c; S.up[u.id] = up(u.id) + 1; sfx.coin(); save(true); renderHub(); } });
   $('hub').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const i = +b.dataset.cat, c = CAT_COST[i]; if (S.bank >= c && S.cat === i) { S.bank -= c; S.cat++; sfx.coin(); save(true); toast(tr('cat_bought')); renderHub(); } });
   $('hub').querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.day = +b.dataset.day; save(); renderHub(); });
+  $('hub').querySelectorAll('[data-cine]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.cine; playCine(STORY[k](), () => { dani.visible = false; boss.visible = false; boss.rotation.set(0, 0, 0); roomba.visible = false; resetPose(); setTime('gold'); openHub(); }); });
   bindOptions($('hub'));
 }
 function optionsHTML() {
@@ -1138,13 +1179,14 @@ function openPerks(day) {
   setMode('perks');
   const pool = PERKS.filter(p => (p !== 'zoom2' || up('zoomies')) && (p !== 'sigilo' || dayDef(day).visit));
   const three = []; while (three.length < 3 && pool.length) three.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  $('perks').innerHTML = `<b class="ptitle">${tr('perk_title')}</b><span class="psub">${tr('perk_sub')}</span><div class="pgrid">${three.map(p => `<button class="perk" data-p="${p}"><b>${tr('pk_' + p)}</b><span>${tr('pkd_' + p)}</span></button>`).join('')}</div>`;
+  const dd = dayDef(day);
+  $('perks').innerHTML = `<b class="ptitle">${tr('perk_title')}</b><span class="psub">${tr('perk_sub')}</span>${dd.tw ? `<div class="twl ptw">${tr('today')} ${twistLine(dd)}</div>` : ''}<div class="pgrid">${three.map(p => `<button class="perk" data-p="${p}"><b>${tr('pk_' + p)}</b><span>${tr('pkd_' + p)}</span></button>`).join('')}</div>`;
   $('perks').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { sfx.pop(); startRound(day, b.dataset.p); });
 }
 function pauseGame() { if (mode !== 'play') return; setMode('pause'); renderPause(); }
 function renderPause() {
   $('pause').innerHTML = `<b class="ptitle">${tr('paused')}</b><div class="tabbody">${optionsHTML()}</div><div class="row"><button class="btn ghost" id="pQuit">${tr('quit_round')}</button><button class="btn" id="pRes">${tr('resume')}</button></div>`;
-  $('pRes').onclick = resume; $('pQuit').onclick = () => { R0.on = false; D.on = false; dani.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false; visCone.visible = false; openHub(); };
+  $('pRes').onclick = resume; $('pQuit').onclick = () => { twistClear(); R0.on = false; D.on = false; dani.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false; visCone.visible = false; openHub(); };
   bindOptions($('pause'));
 }
 function resume() { setMode('play'); applyLang(); }
@@ -1158,6 +1200,349 @@ function renderTitle() {
   $('tLang').onclick = () => { lang = lang === 'es' ? 'en' : 'es'; S.lang = lang; save(); applyLang(); renderTitle(); };
 }
 
+/* =================== la aspiradora sabe usar las puertas =================== */
+const DOORS = [];
+for (const w of WALLS) for (const h of w.holes) {
+  if (h[2] !== 'd' && h[2] !== 'a') continue;
+  const mid = (h[0] + h[1]) / 2, A = w.ax === 'z' ? [w.at - .75, mid] : [mid, w.at - .75], Bp = w.ax === 'z' ? [w.at + .75, mid] : [mid, w.at + .75];
+  const ra = roomAt(A[0], A[1]), rb = roomAt(Bp[0], Bp[1]); if (ra && rb && ra !== rb) DOORS.push({a:ra.id, b:rb.id, A, B:Bp});
+}
+function firstDoor(from, to) {
+  const prev = {[from]:null}, q = [from];
+  while (q.length) { const r = q.shift(); if (r === to) break; for (const d of DOORS) { const n = d.a === r ? d.b : d.b === r ? d.a : null; if (n && !(n in prev)) { prev[n] = {r, d}; q.push(n); } } }
+  if (!(to in prev)) return null;
+  let cur = to, step = null; while (prev[cur]) { step = prev[cur]; if (step.r === from) break; cur = step.r; }
+  return step ? step.d : null;
+}
+function bossNav() {
+  if (B.via) { if (Math.hypot(B.via[0] - B.p.x, B.via[1] - B.p.z) < .3 || (B.viaT -= 1 / 60) < 0) B.via = null; else return B.via; }
+  const rb = roomAt(B.p.x, B.p.z), rc = roomAt(C.p.x, C.p.z);
+  if (!rb || !rc || rb === rc) return null;
+  const d = firstDoor(rb.id, rc.id); if (!d) return null;
+  const near = d.a === rb.id ? d.A : d.B, far = d.a === rb.id ? d.B : d.A;
+  if (Math.hypot(near[0] - B.p.x, near[1] - B.p.z) < .35) { B.via = far; B.viaT = 3; return far; }
+  return near;
+}
+
+/* =================== cinemáticas =================== */
+const CINE = {on:false, steps:null, i:0, t:0, done:null, full:'', shown:0, pos:new T.Vector3(10, 9, 24), look:new T.Vector3(10, 0, 6), tpos:new T.Vector3(), tlook:new T.Vector3(), tick:null, snap:true, speed:2.2};
+let snapReq = 0, lastSnap = null;
+const sh = (tx, ty, tz, yaw, dist, h) => [tx + Math.sin(yaw) * dist, ty + h, tz + Math.cos(yaw) * dist, tx, ty, tz];
+function placeDani(x, z, yaw) { D.on = false; D.mode = 'out'; dani.visible = true; D.p.set(x, 0, z); D.yaw = yaw; dani.position.copy(D.p); dani.rotation.y = yaw; const u = dani.userData; u.legs.forEach(l => l.rotation.x = 0); u.arms.forEach(a => a.rotation.set(0, 0, 0)); }
+function placeCat(x, y, z, yaw) { C.p.set(x, y, z); C.yaw = yaw; C.v.set(0, 0, 0); C.sit = 0; michi.position.copy(C.p); michi.rotation.y = yaw; }
+const faceTo = (ax, az, bx, bz) => Math.atan2(bx - ax, bz - az);
+function playCine(steps, done) {
+  CINE.steps = steps; CINE.i = -1; CINE.done = done; CINE.on = true; CINE.snap = true; CINE.tick = null;
+  setMode('cine'); $('cine').classList.add('on'); visCone.visible = false; $('toast').classList.remove('on'); $('say').classList.remove('on');
+  nextShot();
+}
+function nextShot() {
+  CINE.i++; const st = CINE.steps[CINE.i];
+  if (!st) return endCine();
+  if (st.do) st.do();
+  CINE.tick = st.tick || null;
+  if (st.cam) { CINE.tpos.set(st.cam[0], st.cam[1], st.cam[2]); CINE.tlook.set(st.cam[3], st.cam[4], st.cam[5]); if (CINE.snap || st.cut) { CINE.pos.copy(CINE.tpos); CINE.look.copy(CINE.tlook); } CINE.snap = false; }
+  CINE.speed = st.slow ? .7 : 2.2;
+  CINE.t = 0; CINE.wait = st.wait || 1.2;
+  CINE.full = st.k ? tr(st.k) : ''; CINE.shown = 0;
+  $('cwho').textContent = st.who ? tr('who_' + st.who) : ''; $('cbox').dataset.who = st.who || '';
+  $('ctext').textContent = ''; $('cbox').classList.toggle('on', !!CINE.full);
+  if (st.sfx) sfx[st.sfx]();
+}
+function cineAdvance() {
+  if (!CINE.on) return;
+  if (CINE.shown < CINE.full.length) { CINE.shown = CINE.full.length; $('ctext').textContent = CINE.full; return; }
+  if (CINE.t < .25) return;
+  sfx.pop(); nextShot();
+}
+function cineSkip() { if (!CINE.on) return; for (let i = CINE.i + 1; i < CINE.steps.length; i++) if (CINE.steps[i].must) CINE.steps[i].must(); endCine(); }
+function endCine() { CINE.on = false; $('cine').classList.remove('on'); $('cbox').classList.remove('on'); const f = CINE.done; CINE.done = null; if (f) f(); }
+function cineTick(dt) {
+  if (!CINE.on) return;
+  CINE.t += dt;
+  if (CINE.shown < CINE.full.length) {
+    const b = Math.floor(CINE.shown); CINE.shown = Math.min(CINE.full.length, CINE.shown + dt * 38);
+    $('ctext').textContent = CINE.full.slice(0, Math.floor(CINE.shown));
+    if (Math.floor(CINE.shown) !== b && Math.floor(CINE.shown) % 3 === 0) sfx.blip(CINE.steps[CINE.i].who);
+  } else if (!CINE.full && CINE.t > CINE.wait) nextShot();
+  if (CINE.tick) CINE.tick(dt, CINE.t);
+  if (R0.storm > 0) { R0.storm -= dt; const f = Math.max(0, R0.storm - .35); if (finalPass) finalPass.uniforms.flash.value = f * 1.6; else renderer.toneMappingExposure = .95 + f * 4; }
+  const k = clamp(dt * CINE.speed, 0, 1); CINE.pos.lerp(CINE.tpos, k); CINE.look.lerp(CINE.tlook, k);
+}
+$('cine').addEventListener('pointerdown', e => { if (e.target.closest('#cskip')) return; cineAdvance(); });
+$('cskip').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); cineSkip(); });
+// pequeñas animaciones para las escenas
+const wave = (dt, t) => { const u = dani.userData; u.arms[1].rotation.x = -2.7; u.arms[1].rotation.z = Math.sin(t * 9) * .35; };
+const talk = (dt, t) => { const u = dani.userData; u.arms[0].rotation.x = -.5 + Math.sin(t * 5) * .25; u.arms[1].rotation.x = -.4 - Math.sin(t * 4) * .2; u.head.rotation.x = Math.sin(t * 6) * .05; };
+const phone = (dt, t) => { const u = dani.userData; u.arms[1].rotation.x = -2.5; u.arms[1].rotation.z = .55; u.head.rotation.z = .12; u.arms[0].rotation.x = Math.sin(t * 3) * .3; };
+const shock = (dt, t) => { const u = dani.userData; u.arms[0].rotation.x = -2.9; u.arms[1].rotation.x = -2.9; u.arms[0].rotation.z = -.4; u.arms[1].rotation.z = .4; dani.position.y = Math.abs(Math.sin(t * 14)) * .04; };
+const hug = () => { const u = dani.userData; u.arms[0].rotation.x = -1.2; u.arms[1].rotation.x = -1.2; dani.position.y = 0; };
+const resetPose = () => { const u = dani.userData; u.arms.forEach(a => a.rotation.set(0, 0, 0)); u.head.rotation.set(0, 0, 0); dani.position.y = 0; };
+const catBed = () => { placeCat(CAT_BED[0], 0, CAT_BED[1], 2.3); C.sit = 6; };
+const catHead = (dt, t) => { const u = michi.userData; u.head.rotation.z = Math.sin(t * 2) * .12; };
+const bossBob = (dt, t) => { boss.position.y = Math.abs(Math.sin(t * 8)) * .05; boss.rotation.y = B.yaw + Math.sin(t * 20) * .05; };
+const STORY = {
+  1:() => [
+    {cam:sh(10, .5, 6.5, .35, 19, 12), cut:1, who:'nar', k:'c1_1', do:() => { catBed(); dani.visible = false; setTime('gold'); }},
+    {cam:sh(CAT_BED[0], .2, CAT_BED[1], 2.35, 2.2, 1), who:'nar', k:'c1_2'},
+    {who:'nar', k:'c1_3'},
+    {cam:[7.5, .7, 6.75, 9.9, 1.1, 4.6], who:'dani', k:'c1_4', do:() => { placeDani(10.1, 4.2, faceTo(10.1, 4.2, CAT_BED[0], CAT_BED[1])); }, tick:wave},
+    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.2, 1.25, .2), who:'michi', k:'c1_5', do:() => { resetPose(); dani.visible = false; }, tick:catHead},
+    {who:'nar', k:'c1_6'},
+    {cam:sh(3, .75, 3.4, 2.7, 3.4, 1.7), cut:1, who:'nar', k:'c1_7'},
+    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.5, 1.5, .35), cut:1, who:'michi', k:'c1_8', tick:catHead}
+  ],
+  2:() => [
+    {cam:sh(CAT_BED[0], .2, CAT_BED[1], 2.6, 2.0, 1), cut:1, who:'nar', k:'c2_1', do:catBed},
+    {cam:sh(CAT_BED[0] + .3, .5, CAT_BED[1] - .3, 2.9, 1.8, .4), who:'michi', k:'c2_2', do:() => { if (TW.fly) { TW.fly.p.set(CAT_BED[0] + .5, .7, CAT_BED[1] - .6); } }},
+    {who:'nar', k:'c2_3'}
+  ],
+  3:() => [
+    {cam:sh(11.2, .6, 3.2, .45, 4.4, 1.8), cut:1, who:'dani', k:'c3_1', do:() => { placeDani(12.3, 3.3, -Math.PI / 2); placeCat(9.5, 0, 3.7, Math.PI / 2); roomba.visible = true; roomba.position.set(11.4, 0, 3.4); roomba.rotation.y = -Math.PI / 2; }, tick:talk},
+    {cam:sh(11.2, .2, 3.4, -.2, 1.6, .5), who:'roomba', k:'c3_2', sfx:'beep', do:resetPose, tick:(dt, t) => { roomba.rotation.y = -Math.PI / 2 + Math.sin(t * 6) * .3; }},
+    {cam:sh(9.5, .3, 3.7, 1.2, 1.3, .2), who:'michi', k:'c3_3', tick:catHead},
+    {cam:sh(10.5, .4, 3.5, .2, 5.5, 2.8), who:'nar', k:'c3_4', slow:1}
+  ],
+  4:() => [
+    {cam:sh(10.5, 1.1, 8.4, .4, 3.4, .9), cut:1, who:'dani', k:'c4_1', do:() => { placeDani(10.5, 8.3, 0.3); catBed(); }, tick:phone},
+    {cam:sh(10.5, 1, 6.5, .1, 9, 5), who:'nar', k:'c4_2', slow:1, do:resetPose},
+    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.6, 1.4, .3), who:'michi', k:'c4_3', tick:catHead}
+  ],
+  5:() => [
+    {cam:sh(10, .5, 6.5, .35, 19, 12), cut:1, who:'nar', k:'c5_1', sfx:'thunder', do:() => { catBed(); dani.visible = false; R0.storm = .8; }},
+    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.4, 1.5, .3), who:'nar', k:'c5_2', tick:catHead},
+    {who:'michi', k:'c5_3', sfx:'thunder', do:() => { R0.storm = .7; shake(.4); }},
+    {cam:sh(5, .1, 3, 2.6, 2.2, 1.4), cut:1, who:'nar', k:'c5_4', do:() => { if (TW.dot) TW.dot.visible = true; }}
+  ],
+  6:() => [
+    {cam:[9.6, 1.5, 6.2, 10.5, .8, .4], cut:1, who:'tv', k:'c6_1', do:() => { placeDani(11.9, 3.9, Math.PI); catBed(); if (TW.gran) TW.gran.g.visible = false; }, sfx:'beep'},
+    {cam:sh(11.9, 1.4, 3.9, 2.6, 2.2, .3), who:'dani', k:'c6_2', tick:talk},
+    {cam:sh(10.8, .7, 4.5, 2.9, 4, 1.6), cut:1, who:'dani', k:'c6_3', do:() => { if (TW.gran) TW.gran.g.visible = true; placeDani(12.4, 4.0, faceTo(12.4, 4.0, 11.6, .6)); }, tick:talk},
+    {cam:sh(10.2, .55, 4.8, 2.7, 1.8, .8), who:'abuela', k:'c6_4', do:resetPose},
+    {cam:sh(CAT_BED[0], .3, CAT_BED[1], 2.35, 1.4, .25), who:'michi', k:'c6_5', tick:catHead}
+  ],
+  7:() => [
+    {cam:sh(10.3, .9, 2.2, .3, 4.8, 1.5), cut:1, who:'dani', k:'c7_1', do:() => { placeDani(11.7, 2.0, -1.7); placeCat(8.7, 0, 3.9, 1.2); boss.visible = true; boss.position.set(9.2, 0, 2.0); B.yaw = Math.PI / 2; boss.rotation.y = B.yaw; }, tick:talk},
+    {cam:sh(9.2, .7, 2.0, 1.1, 2.4, .4), who:'boss', k:'c7_2', sfx:'beep', do:resetPose},
+    {cam:sh(10.6, .8, 9, 0, 7, 4), who:'nar', k:'c7_3', sfx:'door', do:() => { dani.visible = false; doorTarget = 0; }},
+    {cam:sh(9.2, .6, 2.0, 1.8, 1.9, .3), cut:1, who:'boss', k:'c7_4', sfx:'alert', do:() => { B.yaw = faceTo(9.2, 2.0, 8.7, 3.9); setMood('boss'); }, tick:bossBob},
+    {cam:sh(8.7, .3, 3.9, 2.8, 1.3, .25), who:'michi', k:'c7_5', do:() => { boss.position.y = 0; }, tick:catHead}
+  ],
+  end:() => [
+    {cam:sh(10.5, .5, 4, 2.75, 5.2, 2.4), cut:1, who:'nar', k:'e_1', do:() => { setMood('hub'); setTime('gold'); boss.visible = true; boss.position.set(10.5, 0, 3.9); boss.rotation.set(0, 2.9, .12); placeCat(10.52, .64, 3.82, 2.9); dani.visible = false; burst(new T.Vector3(10.5, .3, 3.9), [PAL.dark, PAL.coral, PAL.sun, PAL.steel], 40, 1.5, .06); }},
+    {cam:sh(10.6, 1, 5, 2.85, 4.6, 1.2), who:'dani', k:'e_2', do:() => { placeDani(10.9, 6.1, Math.PI); }, tick:shock},
+    {cam:sh(10.52, .85, 3.82, 2.8, 1.3, .25), cut:1, who:'michi', k:'e_3', sfx:'purr', tick:catHead},
+    {cam:sh(10.9, 1, 3.8, -2.2, 3.4, .8), cut:1, who:'dani', k:'e_4', do:() => { resetPose(); placeDani(11.6, 3.5, faceTo(11.6, 3.5, 10.5, 3.9)); hug(); }},
+    {cam:sh(10.5, .5, 4.5, 2.8, 8, 5), who:'nar', k:'e_5', slow:1, do:resetPose},
+    {cam:sh(10.5, .45, 3.9, 2.75, 1.5, .1), cut:1, who:'boss', k:'e_6', sfx:'beep', do:() => { dani.visible = false; placeCat(CAT_BED[0], 0, CAT_BED[1], 0); }, tick:(dt, t) => { boss.visible = Math.sin(t * 9) > -.2; }},
+    {who:'nar', k:'e_7', do:() => { boss.visible = true; }}
+  ]
+};
+
+/* =================== eventos del día =================== */
+const TW = {};
+const glowMat = c => new T.MeshBasicMaterial({color:c, toneMapped:false, transparent:true, depthWrite:false});
+const flyMesh = (() => { const m = new VOX.Model(); m.box(0, 0, 0, 1, 1, 2, 0x1d1d26); m.set(0, 1, 2, 0xc0392b); m.set(1, 1, 2, 0xc0392b); m.box(-2, 2, 0, -1, 2, 1, 0xdff4ff); m.box(2, 2, 0, 3, 2, 1, 0xdff4ff); return VOX.mesh(m, .02, [.5, .5, 1]); })();
+const BALLOON_C = [PAL.coral, PAL.sun, 0x7b6fd6, 0x5fc6b8, 0xff8fb0];
+const balloonGeo = BALLOON_C.map(c => { const m = new VOX.Model(); m.ball(0, 0, 0, 4, 5, 4, (x, y, z) => (x === -2 && y === 2 && z === 3) ? 0xffffff : c); m.set(0, -6, 0, c); return VOX.mesh(m, .03, [0, 0, 0]); });
+const BALLOON_AT = [[3, 1.4, 4.5], [5.6, 1.3, 2], [9, 1.5, 2.5], [12, 1.35, 4.2], [10.5, 1.55, 6.2], [8.5, 1.4, 9.6], [12.4, 1.6, 10.5], [10.5, 1.8, 9.9], [16.5, 1.4, 3], [18.6, 1.5, 4.5], [2, 1.5, 9], [4.5, 1.3, 11], [16.5, 1.5, 9.5], [9.2, 1.7, 11.5]];
+function twistSetup(def) {
+  twistClear();
+  const tw = def.tw || [];
+  R0.frenzy = 0;
+  if (tw.includes('mosca')) {
+    const m = new T.Mesh(flyMesh, [VOX.MAT, VOX.GLOWMAT]); scene.add(m);
+    TW.fly = {m, p:new T.Vector3(9, .8, 5), tgt:new T.Vector3(9, .8, 5), t:0, away:0};
+  }
+  if (tw.includes('laser')) {
+    const dot = new T.Mesh(new T.CircleGeometry(.05, 16), glowMat(0xff2a2a)); dot.rotation.x = -Math.PI / 2; dot.renderOrder = 4;
+    const halo = new T.Mesh(new T.CircleGeometry(.14, 20), glowMat(0xff4040)); halo.material.opacity = .35; halo.position.z = -.001; dot.add(halo);
+    scene.add(dot); TW.dot = dot; TW.laser = {from:new T.Vector3(5, .02, 3), to:new T.Vector3(5, .02, 3), k:1, wait:2, hits:0};
+    dot.position.copy(TW.laser.to);
+  }
+  if (tw.includes('globos')) {
+    TW.balloons = [];
+    const picks = BALLOON_AT.slice().sort(() => Math.random() - .5).slice(0, 10);
+    for (const [x, y, z] of picks) {
+      const ci = Math.floor(Math.random() * BALLOON_C.length), m = new T.Mesh(balloonGeo[ci], [VOX.MAT, VOX.GLOWMAT]); m.castShadow = true;
+      const str = new T.Mesh(new T.BoxGeometry(.008, .55, .008), new T.MeshBasicMaterial({color:0xffffff})); str.position.y = -.47; m.add(str);
+      m.position.set(x, y, z); scene.add(m);
+      TW.balloons.push({m, x, y, z, ph:Math.random() * 6, c:BALLOON_C[ci], alive:1});
+    }
+  }
+  if (tw.includes('abuela')) {
+    const g = new T.Group(), p = makePerson('abuela'); p.rotation.set(-Math.PI / 2, 0, 0); g.add(p); g.rotation.y = Math.PI / 2;
+    g.position.set(11.42, .5, 4.82); scene.add(g);
+    for (const it of items) if (it.alive && it.p.y > .4 && it.p.y < .6 && it.p.x > 9.3 && it.p.x < 11.7 && it.p.z > 4.4 && it.p.z < 5.4) { it.alive = 0; scene.remove(it.mesh); }
+    TW.gran = {g, p, wake:0, state:'sleep', t:0, z:0, head:new T.Vector3(9.75, .7, 4.82)};
+  }
+}
+function twistClear() {
+  if (TW.fly) scene.remove(TW.fly.m);
+  if (TW.dot) scene.remove(TW.dot);
+  if (TW.balloons) TW.balloons.forEach(b => scene.remove(b.m));
+  if (TW.gran) scene.remove(TW.gran.g);
+  if (TW.slipper) scene.remove(TW.slipper.m);
+  for (const k in TW) delete TW[k];
+}
+function flyTick(dt) {
+  const F = TW.fly; if (!F) return;
+  if (F.away > 0) { F.away -= dt; F.m.visible = false; if (F.away <= 0) { F.p.set(C.p.x + rnd(-3, 3), 1.6, C.p.z + rnd(-3, 3)); } return; }
+  F.m.visible = true; F.t -= dt;
+  if (F.t <= 0 || F.p.distanceTo(F.tgt) < .15) {
+    F.t = rnd(.8, 1.8); const a = rnd(0, Math.PI * 2), r = rnd(.6, 2.4);
+    F.tgt.set(clamp(C.p.x + Math.sin(a) * r, .6, 19.4), rnd(.35, 1.35), clamp(C.p.z + Math.cos(a) * r, .6, 12.4));
+  }
+  const now = performance.now() / 1000, dx = F.tgt.x - F.p.x, dy = F.tgt.y - F.p.y, dz = F.tgt.z - F.p.z, d = Math.hypot(dx, dy, dz) || 1;
+  F.p.x += dx / d * 2.4 * dt + Math.sin(now * 23) * .01; F.p.y += dy / d * 2.4 * dt + Math.sin(now * 31) * .008; F.p.z += dz / d * 2.4 * dt + Math.cos(now * 19) * .01;
+  F.m.position.copy(F.p); F.m.rotation.y = Math.atan2(dx, dz); F.m.rotation.z = Math.sin(now * 60) * .3;
+  if (mode === 'play' && Math.random() < dt * .7) sfx.buzz();
+  if (mode === 'play' && F.p.distanceTo(new T.Vector3(C.p.x, C.p.y + .22, C.p.z)) < .3) catchFly();
+}
+function catchFly() {
+  const F = TW.fly; F.away = 14; R0.frenzy = 8; burst(F.p.clone(), [0x1d1d26, 0xdff4ff], 8, 1, .02);
+  floatText(tr('frenzy'), F.p.clone().add(new T.Vector3(0, .3, 0)), true); toast(tr('frenzy_t')); sfx.win(); shake(.2);
+}
+function laserTick(dt) {
+  const L = TW.laser; if (!L) return;
+  if (L.k < 1) {
+    L.k = Math.min(1, L.k + dt * .9);
+    const e = L.k * L.k * (3 - 2 * L.k); TW.dot.position.set(lerp(L.from.x, L.to.x, e), L.k < .5 ? L.from.y : L.to.y, lerp(L.from.z, L.to.z, e));
+  } else {
+    L.wait -= dt; const now = performance.now() / 1000;
+    TW.dot.position.set(L.to.x + Math.sin(now * 7) * .05, L.to.y, L.to.z + Math.cos(now * 9) * .05);
+    if (L.wait <= 0) laserNext();
+  }
+  TW.dot.scale.setScalar(1 + Math.sin(performance.now() / 90) * .12);
+  if (mode === 'play' && L.k >= 1 && Math.hypot(C.p.x - TW.dot.position.x, C.p.z - TW.dot.position.z) < .3 && Math.abs(C.p.y - TW.dot.position.y) < .3) {
+    L.hits++; const v = 40 + 20 * R0.day + 10 * L.hits; score(v, null, newChain(), TW.dot.position.clone().add(new T.Vector3(0, .4, 0)));
+    floatText(tr('laser_hit'), TW.dot.position.clone().add(new T.Vector3(0, .7, 0)), true); sfx.coin(); laserNext();
+  }
+}
+function laserNext() {
+  const L = TW.laser; L.from.copy(TW.dot.position); L.k = 0; L.wait = rnd(3.5, 6);
+  const pool = items.filter(it => it.alive && it.sleep && it.p.y > .3 && it.p.y < 2.2);
+  if (pool.length && Math.random() < .8) { const it = pick(pool), a = rnd(0, Math.PI * 2); const x = it.p.x + Math.sin(a) * .18, z = it.p.z + Math.cos(a) * .18; L.to.set(x, groundAt(x, z, it.p.y + .05, .02) + .012, z); }
+  else { const r = pick(ROOMS); const x = rnd(r.r[0] + .5, r.r[1] - .5), z = rnd(r.r[2] + .5, r.r[3] - .5); L.to.set(x, groundAt(x, z, .1, .02) + .012, z); }
+}
+function balloonsTick(dt) {
+  if (!TW.balloons) return;
+  const now = performance.now() / 1000;
+  for (const b of TW.balloons) {
+    if (!b.alive) continue;
+    b.m.position.set(b.x + Math.sin(now * .7 + b.ph) * .04, b.y + Math.sin(now * 1.3 + b.ph) * .05, b.z); b.m.rotation.y = Math.sin(now * .5 + b.ph) * .3;
+    if (mode === 'play') { const dy = b.m.position.y - (C.p.y + .25); if (Math.hypot(b.m.position.x - C.p.x, b.m.position.z - C.p.z) < .3 && dy > -.3 && dy < .35) popBalloon(b); }
+  }
+}
+function popBalloon(b) {
+  b.alive = 0; scene.remove(b.m); burst(b.m.position.clone(), [b.c, b.c, PAL.sun, 0xffffff, PAL.coral, 0x7b6fd6], 26, 3, .03);
+  sfx.popBig(); shake(.12); score(45, null, newChain(), b.m.position.clone().add(new T.Vector3(0, .2, 0)));
+  if (TW.balloons.every(x => !x.alive)) { const bonus = 400 + 60 * R0.day; R0.dmg += bonus; toast(tr('all_balloons', {n:'$' + fmt(bonus)})); sfx.win(); }
+}
+function granNoise(pos) {
+  const G = TW.gran; if (!G || G.state !== 'sleep' || !R0.on) return;
+  const d = Math.hypot(pos.x - G.head.x, pos.z - G.head.z); if (d > 4.2 || !sight(G.head.x, G.head.z, pos.x, pos.z) && d > 1.5) return;
+  G.wake += d < 2 ? .45 : .26;
+  if (G.wake >= 1) granWake(); else floatText(G.wake > .6 ? tr('gran_hm2') : tr('gran_hm'), G.head.clone().add(new T.Vector3(0, .45, 0)), false, 1);
+}
+function granWake() {
+  const G = TW.gran; G.state = 'up'; G.t = 0; G.wake = 0;
+  G.g.rotation.set(0, 0, 0); G.p.rotation.set(0, 0, 0); G.g.position.set(10.2, 0, 4.1); G.p.rotation.y = faceTo(10.2, 4.1, C.p.x, C.p.z);
+  say(tr('gran_wake'), tr('who_abuela')); sfx.alert(); shake(.25);
+  const u = G.p.userData; u.arms[1].rotation.x = -2.8;
+  // la pantufla vuela hacia Michi
+  const m = new VOX.Model(); m.box(-1, 0, -3, 1, 1, 3, (x, y, z) => y === 0 ? 0x7a4a2c : 0xff8fb0); m.box(-1, 2, 1, 1, 2, 3, 0xff8fb0);
+  const mesh = VOX.obj(m, .03, [0, 0, 0]); scene.add(mesh);
+  const from = new T.Vector3(10.2, 1.5, 4.1), to = C.p.clone();
+  TW.slipper = {m:mesh, from, to, k:0};
+}
+function granTick(dt) {
+  const G = TW.gran; if (!G) return;
+  const now = performance.now() / 1000;
+  if (G.state === 'sleep') {
+    G.wake = Math.max(0, G.wake - dt * .03);
+    G.p.position.y = Math.sin(now * 1.4) * .008;
+    if ((G.z -= dt) < 0 && mode === 'play') { G.z = 2.2; floatText('z Z z', G.head.clone().add(new T.Vector3(rnd(-.1, .1), .35, 0))); }
+  } else {
+    G.t += dt;
+    if (G.t > 6) { G.state = 'sleep'; G.p.userData.arms[1].rotation.x = 0; G.p.rotation.set(-Math.PI / 2, 0, 0); G.g.rotation.set(0, Math.PI / 2, 0); G.g.position.set(11.42, .5, 4.82); say(tr('gran_sleep'), tr('who_abuela')); }
+  }
+  const S2 = TW.slipper;
+  if (S2) {
+    S2.k += dt * 1.5; const k = Math.min(1, S2.k);
+    S2.m.position.set(lerp(S2.from.x, S2.to.x, k), lerp(S2.from.y, S2.to.y + .2, k) + Math.sin(k * Math.PI) * 1.2, lerp(S2.from.z, S2.to.z, k)); S2.m.rotation.x += dt * 14;
+    if (k >= 1) {
+      if (C.p.distanceTo(S2.to) < .9 && C.p.y < S2.to.y + .6) { const lost = Math.round(R0.dmg * .15); R0.dmg -= lost; R0.caught++; C.stun = 1.2; floatText('-$' + fmt(lost), C.p.clone().add(new T.Vector3(0, .6, 0)), true, 1); sfx.thud(); sfx.meow(); shake(.3); say(tr('gran_hit'), tr('who_abuela')); }
+      else floatText(tr('gran_miss'), S2.to.clone().add(new T.Vector3(0, .4, 0)));
+      burst(S2.m.position.clone(), [0xff8fb0, 0x7a4a2c], 8, 1, .03); scene.remove(S2.m); TW.slipper = null;
+    }
+  }
+}
+function twistTick(dt) {
+  if (R0.frenzy > 0) { R0.frenzy -= dt; document.body.classList.toggle('frenzy', R0.frenzy > 0); }
+  flyTick(dt); laserTick(dt); balloonsTick(dt); granTick(dt);
+}
+function twistIdle(dt) { flyTick(dt); balloonsTick(dt); if (TW.gran) TW.gran.p.position.y = 0; }
+function twistPaw() {
+  const fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), hand = new T.Vector3(C.p.x + fx * .3, C.p.y + .3, C.p.z + fz * .3);
+  if (TW.fly && TW.fly.away <= 0 && TW.fly.p.distanceTo(hand) < .5) { C.paw = .28; C.pawCd = .32; sfx.swipe(); catchFly(); return true; }
+  if (TW.balloons) for (const b of TW.balloons) if (b.alive && b.m.position.distanceTo(hand) < .45) { C.paw = .28; C.pawCd = .32; sfx.swipe(); popBalloon(b); return true; }
+  return false;
+}
+function twistLine(def) { return (def.tw || []).map(k => `<i class="tw">${tr('tw_' + k)}</i>`).join(''); }
+
+/* =================== la publicación de Dani =================== */
+function postCaption(st, r) { return r.boss ? (r.bossWin ? tr('post_boss') : tr('post_bosslose')) : tr('post_' + st); }
+function likesFor(r) { return Math.max(3, Math.round(r.dmg * 2.7 + (r.chainBest || 0) * 40)); }
+function wrapText(g, text, x, y, maxW, lh) {
+  const words = text.split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; }
+  if (line) g.fillText(line, x, y); return y + lh;
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function makeShareCard(st, r, caption, done) {
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const draw = img => {
+    g.fillStyle = '#a9d6cc'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#0f3d3e'; rr(g, 48, 56, W - 96, H - 104, 44); g.fill();
+    g.fillStyle = '#fff8e7'; rr(g, 48, 48, W - 96, H - 104, 44); g.fill(); g.lineWidth = 6; g.strokeStyle = '#0f3d3e'; g.stroke();
+    // cabecera
+    g.fillStyle = '#ff5a4e'; g.beginPath(); g.arc(128, 128, 40, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = '700 40px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('D', 128, 131);
+    g.textAlign = 'left'; g.fillStyle = '#0f3d3e'; g.font = '700 36px Fredoka, sans-serif'; g.fillText('dani_y_michi', 186, 116); g.font = '600 26px Figtree, sans-serif'; g.globalAlpha = .6; g.fillText(tr('day_n', {n:r.day}) + ' · ' + dayTitle(r.day), 186, 152); g.globalAlpha = 1;
+    // foto
+    const px = 84, py = 200, pw = W - 168, ph = 620;
+    g.save(); rr(g, px, py, pw, ph, 28); g.clip();
+    if (img) { const s = Math.max(pw / img.width, ph / img.height), iw = img.width * s, ih = img.height * s; g.drawImage(img, px + (pw - iw) / 2, py + (ph - ih) / 2, iw, ih); } else { g.fillStyle = '#cfe8e4'; g.fillRect(px, py, pw, ph); }
+    g.restore(); g.lineWidth = 5; g.strokeStyle = '#0f3d3e'; rr(g, px, py, pw, ph, 28); g.stroke();
+    // sello de daños
+    g.save(); g.translate(W - 230, py + ph - 70); g.rotate(-.12); g.fillStyle = '#ffc533'; rr(g, -150, -56, 300, 112, 22); g.fill(); g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#0f3d3e'; g.textAlign = 'center'; g.font = '600 24px Figtree, sans-serif'; g.fillText(tr('res_dmg'), 0, -20); g.font = '700 50px Fredoka, sans-serif'; g.fillText('$' + fmt(r.dmg), 0, 26); g.restore();
+    // likes y texto
+    g.textAlign = 'left'; g.fillStyle = '#ff5a4e'; g.font = '700 34px Fredoka, sans-serif'; g.fillText('♥ ' + fmt(likesFor(r)) + '  ' + tr('likes'), 84, 880);
+    g.fillStyle = '#0f3d3e'; g.font = '600 36px Figtree, sans-serif'; let y = wrapText(g, caption, 84, 940, W - 168, 48);
+    g.font = '600 28px Figtree, sans-serif'; g.globalAlpha = .75;
+    y = Math.max(y + 6, 1090); g.fillText(`${r.broken} ${tr('res_broken')} · x${r.chainBest || 1} ${tr('res_chain')} · ${'★'.repeat(st)}${'☆'.repeat(3 - st)}`, 84, y); g.globalAlpha = 1;
+    // marca
+    g.fillStyle = '#0f3d3e'; rr(g, 84, H - 190, W - 168, 96, 26); g.fill();
+    g.fillStyle = '#fff8e7'; g.font = '700 40px Fredoka, sans-serif'; g.fillText(tr('title') + ' 🐾', 120, H - 130);
+    g.fillStyle = '#ffc533'; g.textAlign = 'right'; g.font = '600 26px Figtree, sans-serif'; g.fillText(tr('share_cta'), W - 120, H - 130);
+    done(cv);
+  };
+  if (lastSnap) { const im = new Image(); im.onload = () => draw(im); im.onerror = () => draw(null); im.src = lastSnap; } else draw(null);
+}
+function openShare(st, r, caption) {
+  makeShareCard(st, r, caption, cv => {
+    const url = cv.toDataURL('image/png');
+    $('shot').innerHTML = `<img src="${url}" alt="${tr('share_alt')}"><p>${tr('share_hold')}</p><div class="row"><button class="btn ghost" id="shClose">${tr('close')}</button><a class="btn" id="shSave" download="gato-destruye-casa.png" href="${url}">${tr('save_img')}</a><button class="btn" id="shShare" hidden>${tr('share_btn')}</button></div>`;
+    $('shot').classList.add('on');
+    $('shClose').onclick = () => $('shot').classList.remove('on');
+    cv.toBlob(b => {
+      if (!b || !navigator.canShare) return; const f = new File([b], 'gato-destruye-casa.png', {type:'image/png'});
+      try { if (navigator.canShare({files:[f]})) { const bt = $('shShare'); bt.hidden = false; bt.onclick = () => navigator.share({files:[f], text:caption}).catch(() => {}); } } catch (e) {}
+    });
+  });
+}
+
 /* =================== bucle =================== */
 let last = performance.now();
 function loop(now) {
@@ -1165,10 +1550,11 @@ function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const t = now / 1000;
   if (mode === 'play') {
-    catTick(dt); itemsTick(dt); furnTick(dt); ballsTick(dt); daniTick(dt); roombaTick(dt); bossTick(dt); roundTick(dt);
+    catTick(dt); itemsTick(dt); furnTick(dt); ballsTick(dt); daniTick(dt); roombaTick(dt); bossTick(dt); twistTick(dt); roundTick(dt);
   } else {
     // en menús: Michi descansa en su camita
-    michi.position.copy(C.p); const u = michi.userData; u.tail.forEach((tl, i) => { tl.rotation.y = Math.sin(t * 1.5 - i * .7) * .3; tl.rotation.x = .4; }); u.legs.forEach(l => l.rotation.x = 0);
+    michi.position.copy(C.p); michi.rotation.y = C.yaw; const u = michi.userData; u.tail.forEach((tl, i) => { tl.rotation.y = Math.sin(t * (mode === 'cine' ? 3 : 1.5) - i * .7) * .3; tl.rotation.x = .4; }); u.legs.forEach(l => l.rotation.x = 0);
+    if (mode === 'cine') { cineTick(dt); twistIdle(dt); }
     if (mode === 'title' || mode === 'hub' || mode === 'perks' || mode === 'results') { camYaw += dt * .05; }
     furnTick(dt); itemsTick(dt); daniTick(dt);
   }
@@ -1177,6 +1563,7 @@ function loop(now) {
   if (dust) { const a = dust.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) + Math.sin(t * .5 + i) * .0015; a.setY(i, y); a.setX(i, a.getX(i) + Math.cos(t * .3 + i * 1.7) * .001); } a.needsUpdate = true; }
   camTick(dt); hud(dt);
   if (composer) composer.render(); else renderer.render(scene, cam);
+  if (snapReq) { snapReq = 0; try { lastSnap = renderer.domElement.toDataURL('image/jpeg', .86); } catch (e) {} }
 }
 
 /* =================== arranque =================== */
@@ -1187,5 +1574,5 @@ spawnItems(1);
 applyLang(); renderTitle(); setMode('title');
 camYaw = .5;
 requestAnimationFrame(loop);
-window.__g = {renderer, scene, S:() => S, C, D, R, B, R0, items:() => items, FURNS, COL, startRound, endRound, openHub, setMode, get mode() { return mode; }, hitFurn, knock, newChain, paw, zoomies, camTick, setTime, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }};
+window.__g = {hitBoss, TW, CINE, STORY, playCine, cineAdvance, cineSkip, catchFly, granWake, bossNav, DOORS, get lastSnap() { return lastSnap; }, renderer, scene, S:() => S, C, D, R, B, R0, items:() => items, FURNS, COL, startRound, endRound, openHub, setMode, get mode() { return mode; }, hitFurn, knock, newChain, paw, zoomies, camTick, setTime, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }};
 }
