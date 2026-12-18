@@ -1,0 +1,226 @@
+// Personajes, objetos y muebles hechos de cubitos
+'use strict';
+const PAL = {
+  orange:0xf2a65a, stripe:0xd27a3c, cream:0xffe3bf, white:0xfff8ee, pink:0xff9aa8, nose:0xff6f8e, eye:0x221d30,
+  coral:0xff5a4e, sun:0xffc533, mint:0xa9d6cc, teal:0x0f3d3e, tealL:0x2f7f7a,
+  woodL:0xe0aa6e, wood:0xb97b48, woodD:0x7a4a2c, paint:0xf3ead8, grey:0x8d99a6, greyD:0x4b5361, dark:0x2a2a35,
+  glass:0xbfe8f0, steel:0xc5ccd6, gold:0xffcf3f, skin:0xf3c9a2, hair:0x4a2f27, jeans:0x3d5a80, leaf:0x5daa5a, leafD:0x3f8448, soil:0x6b4630
+};
+const V = VOX.Model;
+const S_CAT = .025, S_ITEM = .025, S_PERSON = .05, S_FURN = .0625;
+
+/* ---------- Michi ---------- */
+function makeMichi() {
+  const g = new THREE.Group();
+  const body = new V();
+  body.box(-4, 0, -8, 3, 7, 7, (x, y, z) => {
+    if (y <= 1) return PAL.cream;
+    if (z >= 6 && y <= 5 && x >= -2 && x <= 1) return PAL.white;
+    if (y >= 5 && (z + 20) % 4 === 0) return PAL.stripe;
+    if ((x === -4 || x === 3) && y >= 3 && (z + 21) % 4 === 0) return PAL.stripe;
+    return PAL.orange;
+  });
+  for (const [x, z] of [[-4, -8], [3, -8], [-4, 7], [3, 7]]) for (let y = 0; y <= 7; y++) if (y === 0 || y === 7) body.set(x, y, z, null);
+  for (let x = -4; x <= 3; x++) { body.set(x, 7, -8, null); body.set(x, 7, 7, null); body.set(x, 0, -8, null); }
+  for (let z = -8; z <= 7; z++) { body.set(-4, 7, z, null); body.set(3, 7, z, null); }
+  // collar con cascabel
+  for (let x = -4; x <= 3; x++) for (let y = 2; y <= 6; y++) if (body.has(x, y, 6) && (x === -4 || x === 3 || y === 6)) body.set(x, y, 6, PAL.coral);
+  for (let x = -3; x <= 2; x++) body.set(x, 6, 6, PAL.coral);
+  body.set(-1, 4, 8, PAL.gold | VOX.GLOW); body.set(0, 4, 8, PAL.gold); body.set(-1, 3, 8, PAL.gold); body.set(0, 3, 8, PAL.sun);
+  const bm = VOX.obj(body, S_CAT, [0, 0, 0]); bm.position.y = .1; g.add(bm);
+
+  const head = new V();
+  head.box(-5, 0, -4, 4, 8, 4, (x, y, z) => (y >= 7 && (x === -2 || x === 0 || x === 2) && z >= 1) ? PAL.stripe : PAL.orange);
+  for (const x of [-5, 4]) for (const y of [0, 8]) for (let z = -4; z <= 4; z++) head.set(x, y, z, null);
+  for (const x of [-5, 4]) for (const z of [-4, 4]) for (let y = 0; y <= 8; y++) head.set(x, y, z, null);
+  for (let x = -5; x <= 4; x++) { head.set(x, 8, 4, null); head.set(x, 8, -4, null); head.set(x, 0, 4, null); }
+  // orejas
+  const ear = (x0, dir) => { for (let i = 0; i < 3; i++) for (let k = 0; k < 3 - i; k++) { const x = x0 + dir * k; head.set(x, 9 + i, 0, PAL.orange); head.set(x, 9 + i, -1, PAL.orange); head.set(x, 9 + i, 1, i < 2 && k > 0 && k < 2 - i + 1 ? PAL.pink : PAL.orange); } };
+  ear(-4, 1); ear(3, -1);
+  // cara
+  for (let x = -3; x <= 2; x++) for (let y = 0; y <= 2; y++) head.set(x, y, 4, PAL.white);
+  for (const [x0] of [[-4], [1]]) { for (let y = 3; y <= 5; y++) { head.set(x0, y, 4, PAL.eye); head.set(x0 + 1, y, 4, PAL.eye); } head.set(x0, 5, 4, 0xffffff | VOX.GLOW); }
+  head.set(-5 + 1, 2, 4, PAL.pink); head.set(3, 2, 4, PAL.pink);
+  head.box(-2, 1, 5, 1, 2, 5, PAL.white); head.set(-1, 2, 5, 0xd9536e); head.set(0, 2, 5, 0xd9536e); head.set(-1, 3, 4, 0xf0907e); head.set(0, 3, 4, 0xf0907e); head.set(-1, 0, 5, PAL.white); head.set(0, 0, 5, PAL.white);
+  head.set(-2, 1, 5, 0xf3e6da); head.set(1, 1, 5, 0xf3e6da); head.set(-1, 1, 5, 0x5a3a3a); head.set(0, 1, 5, 0x5a3a3a); head.set(-1, 0, 5, PAL.white); head.set(0, 0, 5, PAL.white);
+  const hp = new THREE.Group(); hp.position.set(0, .26, .17); g.add(hp);
+  const hm = VOX.obj(head, S_CAT, [0, 3, -2]); hp.add(hm);
+  // patas
+  const legs = [];
+  for (const [x, z] of [[-3, 5], [1, 5], [-3, -6], [1, -6]]) {
+    const lm = new V(); lm.box(0, -5, 0, 1, -1, 2, (xx, y) => y === -5 ? PAL.white : (y <= -4 ? PAL.cream : PAL.orange));
+    const pv = new THREE.Group(); pv.position.set(x * S_CAT, .125, z * S_CAT); pv.add(VOX.obj(lm, S_CAT, [0, 0, 1])); g.add(pv); legs.push(pv);
+  }
+  // cola en tres partes
+  const tail = []; let parent = g;
+  for (let i = 0; i < 4; i++) {
+    const tm = new V(); tm.box(-1, -1, -4, 0, 0, 0, (x, y, z) => i === 3 && z <= -2 ? PAL.stripe : (z === -2 ? PAL.stripe : PAL.orange));
+    const pv = new THREE.Group(); if (i === 0) pv.position.set(0, .26, -.2); else pv.position.set(0, 0, -.1);
+    pv.add(VOX.obj(tm, S_CAT, [-.5 + .5, -.5 + .5, 0])); parent.add(pv); parent = pv; tail.push(pv);
+  }
+  g.userData = {body:bm, head:hp, legs, tail};
+  return g;
+}
+
+/* ---------- Dani ---------- */
+function makeDani() {
+  const g = new THREE.Group(), s = S_PERSON;
+  const legs = [], arms = [];
+  for (const x of [-3, 1]) {
+    const m = new V(); m.box(0, -15, -1, 1, -1, 1, (xx, y, z) => y <= -14 ? (z === 1 ? PAL.white : PAL.coral) : PAL.jeans);
+    m.set(0, -15, 2, PAL.white); m.set(1, -15, 2, PAL.white);
+    const pv = new THREE.Group(); pv.position.set(x * s + s, .76, 0); pv.add(VOX.obj(m, s, [1, 0, .5])); g.add(pv); legs.push(pv);
+  }
+  const t = new V(); t.box(-4, 0, -2, 3, 10, 1, (x, y, z) => (z === 1 && y <= 3 && x >= -2 && x <= 1) ? 0x268c84 : (y <= 0 ? 0x23706a : PAL.tealL));
+  t.set(-1, 8, 2, PAL.white); t.set(-1, 7, 2, PAL.white); t.set(0, 8, 2, PAL.white); t.set(0, 6, 2, PAL.white);
+  t.box(-3, 10, -3, 2, 11, -2, PAL.tealL); // capucha
+  const tm = VOX.obj(t, s, [0, 0, 0]); tm.position.y = .76; g.add(tm);
+  for (const x of [-6, 4]) {
+    const m = new V(); m.box(0, -10, -1, 1, 0, 0, (xx, y) => y <= -9 ? PAL.skin : (y === -8 ? 0x23706a : PAL.tealL));
+    const pv = new THREE.Group(); pv.position.set(x * s + s, 1.29, 0); pv.add(VOX.obj(m, s, [1, 0, .5])); g.add(pv); arms.push(pv);
+  }
+  const h = new V();
+  h.box(-4, 0, -4, 4, 8, 4, PAL.skin);
+  h.box(-5, 5, -5, 5, 9, 4, PAL.hair); h.box(-5, 1, -5, 5, 5, -2, PAL.hair); h.box(-4, 9, -4, 4, 9, 3, PAL.hair);
+  for (let x = -4; x <= 4; x++) for (let y = 5; y <= 9; y++) for (let z = -1; z <= 4; z++) if (z === 4 && y <= 6 && x > -3 && x < 3) h.set(x, y, z, null);
+  h.box(-3, 5, 4, 3, 6, 4, PAL.skin); h.set(-4, 6, 5, PAL.hair); h.set(-3, 7, 5, PAL.hair); h.set(4, 6, 5, PAL.hair); h.box(-2, 7, 5, 2, 7, 5, PAL.hair);
+  for (const x of [-3, 1]) { h.box(x, 3, 5, x + 1, 4, 5, PAL.eye); h.set(x, 4, 5, 0xffffff | VOX.GLOW); }
+  h.set(-4, 2, 5, 0xf4a3a3); h.set(3, 2, 5, 0xf4a3a3); h.box(-1, 1, 5, 0, 1, 5, 0x9b4b4b);
+  h.box(-5, 8, -2, -5, 9, 2, PAL.hair); h.box(5, 8, -2, 5, 9, 2, PAL.hair);
+  h.box(-1, 10, -2, 1, 10, 1, PAL.hair); h.set(0, 11, 0, PAL.hair);
+  const hp = new THREE.Group(); hp.position.set(0, 1.31, 0); g.add(hp); hp.add(VOX.obj(h, s, [0, 0, 0]));
+  g.userData = {legs, arms, head:hp};
+  return g;
+}
+
+/* ---------- Roomba y Aspiradora 3000 ---------- */
+function makeRoomba() {
+  const m = new V();
+  m.cyl(0, 0, 7.5, 0, 1, PAL.greyD); m.cyl(0, 0, 7.5, 2, 2, 0x6b7584); m.cyl(0, 0, 4.5, 3, 3, 0x7d8898);
+  m.set(-2, 3, 5, 0x7cf29a | VOX.GLOW); m.set(2, 3, 5, 0x7cf29a | VOX.GLOW); m.box(-6, 1, 6, 6, 1, 7, PAL.dark);
+  const o = VOX.obj(m, .04, [0, 0, 0]); const g = new THREE.Group(); g.add(o); return g;
+}
+function makeBoss() {
+  const m = new V();
+  m.box(-6, 0, -5, 6, 3, 6, PAL.dark); m.box(-7, 0, 4, 7, 1, 7, PAL.coral);
+  m.box(-4, 4, -4, 4, 14, 2, 0x2b2d42); m.box(-4, 9, 3, 4, 11, 3, PAL.sun);
+  m.box(-3, 12, 3, -2, 13, 3, 0xff2d2d | VOX.GLOW); m.box(2, 12, 3, 3, 13, 3, 0xff2d2d | VOX.GLOW);
+  m.box(-1, 15, -2, 0, 26, -1, PAL.steel); m.box(-3, 26, -2, 2, 27, -1, PAL.dark);
+  m.box(-5, 4, -5, 5, 5, -5, PAL.coral);
+  for (const x of [-6, 6]) m.cyl(x, -3, 2.2, 0, 0, PAL.dark);
+  const g = new THREE.Group(); g.add(VOX.obj(m, .06, [0, 0, 0])); return g;
+}
+
+/* ---------- objetos ---------- */
+// cada objeto: valor, frágil, tamaño (m), nivel de catálogo, constructor en voxeles de 2.5 cm
+const ITEMS = {
+  vaso:{v:15, fr:1, t:0, b:m => { m.cyl(0, 0, 1.6, 0, 4, 0xcdeef5, 1); m.cyl(0, 0, 1.6, 0, 0, 0xbfe8f0); m.cyl(0, 0, .8, 1, 2, 0xff9e5e); }},
+  taza:{v:20, fr:1, t:0, b:m => { m.cyl(0, 0, 2, 0, 3, (x, y) => y === 2 ? PAL.coral : PAL.white); m.box(2, 1, 0, 3, 2, 0, PAL.white); m.set(3, 1, 0, null); m.cyl(0, 0, 1, 3, 3, 0x5a3a28); }},
+  plato:{v:12, fr:1, t:0, stack:1, b:m => { m.cyl(0, 0, 3.4, 0, 0, (x, y, z) => Math.hypot(x, z) > 2.6 ? 0x7cc0d8 : PAL.white); }},
+  botella:{v:25, fr:1, t:0, b:m => { m.cyl(0, 0, 1.5, 0, 5, 0x67b36a); m.box(-1, 2, 1, 0, 3, 1, PAL.cream); m.box(-1, 6, -1, 0, 8, 0, 0x67b36a); m.box(-1, 9, -1, 0, 9, 0, PAL.coral); }},
+  maceta:{v:30, fr:1, t:0, b:m => { m.cyl(0, 0, 2.5, 0, 3, (x, y) => y === 3 ? 0xd9703f : 0xc0603a); m.cyl(0, 0, 2, 3, 3, PAL.soil); m.ball(0, 6, 0, 2.6, 2.6, 2.6, (x, y, z) => VOX.hash(x, y, z) > .6 ? PAL.leafD : PAL.leaf); m.set(1, 8, 1, 0xff8fb0); m.set(-1, 7, 2, 0xff8fb0); }},
+  libro:{v:6, fr:0, t:0, b:m => { const c = [PAL.coral, PAL.tealL, PAL.sun, 0x7b6fd6][Math.floor(Math.random() * 4)]; m.box(-1, 0, -2, 0, 5, 2, c); m.box(-1, 1, 2, 0, 4, 2, PAL.cream); }},
+  cojin:{v:4, fr:0, t:0, b:m => { m.box(-4, 0, -1, 4, 6, 1, PAL.sun); m.box(-3, 1, 2, 3, 5, 2, PAL.sun); m.box(-1, 2, 2, 1, 4, 2, PAL.coral); }},
+  control:{v:10, fr:1, t:0, b:m => { m.box(-1, 0, -3, 0, 0, 3, PAL.dark); m.set(-1, 1, 2, PAL.coral); m.set(0, 1, 0, 0x888888); m.set(-1, 1, -1, 0x888888); }},
+  fruta:{v:8, fr:0, t:0, b:m => { m.cyl(0, 0, 3, 0, 1, PAL.woodL); m.ball(-1, 3, 0, 1.5, 1.5, 1.5, 0xe8453c); m.ball(1.5, 3, 1, 1.4, 1.4, 1.4, 0xffd23a); m.ball(.5, 3, -1.5, 1.3, 1.3, 1.3, 0x8ccf4c); }},
+  papel:{v:3, fr:0, t:0, b:m => { m.cyl(0, 0, 2, 0, 4, PAL.white); m.cyl(0, 0, .6, 0, 4, 0xd7c6a8); }},
+  patito:{v:5, fr:0, t:0, b:m => { m.box(-2, 0, -2, 1, 2, 2, PAL.sun); m.box(-1, 3, 0, 0, 4, 2, PAL.sun); m.set(-1, 3, 3, 0xff8a3c); m.set(0, 3, 3, 0xff8a3c); m.set(-1, 4, 2, PAL.eye); }},
+  lampara:{v:55, fr:1, t:0, b:m => { m.cyl(0, 0, 2, 0, 0, PAL.woodD); m.box(0, 1, 0, 0, 6, 0, PAL.woodD); m.cyl(0, 0, 3, 7, 10, 0xfff1c9 | VOX.GLOW); m.cyl(0, 0, 3.4, 10, 10, 0xffe3a0); }},
+  florero:{v:40, fr:1, t:0, b:m => { m.cyl(0, 0, 2, 0, 4, 0x6aa9d8); m.cyl(0, 0, 1.2, 5, 6, 0x6aa9d8); for (const [x, z, c] of [[0, 0, PAL.coral], [1, 1, PAL.sun], [-1, 0, 0xff8fb0]]) { m.box(x, 7, z, x, 9, z, PAL.leafD); m.set(x, 10, z, c); } }},
+  reloj:{v:35, fr:1, t:0, b:m => { m.box(-3, 0, -1, 2, 5, 1, PAL.coral); m.box(-2, 1, 2, 1, 4, 2, PAL.white); m.set(-1, 3, 2, PAL.dark); m.set(0, 2, 2, PAL.dark); m.box(-3, 6, 0, -2, 6, 0, PAL.sun); m.box(1, 6, 0, 2, 6, 0, PAL.sun); }},
+  velas:{v:12, fr:1, t:0, b:m => { m.box(-1, 0, -1, 0, 4, 0, PAL.cream); m.set(-1, 5, -1, 0xffb53a | VOX.GLOW); }},
+  galletero:{v:60, fr:1, t:0, b:m => { m.cyl(0, 0, 2.5, 0, 5, 0xf3e4c8); m.cyl(0, 0, 2.6, 6, 6, PAL.coral); m.box(0, 7, 0, 0, 7, 0, PAL.coral); m.box(-1, 2, 3, 0, 3, 3, 0xb5763d); }},
+  // nivel 1 del catálogo
+  copa:{v:50, fr:1, t:1, b:m => { m.cyl(0, 0, 1.5, 0, 0, 0xd6f0f5); m.box(0, 1, 0, 0, 3, 0, 0xd6f0f5); m.cyl(0, 0, 1.6, 4, 6, 0xcdeef5, 1); m.cyl(0, 0, 1, 4, 4, 0x9b2142); }},
+  vino:{v:70, fr:1, t:1, b:m => { m.cyl(0, 0, 1.6, 0, 6, 0x3b1d2c); m.box(-1, 2, 1, 0, 4, 2, PAL.cream); m.box(-1, 7, -1, 0, 10, 0, 0x3b1d2c); m.box(-1, 10, -1, 0, 10, 0, PAL.gold); }},
+  jarron:{v:110, fr:1, t:1, b:m => { m.cyl(0, 0, 2, 0, 1, 0x2f6fb0); m.cyl(0, 0, 3, 2, 6, (x, y) => y === 4 ? PAL.white : 0x2f6fb0); m.cyl(0, 0, 2, 7, 8, 0x2f6fb0); m.cyl(0, 0, 2.5, 9, 9, 0x2f6fb0); }},
+  laptop:{v:180, fr:1, t:1, b:m => { m.box(-5, 0, -3, 4, 0, 3, PAL.steel); m.box(-5, 1, -4, 4, 6, -4, PAL.steel); m.box(-4, 2, -3, 3, 5, -3, 0x7fd3ff | VOX.GLOW); }},
+  bocina:{v:85, fr:1, t:1, b:m => { m.box(-2, 0, -2, 1, 7, 1, PAL.dark); m.cyl(-.5, 2, 1.2, 2, 2, 0x555566); m.box(-1, 5, 2, 0, 6, 2, 0x555566); m.set(-1, 7, 2, PAL.coral | VOX.GLOW); }},
+  pecera:{v:140, fr:1, t:1, b:m => { m.box(-4, 0, -3, 3, 0, 2, PAL.dark); m.box(-4, 1, -3, 3, 6, 2, (x, y, z) => (x === -4 || x === 3 || z === -3 || z === 2) ? 0x9fdcef : 0x5fb7e0); m.set(-1, 3, 2, 0xff8a3c); m.set(0, 3, 2, 0xff8a3c); m.set(1, 5, 2, PAL.sun); m.box(-3, 1, -1, -3, 3, -1, PAL.leaf); }},
+  perfume:{v:65, fr:1, t:1, b:m => { m.box(-1, 0, -1, 1, 3, 1, 0xf7b7d2); m.set(0, 4, 0, PAL.gold); m.set(0, 5, 0, PAL.gold); }},
+  // nivel 2
+  trofeo:{v:150, fr:1, t:2, b:m => { m.box(-2, 0, -2, 1, 1, 1, PAL.woodD); m.box(-1, 2, -1, 0, 3, 0, PAL.gold); m.cyl(-.5, -.5, 2.2, 4, 7, PAL.gold); m.box(-4, 6, -1, -3, 7, 0, PAL.gold); m.box(2, 6, -1, 3, 7, 0, PAL.gold); }, shiny:1},
+  consola:{v:230, fr:1, t:2, b:m => { m.box(-5, 0, -3, 4, 2, 3, 0xf0f0f0); m.box(-5, 3, -3, 4, 3, 3, PAL.dark); m.set(3, 1, 4, 0x46e0ff | VOX.GLOW); }},
+  globo:{v:120, fr:1, t:2, b:m => { m.cyl(0, 0, 2, 0, 0, PAL.woodD); m.box(0, 1, 0, 0, 2, 0, PAL.woodD); m.ball(0, 6, 0, 3.5, 3.5, 3.5, (x, y, z) => VOX.hash(x >> 1, y >> 1, z >> 1) > .55 ? 0x6fbf5a : 0x4f9ad8); }},
+  vajilla:{v:95, fr:1, t:2, stack:1, b:m => { m.cyl(0, 0, 3.4, 0, 0, (x, y, z) => Math.hypot(x, z) > 2.6 ? PAL.gold : PAL.white); }},
+  // nivel 3
+  escultura:{v:420, fr:1, t:3, b:m => { m.box(-3, 0, -3, 2, 1, 2, PAL.dark); m.ball(-.5, 6, -.5, 2.5, 4.5, 2.5, 0xe9e4dc); m.ball(-.5, 11, -.5, 1.6, 1.6, 1.6, 0xe9e4dc); }},
+  antiguo:{v:380, fr:1, t:3, b:m => { m.box(-3, 0, -2, 2, 9, 1, 0x6b3a22); m.box(-2, 6, 2, 1, 8, 2, PAL.cream); m.set(-1, 7, 3, PAL.dark); m.box(-1, 1, 2, 0, 4, 2, PAL.gold); }},
+  cristal:{v:520, fr:1, t:3, b:m => { m.cyl(0, 0, 2, 0, 0, PAL.gold); m.box(0, 1, 0, 0, 3, 0, PAL.gold); m.cyl(0, 0, 3, 4, 4, PAL.gold); for (const [x, z] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) { m.set(x, 5, z, 0xfff6d0 | VOX.GLOW); m.set(x, 3, z, 0xd6f0f5); } m.set(0, 6, 0, 0xfff6d0 | VOX.GLOW); }},
+  // nivel 4
+  estatua:{v:2500, fr:1, t:4, shiny:1, b:m => { m.box(-4, 0, -4, 3, 1, 3, PAL.dark); m.box(-2, 2, -3, 1, 6, 2, PAL.gold); m.box(-3, 7, -1, 2, 11, 3, PAL.gold); m.box(-3, 12, 0, -2, 13, 1, PAL.gold); m.box(1, 12, 0, 2, 13, 1, PAL.gold); m.box(-1, 2, -5, 0, 3, -4, PAL.gold); m.set(-2, 9, 4, PAL.dark); m.set(1, 9, 4, PAL.dark); }},
+  // especiales
+  abuela:{v:500, fr:1, t:9, b:m => { m.cyl(0, 0, 2, 0, 1, 0xf3e4c8); m.cyl(0, 0, 3.5, 2, 8, (x, y, z) => (y === 4 || y === 6) ? 0x2f6fb0 : ((x + z + y) % 3 === 0 ? 0xc54b6c : 0xf3e4c8)); m.cyl(0, 0, 2, 9, 10, 0xf3e4c8); m.cyl(0, 0, 2.6, 11, 11, 0x2f6fb0); }},
+  tele:{v:260, fr:1, t:9, b:m => { m.box(-14, 0, -2, 13, 0, 1, PAL.dark); m.box(-1, 1, -1, 0, 2, 0, PAL.dark); m.box(-16, 3, -1, 15, 19, 0, 0x1c1c24); m.box(-15, 4, 1, 14, 18, 1, 0x3a6fa8 | VOX.GLOW); m.box(-15, 4, 1, -8, 9, 1, 0x7fd36b | VOX.GLOW); m.box(4, 12, 1, 9, 15, 1, 0xffe082 | VOX.GLOW); }}
+};
+const geoCache = {};
+function itemMesh(type) {
+  const d = ITEMS[type];
+  if (!geoCache[type] || type === 'libro') {
+    const m = new V(); d.b(m); const [a, b] = m.bounds();
+    geoCache[type] = {g:VOX.mesh(m, S_ITEM, [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2]), size:[(b[0] - a[0]) * S_ITEM, (b[1] - a[1]) * S_ITEM, (b[2] - a[2]) * S_ITEM], colors:m.colors()};
+  }
+  const c = geoCache[type];
+  const mesh = new THREE.Mesh(c.g, [d.shiny ? VOX.SHINY : VOX.MAT, VOX.GLOWMAT]); mesh.castShadow = true; mesh.receiveShadow = true;
+  return {mesh, size:c.size, colors:c.colors};
+}
+
+/* ---------- muebles ---------- */
+// partes en metros: [x0,y0,z0,x1,y1,z1,color,sólido]; el frente del mueble mira hacia +z
+function furn(parts, extra) {
+  const s = S_FURN, m = new V(), col = [];
+  let W = 0, D = 0, H = 0;
+  for (const p of parts) {
+    const [x0, y0, z0, x1, y1, z1, c, solid] = p;
+    m.box(Math.round(x0 / s), Math.round(y0 / s), Math.round(z0 / s), Math.round(x1 / s) - 1, Math.round(y1 / s) - 1, Math.round(z1 / s) - 1, c);
+    if (solid) col.push([x0, y0, z0, x1, y1, z1, solid === 2]);
+    W = Math.max(W, x1); D = Math.max(D, z1); H = Math.max(H, y1);
+  }
+  if (extra) extra(m, s);
+  return Object.assign({m, col, w:W, d:D, h:H, spots:[]}, {});
+}
+const wobble = (a, b) => (x, y, z) => VOX.hash(x, y >> 2, z) > .5 ? a : b;
+const plank = (a, b) => (x, y, z) => (Math.floor(x / 3) + (z % 7 === 0 ? 1 : 0)) % 2 ? a : b;
+const FURN = {
+  sofa:() => { const c = PAL.coral, cd = 0xe14b41; const f = furn([[.05, 0, .05, .2, .1, .2, PAL.woodD], [2.2, 0, .05, 2.35, .1, .2, PAL.woodD], [.05, 0, .7, .2, .1, .85, PAL.woodD], [2.2, 0, .7, 2.35, .1, .85, PAL.woodD], [0, .1, 0, 2.4, .38, .9, cd, 1], [.19, .38, .22, 1.2, .48, .88, c, 1], [1.2, .38, .22, 2.21, .48, .88, c], [0, .38, 0, 2.4, .88, .22, c, 1], [0, .38, 0, .19, .62, .9, cd, 1], [2.21, .38, 0, 2.4, .62, .9, cd, 1]]); f.spots = [[.5, .48, .4, 'cojin'], [1.9, .48, .4, 'cojin']]; return f; },
+  sillon:() => { const f = furn([[0, .1, 0, 1, .38, .9, 0x5e9e95, 1], [0, .38, 0, 1, .9, .22, 0x6fb3a9, 1], [0, .38, 0, .18, .62, .9, 0x5e9e95, 1], [.82, .38, 0, 1, .62, .9, 0x5e9e95, 1], [.18, .38, .22, .82, .46, .86, 0x7fc4b9, 1], [.05, 0, .05, .15, .1, .15, PAL.woodD], [.85, 0, .75, .95, .1, .85, PAL.woodD]]); return f; },
+  mesaCentro:() => { const f = furn([[0, .3, 0, 1.6, .4, .8, PAL.woodL, 1], [.05, 0, .05, .15, .3, .15, PAL.wood], [1.45, 0, .05, 1.55, .3, .15, PAL.wood], [.05, 0, .65, .15, .3, .75, PAL.wood], [1.45, 0, .65, 1.55, .3, .75, PAL.wood], [.1, .12, .1, 1.5, .16, .7, PAL.wood, 1]]); f.spots = [[.3, .4, .4], [.8, .4, .3, 'control'], [1.3, .4, .45]]; return f; },
+  mueble_tv:() => { const f = furn([[0, 0, 0, 2.2, .5, .5, PAL.paint, 1], [.1, .1, .51, 1.05, .4, .52, PAL.woodL], [1.15, .1, .51, 2.1, .4, .52, PAL.woodL]]); f.spots = [[1.1, .5, .25, 'tele'], [.2, .5, .3], [2, .5, .3, 'bocina']]; return f; },
+  estante:(n) => { const c = PAL.woodL, f = furn([[0, 0, 0, 1.3, .06, .4, c, 1], [0, 0, 0, .06, 1.9, .4, c, 1], [1.24, 0, 0, 1.3, 1.9, .4, c, 1], [0, 0, 0, 1.3, 1.9, .05, PAL.wood], [0, .46, 0, 1.3, .52, .4, c, 1], [0, .92, 0, 1.3, .98, .4, c, 1], [0, 1.38, 0, 1.3, 1.44, .4, c, 1], [0, 1.84, 0, 1.3, 1.9, .4, c, 1]]);
+    for (const y of [.06, .52, .98, 1.44]) for (const x of [.2, .4, .6]) f.spots.push([x, y, .22, 'libro']);
+    for (const y of [.52, .98, 1.44, 1.9]) f.spots.push([.95, y, .22]);
+    f.topple = {hp:3, v:220}; return f; },
+  lamparaPie:() => { const f = furn([[0, 0, 0, .4, .06, .4, PAL.dark, 1], [.17, .06, .17, .23, 1.45, .23, PAL.dark], [.02, 1.45, .02, .38, 1.75, .38, 0xfff1c9]], (m, s) => { m.box(1, Math.round(1.46 / s), 1, 4, Math.round(1.46 / s), 4, 0xfff6d8 | VOX.GLOW); });
+    f.col.push([.12, 0, .12, .28, 1.7, .28]); f.topple = {hp:1, v:90}; f.light = [.2, 1.5, .2]; return f; },
+  encimera:(w) => { const f = furn([[0, 0, 0, w, .82, .6, PAL.paint, 1], [0, .82, -.02, w, .9, .62, 0x6e7a86, 1], [0, 0, .58, w, .08, .62, PAL.greyD]], (m, s) => { for (let x = 0; x < w / s; x += 8) m.box(x, 2, Math.round(.6 / s), x, 11, Math.round(.6 / s), 0xd8cdb8); for (let x = 3; x < w / s; x += 8) m.set(x, 11, Math.round(.6 / s), PAL.steel); });
+    for (let x = .25; x < w - .1; x += .32) f.spots.push([x, .9, .3]); return f; },
+  estufa:() => { const f = furn([[0, 0, 0, .7, .82, .6, PAL.steel, 1], [0, .82, 0, .7, .9, .6, PAL.dark, 1], [.05, .15, .6, .65, .6, .62, 0x2d2d36]], (m, s) => { for (const [x, z] of [[2, 2], [7, 2], [2, 6], [7, 6]]) m.box(x, 14, z, x + 2, 14, z + 2, 0x555560); m.box(1, 3, 10, 9, 9, 10, 0xff8a3c | VOX.GLOW); });
+    f.spots = [[.2, .9, .2, 'taza'], [.5, .9, .4]]; return f; },
+  refri:() => { const f = furn([[0, 0, 0, .8, 1.85, .7, 0xf4f1ea, 1], [.66, .9, .7, .72, 1.5, .74, PAL.steel], [.66, .3, .7, .72, .7, .74, PAL.steel], [0, .8, .7, .8, .84, .72, 0xd8d3c8]], (m, s) => { m.set(3, 22, 12, PAL.coral); m.set(6, 25, 12, PAL.sun); m.set(4, 18, 12, PAL.tealL); });
+    f.spots = [[.4, 1.85, .35, 'galletero']]; return f; },
+  mesa:(w, d) => { const f = furn([[0, .7, 0, w, .78, d, PAL.wood, 1], [.05, 0, .05, .15, .7, .15, PAL.woodD], [w - .15, 0, .05, w - .05, .7, .15, PAL.woodD], [.05, 0, d - .15, .15, .7, d - .05, PAL.woodD], [w - .15, 0, d - .15, w - .05, .7, d - .05, PAL.woodD]]);
+    for (let x = .3; x < w - .1; x += .5) { f.spots.push([x, .78, .25]); f.spots.push([x, .78, d - .25]); } f.spots.push([w / 2, .78, d / 2, 'centro']); return f; },
+  silla:() => furn([[0, .42, 0, .45, .48, .45, PAL.woodL, 1], [0, .48, 0, .45, .95, .06, PAL.woodL], [.03, 0, .03, .09, .42, .09, PAL.wood], [.36, 0, .03, .42, .42, .09, PAL.wood], [.03, 0, .36, .09, .42, .42, PAL.wood], [.36, 0, .36, .42, .42, .42, PAL.wood]]),
+  cama:() => { const f = furn([[0, 0, 0, 1.7, .3, 2.1, PAL.woodD, 1], [0, 0, 0, 1.7, 1.05, .12, PAL.woodD, 1], [.05, .3, .1, 1.65, .5, 2.05, PAL.white, 1], [.05, .5, .8, 1.65, .56, 2.05, 0x7fb7d8, 1], [.15, .5, .15, .75, .62, .55, PAL.white], [.95, .5, .15, 1.55, .62, .55, PAL.white]], (m, s) => { m.paint((x, y, z, c) => (c === 0x7fb7d8 && (x + z) % 6 === 0) ? 0x9fcbe6 : undefined); });
+    f.spots = [[.5, .62, .35, 'cojin'], [1.25, .62, .35, 'cojin']]; return f; },
+  buro:() => { const f = furn([[0, 0, 0, .5, .55, .45, PAL.woodL, 1], [.05, .3, .45, .45, .32, .46, PAL.wood]]); f.spots = [[.25, .55, .22]]; return f; },
+  ropero:() => { const f = furn([[0, 0, 0, 1.6, 2, .6, 0xc98d55, 1], [0, 1.94, 0, 1.6, 2, .6, PAL.woodD], [.79, .1, .6, .81, 1.9, .62, PAL.woodD], [.7, .9, .6, .74, 1.2, .64, PAL.gold], [.86, .9, .6, .9, 1.2, .64, PAL.gold]]); f.spots = [[.8, 2, .3, 'abuela']]; return f; },
+  comoda:() => { const f = furn([[0, 0, 0, 1.2, .85, .5, 0xe6c79c, 1], [.1, .1, .5, 1.1, .3, .52, 0xd9b484], [.1, .35, .5, 1.1, .55, .52, 0xd9b484], [.1, .6, .5, 1.1, .8, .52, 0xd9b484]]); f.spots = [[.2, .85, .25, 'perfume'], [.55, .85, .25], [.95, .85, .25]]; return f; },
+  escritorio:() => { const f = furn([[0, .72, 0, 1.8, .78, .75, PAL.woodL, 1], [0, 0, 0, .5, .72, .75, PAL.paint, 1], [1.72, 0, .05, 1.78, .72, .7, PAL.greyD]]); f.spots = [[.9, .78, .35, 'laptop'], [.3, .78, .25], [1.5, .78, .3, 'taza'], [1.3, .78, .55]]; return f; },
+  archivero:() => { const f = furn([[0, 0, 0, .55, 1.1, .6, 0x8fa3b5, 1], [.1, .8, .6, .45, .82, .61, PAL.steel], [.1, .45, .6, .45, .47, .61, PAL.steel]]); f.spots = [[.27, 1.1, .3]]; return f; },
+  perchero:() => { const f = furn([[0, 0, 0, .4, .05, .4, PAL.woodD], [.17, .05, .17, .23, 1.75, .23, PAL.woodD], [.05, 1.55, .17, .35, 1.6, .23, PAL.woodD], [.03, 1.1, .1, .25, 1.55, .3, PAL.coral], [.22, 1.25, .12, .38, 1.55, .3, 0x7b6fd6]]); f.col.push([.12, 0, .12, .28, 1.7, .28]); f.topple = {hp:1, v:70}; return f; },
+  vitrina:() => { const f = furn([[0, 0, 0, 1.2, .1, .45, PAL.woodD, 1], [0, 0, 0, .07, 1.9, .45, PAL.woodD, 1], [1.13, 0, 0, 1.2, 1.9, .45, PAL.woodD, 1], [0, 0, 0, 1.2, 1.9, .05, PAL.wood], [0, .6, 0, 1.2, .65, .45, PAL.woodD, 1], [0, 1.15, 0, 1.2, 1.2, .45, PAL.woodD, 1], [0, 1.85, 0, 1.2, 1.95, .45, PAL.woodD, 1]]);
+    for (const y of [.1, .65, 1.2]) for (const x of [.25, .6, .95]) f.spots.push([x, y, .22, y < .5 ? 'plato' : 'fina']); f.topple = {hp:3, v:300}; return f; },
+  plantaAlta:() => { const f = furn([[.05, 0, .05, .45, .4, .45, 0xc0603a, 1]], (m, s) => { for (let i = 0; i < 22; i++) { const y = 7 + i, r = 4 - Math.abs(i - 12) / 4; m.ball(4, y, 4, Math.max(1, r), 1, Math.max(1, r), (x, yy, z) => VOX.hash(x, yy, z) > .5 ? PAL.leaf : PAL.leafD); } });
+    f.col.push([.1, 0, .1, .4, 1.6, .4]); f.topple = {hp:1, v:80}; return f; },
+  tina:() => furn([[0, 0, 0, 1.7, .55, .8, PAL.white, 1], [.1, .2, .1, 1.6, .56, .7, 0x8fd3e8]], (m, s) => { m.box(2, 9, 2, 25, 8, 10, null); for (let x = 2; x < 26; x++) for (let z = 2; z < 11; z++) { m.set(x, 3, z, 0x8fd3e8); for (let y = 4; y < 9; y++) m.set(x, y, z, null); } }),
+  lavabo:() => { const f = furn([[0, 0, 0, .9, .85, .5, PAL.paint, 1], [0, .85, 0, .9, .9, .5, PAL.white, 1], [.4, .9, .05, .5, 1.1, .12, PAL.steel]]); f.spots = [[.15, .9, .3, 'perfume'], [.75, .9, .3, 'vaso']]; return f; },
+  wc:() => furn([[.1, 0, .2, .5, .4, .7, PAL.white, 1], [0, .4, .15, .6, .46, .75, PAL.white, 1], [.05, .4, 0, .55, .85, .2, PAL.white, 1]]),
+  lavadora:() => { const f = furn([[0, 0, 0, .7, .85, .65, PAL.white, 1]], (m, s) => { m.cyl(5.5, 0, 3.6, 3, 9, 0x9fb0c0); }); f.m.paint((x, y, z, c) => undefined); f.spots = [[.2, .85, .3, 'patito'], [.5, .85, .3, 'papel']]; return f; },
+  repisa:(w) => { const f = furn([[0, 1.1, 0, w, 1.15, .25, PAL.woodL, 1]]); for (let x = .2; x < w; x += .3) f.spots.push([x, 1.15, .13]); return f; },
+  tapete:(w, d, c1, c2) => { const f = furn([[0, 0, 0, w, .02, d, c1]], (m, s) => { const W = Math.round(w / s), D = Math.round(d / s); for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) if (x < 2 || z < 2 || x >= W - 2 || z >= D - 2 || (x + z) % 9 === 0) m.set(x, 0, z, c2); }); f.flat = 1; return f; },
+  consolaEntrada:() => { const f = furn([[0, .75, 0, 1.1, .8, .35, PAL.woodD, 1], [.05, 0, .05, .1, .75, .3, PAL.woodD], [1, 0, .05, 1.05, .75, .3, PAL.woodD]]); f.spots = [[.25, .8, .17], [.8, .8, .17, 'florero']]; return f; },
+  arbol:() => { const f = furn([[.4, 0, .4, .6, 1, .6, PAL.woodD, 1]], (m, s) => { m.ball(8, 24, 8, 9, 8, 9, (x, y, z) => VOX.hash(x, y, z) > .55 ? 0x4f9a4f : 0x67b65f); }); return f; },
+  arbusto:() => furn([], (m) => { m.ball(5, 4, 5, 6, 4.5, 6, (x, y, z) => VOX.hash(x, y, z) > .8 ? 0xff8fb0 : (VOX.hash(x, y, z) > .4 ? 0x5aa857 : 0x4a9450)); }),
+  cerca:(w) => furn([], (m, s) => { const W = Math.round(w / s); for (let x = 0; x < W; x++) { const post = x % 6 === 0; for (let y = 0; y < (post ? 14 : 12); y++) if (post || y === 4 || y === 10) m.set(x, y, 0, x % 6 === 0 ? 0xfff8ee : 0xf3ead8); } })
+};
