@@ -66,7 +66,8 @@ function makeMichi() {
 // proporciones de persona: cabeza ~1/6 de la altura, voxeles de 3.5 cm
 const PERSONS = {
   dani:{top:PAL.tealL, top2:0x23706a, trim:0x268c84, legs:PAL.jeans, shoes:PAL.coral, hair:PAL.hair, skin:PAL.skin, style:'short'},
-  abuela:{top:0xb79ad6, top2:0x8e74b5, trim:0xd8c8ee, legs:0x6b5b95, shoes:0x5a3f28, hair:0xdedde6, skin:0xf0c7a8, style:'bun', glasses:1, skirt:1}
+  abuela:{top:0xb79ad6, top2:0x8e74b5, trim:0xd8c8ee, legs:0x6b5b95, shoes:0x5a3f28, hair:0xdedde6, skin:0xf0c7a8, style:'bun', glasses:1, skirt:1},
+  rosa:{top:0xf07aa0, top2:0xd85f88, trim:0xfff4e6, legs:0xf07aa0, shoes:0x8a5a3c, hair:0x9b8a86, skin:0xe9b996, style:'curlers', skirt:1, floral:1, apron:1, glasses:1}
 };
 function makePerson(kind) {
   const o = PERSONS[kind || 'dani'], s = .035, g = new THREE.Group();
@@ -89,6 +90,8 @@ function makePerson(kind) {
   if (o.skirt) { t.box(-7, -1, -4, 6, 1, 3, o.legs); t.box(-7, -4, -4, 6, -2, 3, (x, y) => y === -4 ? VOX.mix(o.legs, 0x000000, .2) : o.legs); }
   for (const x of [-6, 5]) for (const z of [-3, 2]) t.set(x, 15, z, null);
   for (let z = -3; z <= 2; z++) { t.set(-6, 15, z, null); t.set(5, 15, z, null); }
+  if (o.floral) t.paint((x, y, z, c) => (c === o.top || c === o.legs) && VOX.hash(x, y, z) > .8 ? (VOX.hash(z, x, y) > .5 ? 0xfff3a0 : 0xffffff) : undefined);
+  if (o.apron) { t.box(-4, -3, 3, 3, 9, 3, (x, y) => y === 9 || x === -4 || x === 3 ? 0xf6d7e0 : o.trim); t.box(-6, 9, 2, 5, 9, 2, 0xf6d7e0); t.box(-2, 1, 4, 1, 3, 4, 0xf6d7e0); }
   if (kind === 'abuela') { for (let y = 3; y <= 14; y++) t.set(-1, y, 2, o.trim); for (const y of [6, 9, 12]) t.set(-1, y, 3, 0xffffff); }
   else {
     t.set(-2, 13, 3, 0xffffff); t.set(-2, 12, 3, 0xffffff); t.set(1, 13, 3, 0xffffff); t.set(1, 11, 3, 0xffffff);
@@ -111,6 +114,12 @@ function makePerson(kind) {
   h.box(-5, 3, -4, -5, 5, 1, o.hair); h.box(4, 3, -4, 4, 5, 1, o.hair);
   for (let x = -5; x <= 4; x++) for (let z = -3; z <= 4; z++) if (z === 4) { h.set(x, 6, z, (x >= -1 && x <= 0) ? null : o.hair); }
   if (o.style === 'short') { h.set(-5, 5, 2, o.hair); h.set(4, 5, 2, o.hair); h.box(-3, 9, -2, 1, 9, 2, o.hair); h.set(0, 10, 0, o.hair); h.set(-4, 5, 4, o.hair); h.set(3, 5, 4, o.hair); }
+  else if (o.style === 'curlers') {
+    h.box(-4, 9, -4, 3, 9, 3, o.hair);
+    const cc = [0xff8fb0, 0x7fc4e8, 0xffd25a];
+    for (let i = 0, x = -4; x <= 2; x += 2) for (let z = -4; z <= 2; z += 2, i++) { const c = cc[i % 3]; h.box(x, 10, z, x + 1, 10, z + 1, c); }
+    h.box(-3, 10, 4, 2, 10, 4, cc[0]);
+  }
   else { h.box(-2, 9, -4, 1, 11, -1, o.hair); h.box(-1, 12, -3, 0, 12, -2, o.hair); h.set(-3, 10, -3, 0xb79ad6); }
   // cara
   for (const x of [-3, 1]) { h.box(x, 2, 3, x + 1, 3, 3, PAL.eye); h.set(x, 3, 3, 0xffffff | VOX.GLOW); }
@@ -124,6 +133,64 @@ function makePerson(kind) {
   return g;
 }
 const makeDani = () => makePerson('dani');
+
+/* ---------- Toby, el perro de Doña Rosa ---------- */
+function makeDog() {
+  const s = .03, g = new THREE.Group(), BR = 0xc98a4b, BRD = 0x9c6534, WH = 0xfff3e2;
+  const body = new V();
+  body.box(-4, 0, -9, 3, 7, 8, (x, y, z) => (y <= 2 || (z >= 6 && x >= -2 && x <= 1)) ? WH : (y >= 6 && z > -6 && z < 3 && x > -4 && x < 3 ? BRD : BR));
+  for (const x of [-4, 3]) for (const y of [0, 7]) for (let z = -9; z <= 8; z++) body.set(x, y, z, null);
+  // collar con placa
+  for (let x = -4; x <= 3; x++) for (let y = 1; y <= 7; y++) if (body.has(x, y, 7)) body.set(x, y, 7, x === -4 || x === 3 || y === 7 ? 0x3d7bd9 : body.get(x, y, 7));
+  for (let x = -3; x <= 2; x++) body.set(x, 7, 7, 0x3d7bd9);
+  body.set(-1, 3, 9, PAL.gold); body.set(0, 3, 9, PAL.gold); body.set(-1, 2, 9, PAL.gold);
+  const bm = VOX.obj(body, s, [0, 0, 0]); bm.position.y = .2; g.add(bm);
+  const head = new V();
+  head.box(-4, 0, -3, 3, 7, 4, (x, y, z) => (z >= 3 && x >= -1 && x <= 0) || y <= 1 ? WH : BR);
+  head.box(-2, 0, 5, 1, 3, 8, (x, y, z) => z === 8 && y >= 2 ? 0x2a1d1d : WH);
+  head.box(-1, 4, 5, 0, 4, 6, WH);
+  for (const x0 of [-3, 1]) { head.set(x0, 5, 5, PAL.eye); head.set(x0 + 1, 5, 5, PAL.eye); head.set(x0, 6, 5, 0xffffff | VOX.GLOW); head.set(x0 + 1, 6, 5, BRD); }
+  head.box(-1, -1, 6, 0, -1, 7, 0xff8a9a);
+  const hp = new THREE.Group(); hp.position.set(0, .41, .27); g.add(hp); hp.add(VOX.obj(head, s, [0, 2, 0]));
+  const ears = [];
+  for (const sx of [-1, 1]) { const em = new V(); em.box(0, -6, 0, 1, 0, 3, BRD); const pv = new THREE.Group(); pv.position.set(sx * .135, .16, .02); pv.add(VOX.obj(em, s, [.5, 0, 1.5])); hp.add(pv); ears.push(pv); }
+  const legs = [];
+  for (const [x, z] of [[-3, 5], [1, 5], [-3, -8], [1, -8]]) {
+    const lm = new V(); lm.box(0, -7, 0, 1, 0, 2, (xx, y) => y <= -6 ? WH : BR);
+    const pv = new THREE.Group(); pv.position.set((x + 1) * s, .23, z * s); pv.add(VOX.obj(lm, s, [1, 0, 1])); g.add(pv); legs.push(pv);
+  }
+  const tm = new V(); tm.box(0, 0, -6, 1, 1, 0, (x, y, z) => z <= -5 ? WH : BR);
+  const tail = new THREE.Group(); tail.position.set(0, .38, -.27); tail.add(VOX.obj(tm, s, [1, .5, 0])); g.add(tail);
+  // huesito en la boca (se ve cuando es amigo y juega)
+  g.userData = {body:bm, head:hp, legs, tail, ears};
+  return g;
+}
+
+/* ---------- Dron Vigía ---------- */
+function makeDrone() {
+  const s = .04, g = new THREE.Group(), m = new V();
+  m.cyl(0, 0, 6, 0, 3, (x, y, z) => y === 3 ? 0x3a3f52 : (y === 0 ? PAL.dark : 0x2b2d42));
+  m.cyl(0, 0, 4, 4, 5, 0x3a3f52);
+  // franja coral de "seguridad"
+  m.cyl(0, 0, 6.2, 1, 1, PAL.coral);
+  // ojo
+  m.box(-2, 1, 5, 1, 3, 6, PAL.dark); m.box(-1, 1, 7, 0, 2, 7, 0x46e0ff | VOX.GLOW); m.set(-1, 3, 6, 0x46e0ff | VOX.GLOW); m.set(0, 3, 6, 0x46e0ff | VOX.GLOW);
+  // sirena
+  m.box(-1, 6, -1, 0, 7, 0, 0xff2d2d | VOX.GLOW);
+  // brazos
+  for (const [ax, az] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) for (let i = 4; i <= 10; i++) { m.set(Math.round(ax * i * .72), 2, Math.round(az * i * .72), PAL.greyD); m.set(Math.round(ax * i * .72) + (ax > 0 ? -1 : 1) * 0, 3, Math.round(az * i * .72), i === 10 ? PAL.steel : PAL.greyD); }
+  // garra con globo de agua
+  m.box(-1, -3, -1, 0, -1, 0, PAL.steel); m.box(-2, -4, -2, 1, -4, 1, PAL.steel);
+  const body = VOX.obj(m, s, [0, 0, 0]); g.add(body);
+  const rotors = [];
+  const rm = new V(); for (let i = -6; i <= 6; i++) { rm.set(i, 0, 0, 0xd8e0ea); rm.set(0, 0, i, 0xd8e0ea); }
+  const rg = VOX.mesh(rm, s, [0, 0, 0]);
+  for (const [ax, az] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const r = new THREE.Mesh(rg, [VOX.MAT, VOX.GLOWMAT]); r.position.set(ax * 7.2 * s, 4.2 * s, az * 7.2 * s); g.add(r); rotors.push(r); }
+  const wb = new V(); wb.ball(0, 0, 0, 2.4, 2.6, 2.4, (x, y, z) => x === -1 && y === 1 && z === 2 ? 0xffffff : 0x5fb7f0); wb.set(0, 3, 0, 0x3d7bd9);
+  const balloon = VOX.obj(wb, s, [0, 0, 0]); balloon.position.y = -7 * s; g.add(balloon);
+  g.userData = {rotors, balloon, body};
+  return g;
+}
 
 /* ---------- Roomba y Aspiradora 3000 ---------- */
 function makeRoomba() {
@@ -183,6 +250,13 @@ const ITEMS = {
   cristal:{v:520, fr:1, t:3, b:m => { m.cyl(0, 0, 2, 0, 0, PAL.gold); m.box(0, 1, 0, 0, 3, 0, PAL.gold); m.cyl(0, 0, 3, 4, 4, PAL.gold); for (const [x, z] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) { m.set(x, 5, z, 0xfff6d0 | VOX.GLOW); m.set(x, 3, z, 0xd6f0f5); } m.set(0, 6, 0, 0xfff6d0 | VOX.GLOW); }},
   // nivel 4
   estatua:{v:2500, fr:1, t:4, shiny:1, b:m => { m.box(-4, 0, -4, 3, 1, 3, PAL.dark); m.box(-2, 2, -3, 1, 6, 2, PAL.gold); m.box(-3, 7, -1, 2, 11, 3, PAL.gold); m.box(-3, 12, 0, -2, 13, 1, PAL.gold); m.box(1, 12, 0, 2, 13, 1, PAL.gold); m.box(-1, 2, -5, 0, 3, -4, PAL.gold); m.set(-2, 9, 4, PAL.dark); m.set(1, 9, 4, PAL.dark); }},
+  // capítulo 2: la casa de Doña Rosa
+  enano:{v:70, fr:1, t:8, b:m => { m.box(-2, 0, -2, 1, 1, 1, 0x4a7fd0); m.box(-2, 2, -2, 1, 5, 1, (x, y) => y === 3 ? 0x5a3f28 : 0x4a7fd0); m.box(-2, 6, -1, 1, 8, 1, 0xf3c9a2); m.box(-2, 5, 2, 1, 7, 2, 0xffffff); m.set(-1, 4, 2, 0xffffff); m.set(0, 4, 2, 0xffffff); m.set(-1, 7, 2, 0xf09a8a); m.set(0, 7, 2, 0xf09a8a); m.set(-2, 8, 2, PAL.eye); m.set(1, 8, 2, PAL.eye); m.box(-2, 9, -2, 1, 10, 1, 0xe8453c); m.box(-1, 11, -1, 0, 12, 0, 0xe8453c); m.set(0, 13, 0, 0xe8453c); }},
+  tetera:{v:80, fr:1, t:8, b:m => { m.cyl(0, 0, 3, 0, 4, (x, y, z) => VOX.hash(x, y, z) > .78 ? 0xff8fb0 : 0xfdf6ee); m.cyl(0, 0, 2, 5, 5, 0xfdf6ee); m.set(0, 6, 0, PAL.gold); m.box(3, 2, 0, 5, 2, 0, 0xfdf6ee); m.set(5, 3, 0, 0xfdf6ee); m.box(-4, 1, 0, -4, 3, 0, 0xfdf6ee); m.set(-3, 3, 0, 0xfdf6ee); }},
+  figurita:{v:60, fr:1, t:8, b:m => { m.cyl(0, 0, 1.6, 0, 0, PAL.gold); m.box(-1, 1, -1, 0, 4, 0, 0xfdf6ee); m.box(-2, 5, -1, 1, 6, 0, 0xcfe9f5); m.box(-1, 7, -1, 0, 8, 0, 0xfde3d0); m.set(-1, 9, -1, 0x7a4a2c); }},
+  pajaro:{v:55, fr:1, t:8, b:m => { m.box(-1, 0, -2, 1, 2, 2, 0x7fc4e8); m.box(-1, 3, 1, 1, 4, 2, 0x7fc4e8); m.set(0, 3, 3, 0xffb53a); m.set(-1, 4, 2, PAL.eye); m.set(1, 4, 2, PAL.eye); m.box(-1, 1, -4, 1, 1, -3, 0x5aa0d0); }},
+  regadera:{v:30, fr:0, t:8, b:m => { m.cyl(0, 0, 2.5, 0, 5, 0x6fbf8a); m.box(3, 2, 0, 6, 2, 0, 0x6fbf8a); m.box(6, 3, -1, 7, 4, 1, 0x6fbf8a); m.box(-1, 6, 0, 1, 6, 0, 0x4f9a6a); }},
+  estambre:{v:18, fr:0, t:8, roll:1, b:m => { const c = [0xff8fb0, 0x7fc4e8, 0xffd25a, 0x9be08a][Math.floor(Math.random() * 4)]; m.ball(0, 2.5, 0, 2.6, 2.6, 2.6, (x, y, z) => (x + y + z) % 3 ? c : VOX.mix(c, 0xffffff, .35)); m.box(3, 0, 0, 5, 0, 0, c); }},
   // especiales
   abuela:{v:500, fr:1, t:9, b:m => { m.cyl(0, 0, 2, 0, 1, 0xf3e4c8); m.cyl(0, 0, 3.5, 2, 8, (x, y, z) => (y === 4 || y === 6) ? 0x2f6fb0 : ((x + z + y) % 3 === 0 ? 0xc54b6c : 0xf3e4c8)); m.cyl(0, 0, 2, 9, 10, 0xf3e4c8); m.cyl(0, 0, 2.6, 11, 11, 0x2f6fb0); }},
   tele:{v:260, fr:1, t:9, b:m => { m.box(-14, 0, -2, 13, 0, 1, PAL.dark); m.box(-1, 1, -1, 0, 2, 0, PAL.dark); m.box(-16, 3, -1, 15, 19, 0, 0x1c1c24); m.box(-15, 4, 1, 14, 18, 1, 0x3a6fa8 | VOX.GLOW); m.box(-15, 4, 1, -8, 9, 1, 0x7fd36b | VOX.GLOW); m.box(4, 12, 1, 9, 15, 1, 0xffe082 | VOX.GLOW); }}
@@ -190,7 +264,7 @@ const ITEMS = {
 const geoCache = {};
 function itemMesh(type) {
   const d = ITEMS[type];
-  if (!geoCache[type] || type === 'libro') {
+  if (!geoCache[type] || type === 'libro' || type === 'estambre') {
     const m = new V(); d.b(m); const [a, b] = m.bounds();
     geoCache[type] = {g:VOX.mesh(m, S_ITEM, [(a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2]), size:[(b[0] - a[0]) * S_ITEM, (b[1] - a[1]) * S_ITEM, (b[2] - a[2]) * S_ITEM], colors:m.colors()};
   }
@@ -256,5 +330,25 @@ const FURN = {
   consolaEntrada:() => { const f = furn([[0, .75, 0, 1.1, .8, .35, PAL.woodD, 1], [.05, 0, .05, .1, .75, .3, PAL.woodD], [1, 0, .05, 1.05, .75, .3, PAL.woodD]]); f.spots = [[.25, .8, .17], [.8, .8, .17, 'florero']]; return f; },
   arbol:() => { const f = furn([[.4, 0, .4, .6, 1, .6, PAL.woodD, 1]], (m, s) => { m.ball(8, 24, 8, 9, 8, 9, (x, y, z) => VOX.hash(x, y, z) > .55 ? 0x4f9a4f : 0x67b65f); }); return f; },
   arbusto:() => furn([], (m) => { m.ball(5, 4, 5, 6, 4.5, 6, (x, y, z) => VOX.hash(x, y, z) > .8 ? 0xff8fb0 : (VOX.hash(x, y, z) > .4 ? 0x5aa857 : 0x4a9450)); }),
+  // valla firme: el gato puede caminar encima
+  valla:(w) => { const f = furn([], (m, s) => { const W = Math.round(w / s); for (let x = 0; x < W; x++) { const post = x % 5 === 0; for (let y = 0; y < (post ? 15 : 13); y++) if (post || y >= 12 || y === 3 || y === 8) m.set(x, y, 0, post ? 0xfff8ee : (y >= 12 ? 0xfdfbf5 : 0xf3ead8)); if (!post) m.set(x, 14, 0, null); } });
+    f.col.push([0, 0, -.04, w, .875, .1]); f.d = .07; f.h = .94; return f; },
+  casitaPerro:() => { const f = furn([[0, 0, 0, 1.1, .7, 1.1, 0xd9703f, 1], [-.06, .7, -.06, 1.16, .78, 1.16, 0x7a4a2c, 1], [.05, .78, .05, 1.05, .86, 1.05, 0x7a4a2c, 1], [.15, .86, .15, .95, .94, .95, 0x7a4a2c, 1]], (m, s) => { m.box(5, 0, 17, 12, 7, 17, null); m.box(6, 8, 17, 11, 8, 17, null); m.box(4, 9, 17, 13, 9, 17, PAL.cream); for (let x = 7; x <= 10; x++) m.set(x, 10, 18, 0x3d7bd9); });
+    f.spots = [[.3, .94, .55, 'regadera']]; return f; },
+  arriate:(w) => { const f = furn([[0, 0, 0, w, .3, .8, 0xb97b48, 1], [.06, .3, .06, w - .06, .32, .74, PAL.soil]], (m, s) => { const W = Math.round(w / s); for (let x = 2; x < W - 2; x += 3) { const h = 6 + Math.floor(VOX.hash(x, 1, 3) * 4); for (let y = 5; y < h; y++) m.set(x, y, 6, PAL.leafD); m.set(x, h, 6, [0xff8fb0, PAL.sun, 0xff5a4e, 0xffffff][x % 4]); m.set(x, h, 7, PAL.leaf); } });
+    for (let x = .35; x < w - .2; x += .7) f.spots.push([x, .32, .4, 'enano']); return f; },
+  bebedero:() => { const f = furn([[.15, 0, .15, .55, .1, .55, 0xbfb8ad], [.27, .1, .27, .43, .62, .43, 0xd3ccc0], [0, .62, 0, .7, .72, .7, 0xd3ccc0, 1]], (m, s) => { m.box(2, 11, 2, 8, 11, 8, 0x7fc4e8); }); f.col.push([.27, 0, .27, .43, .62, .43]); f.spots = [[.35, .72, .35, 'pajaro']]; f.topple = {hp:1, v:90}; return f; },
+  banca:() => { const f = furn([[0, .4, 0, 1.6, .46, .5, 0x6fb3a9, 1], [0, .46, 0, 1.6, .9, .06, 0x6fb3a9], [.05, 0, .05, .12, .4, .45, PAL.dark], [1.48, 0, .05, 1.55, .4, .45, PAL.dark]]); f.spots = [[.4, .46, .3], [1.2, .46, .3]]; return f; },
+  mesaJardin:() => { const f = furn([[0, .68, 0, 1.1, .74, 1.1, 0xfff8ee, 1], [.5, 0, .5, .6, .68, .6, PAL.dark], [.3, 0, .3, .8, .04, .8, PAL.dark], [.52, .74, .52, .58, 1.9, .58, PAL.steel]], (m, s) => { m.cyl(9, 9, 14, 30, 30, (x, y, z) => ((Math.atan2(x - 9, z - 9) * 4 / Math.PI) | 0) % 2 ? PAL.coral : 0xfff8ee); m.cyl(9, 9, 11, 31, 31, PAL.coral); });
+    f.col.push([.5, 0, .5, .6, .68, .6]); f.spots = [[.3, .74, .5, 'tetera'], [.8, .74, .3], [.75, .74, .8]]; return f; },
+  maceton:() => { const f = furn([[.05, 0, .05, .55, .55, .55, 0xc0603a, 1], [0, .5, 0, .6, .58, .6, 0xd9703f, 1]], (m, s) => { m.ball(5, 14, 5, 5, 6, 5, (x, y, z) => VOX.hash(x, y, z) > .85 ? 0xff5a4e : (VOX.hash(x, y, z) > .45 ? PAL.leaf : PAL.leafD)); }); f.col.push([.1, .5, .1, .5, 1.1, .5]); f.topple = {hp:1, v:60}; return f; },
+  farol:() => { const f = furn([[.1, 0, .1, .4, .08, .4, PAL.dark, 1], [.22, .08, .22, .28, 1.7, .28, PAL.dark], [.08, 1.7, .08, .42, 2.0, .42, 0xfff1c9], [.05, 2.0, .05, .45, 2.06, .45, PAL.dark]], (m, s) => { m.box(2, 28, 2, 5, 30, 5, 0xfff6d8 | VOX.GLOW); });
+    f.col.push([.18, 0, .18, .32, 1.9, .32]); f.topple = {hp:2, v:120}; f.light = [.25, 1.85, .25]; return f; },
+  rosal:() => furn([], (m) => { m.ball(7, 6, 7, 8, 6, 8, (x, y, z) => { const h = VOX.hash(x, y, z); return h > .78 ? (h > .9 ? 0xff3d6e : 0xff8fb0) : (h > .4 ? 0x4f9a4f : 0x3f8448); }); }),
+  maquinaCoser:() => { const f = furn([[0, .72, 0, 1.3, .78, .6, PAL.woodL, 1], [.05, 0, .05, .12, .72, .55, PAL.dark], [1.18, 0, .05, 1.25, .72, .55, PAL.dark], [.1, .1, .1, 1.2, .14, .5, PAL.dark]], (m, s) => { m.box(4, 13, 3, 14, 15, 7, 0x2b2d42); m.box(12, 16, 3, 14, 20, 7, 0x2b2d42); m.box(4, 21, 3, 14, 22, 7, 0x2b2d42); m.box(4, 18, 4, 5, 20, 6, PAL.gold); m.set(9, 16, 7, PAL.gold); });
+    f.spots = [[1.05, .78, .35, 'estambre'], [.25, .78, .4, 'figurita']]; return f; },
+  canasta:() => { const f = furn([[0, 0, 0, .6, .28, .5, 0xd9a066, 1]], (m, s) => { for (let x = 0; x < 10; x++) for (let z = 0; z < 8; z++) if ((x + z) % 2) m.set(x, 3, z, 0xc98d55); });
+    f.spots = [[.17, .28, .25, 'estambre'], [.43, .28, .25, 'estambre']]; return f; },
+  mecedora:() => { const f = furn([[0, .1, 0, .8, .42, .8, 0xd96b8a, 1], [0, .42, 0, .8, 1.05, .16, 0xc95a7a, 1], [0, .42, 0, .1, .62, .8, PAL.woodD, 1], [.7, .42, 0, .8, .62, .8, PAL.woodD, 1], [.02, 0, -.08, .1, .08, .9, PAL.woodD], [.7, 0, -.08, .78, .08, .9, PAL.woodD]]); f.spots = [[.4, .42, .45, 'estambre']]; return f; },
   cerca:(w) => furn([], (m, s) => { const W = Math.round(w / s); for (let x = 0; x < W; x++) { const post = x % 6 === 0; for (let y = 0; y < (post ? 14 : 12); y++) if (post || y === 4 || y === 10) m.set(x, y, 0, x % 6 === 0 ? 0xfff8ee : 0xf3ead8); } })
 };

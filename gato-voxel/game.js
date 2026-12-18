@@ -127,6 +127,10 @@ function wallColor(style, u, y, side) {
     case 'wainscot': return y < 7 ? (y === 6 ? 0xb97b48 : (u % 3 === 0 ? 0xc98d55 : 0xd9a066)) : 0xf6c4b2;
     case 'mint': return h > .9 ? 0x9ccbc0 : 0xb5ddd3;
     case 'bath': return y < 12 ? ((u + y) % 2 ? 0xffffff : 0x9fd8e0) : 0xe9f5f2;
+    case 'floral': return y < 7 ? (y === 6 ? 0xe9d2b0 : 0xa8d0b8) : ((u % 4 === 1 && y % 4 === 1) ? 0xff8fb0 : ((u % 4 === 3 && y % 4 === 3) ? 0x8cc49a : 0xfbefd9));
+    case 'lilac': return (u >> 1) % 3 === 0 ? 0xd7c8ee : 0xe6dcf5;
+    case 'rose': return y < 7 ? 0xf2b8c6 : (h > .92 ? 0xfbd9e1 : 0xf7cdd7);
+    case 'stucco': return y < 4 ? 0xc98d7a : (h > .85 ? 0xf6b9a8 : (h > .15 ? 0xf3ab98 : 0xeea08c));
     default: return (y % 2 ? 0xf3e2c4 : 0xe8d3b0);
   }
 }
@@ -162,7 +166,7 @@ function buildWalls() {
           }
           for (let s = 0; s < 2; s++) {
             const p = sidePoint(w, pu, s), r = roomAt(p[0], p[1]);
-            let c = y === H - 1 ? PAL.teal : (y === 0 ? (r ? 0xfdfbf5 : 0x9c8f80) : wallColor(r ? r.wall : 'out', u, y, s));
+            let c = y === H - 1 ? PAL.teal : (y === 0 ? (r && !r.yard ? 0xfdfbf5 : 0x9c8f80) : wallColor(r ? r.wall : (CH.outWall || 'out'), u, y, s));
             if (win && y === sill - 1) c = 0xfdfbf5;
             setW(m, w, u, y, s, c);
           }
@@ -210,6 +214,9 @@ function buildFloors() {
         case 'tiles': c = ((x >> 1) + (z >> 1)) % 2 ? 0xf4efe4 : 0xcfe3de; break;
         case 'smalltiles': c = (x + z) % 2 ? 0xffffff : 0xd5eef0; break;
         case 'carpet': c = h > .75 ? 0xe9d8c0 : 0xeedfc9; break;
+        case 'rosecarpet': c = h > .75 ? 0xf3cfd6 : 0xf6d9de; break;
+        case 'grass': { const h2 = VOX.hash(x >> 1, 9, z >> 1); c = h > .97 ? [0xffffff, 0xffd25a, 0xff8fb0][Math.floor(h2 * 3)] : (h2 > .7 ? 0x86c766 : h2 > .3 ? 0x8fcf6c : 0x9bd677); if (h < .08) c = 0x7fbf5c; break; }
+        case 'stone': c = (x % 6 === 0 || z % 6 === 0) ? 0xb7ada0 : (VOX.hash(x / 6 | 0, 4, z / 6 | 0) > .5 ? 0xd8d0c2 : 0xcdc4b4); break;
         default: {
           const base = r.floor === 'wood' ? 0xd9a676 : r.floor === 'wood2' ? 0xc99566 : 0xa8774f;
           const off = Math.floor(VOX.hash(0, 3, z) * 10), pl = Math.floor((x + off) / 10), ph = VOX.hash(pl, 5, z);
@@ -218,7 +225,7 @@ function buildFloors() {
         }
       }
       // sombra de contacto junto a las paredes
-      const edge = Math.min(x - x0, x1 - 1 - x, z - z0, z1 - 1 - z);
+      const edge = r.yard ? 9 : Math.min(x - x0, x1 - 1 - x, z - z0, z1 - 1 - z);
       if (edge === 0) c = VOX.mix(c, 0x3a2a20, .22); else if (edge === 1) c = VOX.mix(c, 0x3a2a20, .1);
       m.set(x, -1, z, c);
     }
@@ -235,6 +242,7 @@ function buildFloors() {
   const pm = new VOX.Model(); for (let x = 0; x < 10; x++) for (let z = 0; z < 32; z++) if (VOX.hash(x, 1, z) > .12) pm.set(x, 0, z, VOX.hash(x, 2, z) > .5 ? 0xd9d2c3 : 0xc9c0ae);
   const path = VOX.obj(pm, WS, [0, 1, 0], {noCast:1}); path.position.set(CH.door[0], -.12, CH.door[1] + .1); if (!CH.yard) scene.add(path);
   // techo invisible: solo da sombra, así el sol entra por las ventanas
+  if (CH.decor) CH.decor({scene, T, VOX, PAL, addCol});
   const roof = new T.Mesh(new T.BoxGeometry(HOUSE.w + .6, .2, HOUSE.d + .6), new T.MeshBasicMaterial({colorWrite:false, depthWrite:false})); roof.position.set(HOUSE.w / 2, HOUSE.wallH + .15, HOUSE.d / 2); roof.castShadow = true; scene.add(roof);
 }
 
@@ -282,7 +290,7 @@ function placeFurniture() {
     }
     F.spots = f.spots.map(([x, y, z, k]) => { const p = rotPt(x, z, f.w, f.d, r); return {x:cx + p[0], y, z:cz + p[1], k}; });
     const ext = rotPt(f.w, f.d, f.w, f.d, r); F.hx = Math.abs(ext[0]); F.hz = Math.abs(ext[1]);
-    if (f.light && type === 'lamparaPie') { const p = rotPt(f.light[0], f.light[2], f.w, f.d, r); const L = new T.PointLight(0xffc27a, 0, 6.5, 1.6); L.userData.base = 1.1; L.position.set(cx + p[0], f.light[1], cz + p[1]); scene.add(L); lampLights.push(L); F.light = L; }
+    if (f.light) { const p = rotPt(f.light[0], f.light[2], f.w, f.d, r); const L = new T.PointLight(0xffc27a, 0, 6.5, 1.6); L.userData.base = 1.1; L.position.set(cx + p[0], f.light[1], cz + p[1]); scene.add(L); lampLights.push(L); F.light = L; }
     FURNS.push(F);
   }
   // camita de Michi
@@ -290,7 +298,7 @@ function placeFurniture() {
   for (const [k, c] of [...bm.m]) if (c == null) bm.m.delete(k);
   const bed = VOX.obj(bm, .04, [0, 0, 0]); bed.position.set(CAT_BED[0], 0, CAT_BED[1]); scene.add(bed);
   // luces de los cuartos (de noche)
-  for (const r of ROOMS) { const L = new T.PointLight(0xffc98a, 0, 7.5, 1.8); L.userData.base = .34; L.position.set((r.r[0] + r.r[1]) / 2, 2.35, (r.r[2] + r.r[3]) / 2); scene.add(L); lampLights.push(L); }
+  for (const r of ROOMS) { if (r.yard) continue; const L = new T.PointLight(0xffc98a, 0, 7.5, 1.8); L.userData.base = .34; L.position.set((r.r[0] + r.r[1]) / 2, 2.35, (r.r[2] + r.r[3]) / 2); scene.add(L); lampLights.push(L); }
 }
 
 /* ---------- puerta principal ---------- */
@@ -306,11 +314,13 @@ let doorCol = null;
 const michi = makeMichi(); scene.add(michi);
 const dani = makePerson(CH.owner); scene.add(dani); dani.visible = false;
 const roomba = makeRoomba(); scene.add(roomba); roomba.visible = false;
-const boss = makeBoss(); scene.add(boss); boss.visible = false;
+const boss = CH.boss === 'drone' ? makeDrone() : makeBoss(); scene.add(boss); boss.visible = false;
+const dog = makeDog(); scene.add(dog); dog.visible = false;
+const DOG = {on:false, p:new T.Vector3(), yaw:0, state:'wander', t:0, walk:0, biteCd:0, barkT:0, tired:0, playCd:0, zz:0, friend:0, jobCd:2};
 const C = {p:new T.Vector3(CAT_BED[0], 0, CAT_BED[1]), v:new T.Vector3(), yaw:Math.PI, ground:true, stun:0, paw:0, pawCd:0, zoom:0, zoomCd:0, ballCd:0, walk:0, blink:0, sit:0};
 const D = {on:false, p:new T.Vector3(), yaw:0, path:[], mode:'out', t:0, look:0, speed:2, walk:0, after:null, scold:0, inv:null};
 const R = {on:false, p:new T.Vector3(10, 0, 9), yaw:0, tgt:null, stun:0};
-const B = {on:false, p:new T.Vector3(), yaw:0, hp:6, cool:0, wind:0, lunge:0, next:3, ld:[0, 0], flash:0, hits:0};
+const B = {on:false, p:new T.Vector3(), y:0, st:'hunt', t:0, drops:0, spot:new T.Vector3(), yaw:0, hp:6, cool:0, wind:0, lunge:0, next:3, ld:[0, 0], flash:0, hits:0};
 
 /* =================== colisión =================== */
 function groundAt(x, z, maxY, r) {
@@ -386,6 +396,7 @@ function makeItem(type, x, y, z, extra) {
 function pickItemType() {
   const tiers = S.cat + 1, t = Math.min(S.cat, Math.floor(Math.pow(Math.random(), .75) * tiers));
   const pool = Object.keys(ITEMS).filter(k => ITEMS[k].t === t && !['libro', 'cojin', 'papel', 'patito', 'vajilla', 'estatua', 'galletero', 'control'].includes(k));
+  if (CH.pool && Math.random() < .35) return pick(CH.pool);
   return pick(pool.length ? pool : ['vaso']);
 }
 function spawnItems(day) {
@@ -395,6 +406,7 @@ function spawnItems(day) {
   for (const F of FURNS) for (const s of F.spots) {
     let k = s.k;
     if (k === 'centro') k = pick(S.cat >= 3 ? ['cristal', 'jarron', 'florero'] : S.cat >= 1 ? ['jarron', 'florero', 'fruta', 'velas'] : ['florero', 'fruta', 'velas']);
+    else if (k === 'fina' && CH.fina) k = pick(CH.fina);
     else if (k === 'fina') k = S.cat >= 2 ? 'vajilla' : S.cat >= 1 ? 'copa' : 'vaso';
     else if (k === 'abuela' && day < 3) k = 'jarron';
     else if (!k) { if (Math.random() < .12) continue; k = pickItemType(); }
@@ -447,7 +459,7 @@ function score(base, it, cid, pos, label) {
   R0.dmg += v; R0.broken++;
   floatText('+$' + fmt(v), pos, cm > 1.5 || v > 150);
   if (D.on) daniNoise(pos);
-  granNoise(pos);
+  granNoise(pos); dogNoise(pos);
   if (D.on && daniSees()) caught();
   if (it && R0.reto && R0.reto.k === 'item' && R0.reto.id === it.type) R0.retoDone = 1;
   if (it && it.golden) toast(tr('golden'));
@@ -492,9 +504,9 @@ function itemsTick(dt) {
       if (!it.d.fr && !it.scored && it.moved && g < .05 && R0.on) { it.scored = 1; score(it.d.v, it, it.cid, it.p.clone()); sfx.thud(); }
       if (impact > 1.5) { it.v.y = impact * .25; it.v.x *= .6; it.v.z *= .6; it.spin.multiplyScalar(.5); }
       else {
-        it.v.y = 0; const sp = Math.hypot(it.v.x, it.v.z), f = Math.max(0, sp - 7 * dt);
+        it.v.y = 0; const sp = Math.hypot(it.v.x, it.v.z), f = Math.max(0, sp - (it.d.roll ? 1.1 : 7) * dt);
         if (sp > 0) { it.v.x *= f / sp; it.v.z *= f / sp; }
-        it.spin.multiplyScalar(Math.max(0, 1 - dt * 10));
+        if (it.d.roll && sp > .1) { it.spin.set(it.v.z * 6, 0, -it.v.x * 6); } else it.spin.multiplyScalar(Math.max(0, 1 - dt * 10));
         // asentarse derechito
         it.rot.x = lerp(it.rot.x, Math.round(it.rot.x / (Math.PI / 2)) * Math.PI / 2, dt * 10); it.rot.z = lerp(it.rot.z, Math.round(it.rot.z / (Math.PI / 2)) * Math.PI / 2, dt * 10);
         if (f < .05) { it.v.set(0, 0, 0); it.sleep = 1; }
@@ -513,7 +525,7 @@ function itemsTick(dt) {
       }
     }
     // golpea a la Aspiradora 3000
-    if (B.on && sp > 2.5 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .7 && it.p.y < 1.3) { hitBoss(1); if (it.d.fr) breakItem(it); else it.v.multiplyScalar(-.3); }
+    if (B.on && sp > 2.5 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .7 && bossY(it.p.y + it.hy / 2)) { hitBoss(1); if (it.d.fr) breakItem(it); else it.v.multiplyScalar(-.3); }
   }
   // objetos que se quedan sin apoyo
   R0.supT = (R0.supT || 0) - dt;
@@ -555,7 +567,7 @@ function furnTick(dt) {
       burst(new T.Vector3(ex, .1, ez), [0xe8dccb, 0xd9c9b0, 0xffffff], 14, 1.4, .05);
       for (const it of items) if (it.alive && Math.abs(it.p.x - ex) < wx / 2 + .1 && Math.abs(it.p.z - ez) < wz / 2 + .1 && it.p.y < 1.2) knock(it, F.dir[0] * rnd(2, 4) + rnd(-1, 1), rnd(2, 4), F.dir[1] * rnd(2, 4) + rnd(-1, 1), F.cid);
       for (const O of FURNS) if (O !== F && O.state === 'up' && O.f.topple && Math.abs(O.cx - ex) < wx / 2 + O.hx && Math.abs(O.cz - ez) < wz / 2 + O.hz) { O.hp = 1; hitFurn(O, F.dir[0], F.dir[1], F.cid, 1); }
-      if (B.on && Math.abs(B.p.x - ex) < wx / 2 + .45 && Math.abs(B.p.z - ez) < wz / 2 + .45) hitBoss(2);
+      if (B.on && bossY(.5) && Math.abs(B.p.x - ex) < wx / 2 + .45 && Math.abs(B.p.z - ez) < wz / 2 + .45) hitBoss(2);
       score(F.f.topple.v, null, F.cid, new T.Vector3(ex, 1, ez));
       if (R0.on) R0.topples++;
     }
@@ -596,6 +608,7 @@ function paw() {
     const sc = d - dot * .3; if (sc < bd) { bd = sc; best = it; }
   }
   if (twistPaw()) return;
+  if (B.on && CH.boss === 'drone' && Math.hypot(C.p.x + fx * .3 - B.p.x, C.p.y + .3 - B.y, C.p.z + fz * .3 - B.p.z) < .8) { sfx.swipe(); hitBoss(1); return; }
   const cid = newChain();
   if (best) {
     const dx = best.p.x - C.p.x, dz = best.p.z - C.p.z, d = Math.hypot(dx, dz) || 1, pw = 3.2 + up('garras') * .05;
@@ -623,7 +636,7 @@ function ballsTick(dt) {
     let hit = false;
     for (const it of items) if (it.alive && Math.abs(it.p.x - b.p.x) < it.hx + .07 && Math.abs(it.p.z - b.p.z) < it.hz + .07 && b.p.y > it.p.y - .05 && b.p.y < it.p.y + it.hy + .07) { knock(it, b.v.x * .55, 3, b.v.z * .55, b.cid); hit = true; break; }
     if (!hit) for (const F of FURNS) if (F.f.topple && F.state === 'up' && Math.abs(b.p.x - F.cx) < F.hx && Math.abs(b.p.z - F.cz) < F.hz && b.p.y < F.f.h) { hitFurn(F, b.v.x, b.v.z, b.cid, 2); hit = true; break; }
-    if (!hit && B.on && Math.hypot(b.p.x - B.p.x, b.p.z - B.p.z) < .65 && b.p.y < 1.3) { hitBoss(1); hit = true; }
+    if (!hit && B.on && Math.hypot(b.p.x - B.p.x, b.p.z - B.p.z) < .65 && bossY(b.p.y)) { hitBoss(1); hit = true; }
     if (!hit && (b.p.y < groundAt(b.p.x, b.p.z, b.p.y + .1, .03) || pushOut(b.p.clone(), .05, b.p.y, .1, 0) || b.t > 3)) hit = true;
     if (hit) { burst(b.p, [PAL.orange, PAL.stripe], 6, 1, .025); scene.remove(b.m); balls.splice(i, 1); }
   }
@@ -785,15 +798,62 @@ function roombaTick(dt) {
 }
 function startBoss() {
   B.on = true; B.hp = 6; B.cool = 0; B.wind = 0; B.lunge = 0; B.next = 3; B.hits = 0; boss.visible = true; B.p.set(CH.bossStart[0], 0, CH.bossStart[1]); boss.scale.setScalar(1);
+  B.y = CH.boss === 'drone' ? 1.75 : 0; B.st = 'hunt'; B.t = 0; B.drops = 0; boss.rotation.set(0, 0, 0); if (boss.userData.balloon) boss.userData.balloon.visible = true;
   toast(tr('boss_in')); setMood('boss');
 }
 function hitBoss(n) {
-  if (!B.on || B.inv > 0) return; B.inv = .6; B.hp -= n; B.flash = .5; sfx.crash(true); shake(.4); burst(B.p.clone().add(new T.Vector3(0, 1, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel], 18, 2.5, .06);
+  if (!B.on || B.inv > 0) return; B.inv = .6; B.hp -= n; B.flash = .5; sfx.crash(true); shake(.4); if (CH.boss === 'drone' && B.st !== 'tired') B.y -= .25; burst(B.p.clone().add(new T.Vector3(0, CH.boss === 'drone' ? B.y : 1, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel], 18, 2.5, .06);
   floatText(tr('boss_hit'), B.p.clone().add(new T.Vector3(0, 1.4, 0)), true);
-  if (B.hp <= 0) { B.on = false; boss.visible = false; burst(B.p.clone().add(new T.Vector3(0, .8, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel, 0x2b2d42], 90, 4, .07); shake(1); sfx.crash(true); R0.bossWin = 1; endRound(); }
+  if (B.hp <= 0) { B.on = false; boss.visible = false; droneFx(false); burst(B.p.clone().add(new T.Vector3(0, CH.boss === 'drone' ? B.y : .8, 0)), [PAL.dark, PAL.coral, PAL.sun, PAL.steel, 0x2b2d42], 90, 4, .07); shake(1); sfx.crash(true); R0.bossWin = 1; endRound(); }
+}
+const bossY = y => CH.boss === 'drone' ? Math.abs(y - B.y) < .55 : y < 1.3;
+const ring = new T.Mesh(new T.RingGeometry(.5, .72, 36), new T.MeshBasicMaterial({color:0xff3d3d, toneMapped:false, transparent:true, opacity:.85, depthWrite:false})); ring.rotation.x = -Math.PI / 2; ring.visible = false; ring.renderOrder = 4; scene.add(ring);
+const dropM = boss.userData.balloon ? new T.Mesh(boss.userData.balloon.geometry, [VOX.MAT, VOX.GLOWMAT]) : null; if (dropM) { dropM.visible = false; scene.add(dropM); }
+const DROP = {from:new T.Vector3(), to:new T.Vector3()};
+function droneFx(on) { ring.visible = on; if (dropM) dropM.visible = false; if (boss.userData.balloon) boss.userData.balloon.visible = true; }
+function droneTick(dt) {
+  B.inv = (B.inv || 0) - dt; B.flash -= dt; B.t += dt;
+  const now = performance.now() / 1000, spd = 2.3 + (6 - B.hp) * .18, d = Math.hypot(C.p.x - B.p.x, C.p.z - B.p.z);
+  let alt = 1.75, mx = 0, mz = 0;
+  if (B.st === 'hunt') {
+    const nav = bossNav(), tx = nav ? nav[0] : C.p.x, tz = nav ? nav[1] : C.p.z, ex = tx - B.p.x, ez = tz - B.p.z, ed = Math.hypot(ex, ez) || 1, k = Math.min(1, ed / .6);
+    mx = ex / ed * spd * k; mz = ez / ed * spd * k;
+    if ((!nav && d < .6) || B.t > 3.4) { B.st = 'aim'; B.t = 0; B.spot.set(C.p.x, 0, C.p.z); ring.visible = true; sfx.beep(); }
+  } else if (B.st === 'aim') {
+    B.spot.x = lerp(B.spot.x, C.p.x, clamp(dt * 2.2, 0, 1)); B.spot.z = lerp(B.spot.z, C.p.z, clamp(dt * 2.2, 0, 1));
+    mx = (B.spot.x - B.p.x) * 3; mz = (B.spot.z - B.p.z) * 3;
+    if (B.t > 1.1 - (6 - B.hp) * .05) {
+      B.st = 'drop'; B.t = 0; DROP.from.set(B.p.x, B.y - .3, B.p.z); DROP.to.set(B.spot.x, groundAt(B.spot.x, B.spot.z, 3, .05), B.spot.z);
+      if (dropM) { dropM.visible = true; dropM.position.copy(DROP.from); } boss.userData.balloon.visible = false;
+    }
+  } else if (B.st === 'drop') {
+    const k = Math.min(1, B.t / .42);
+    if (dropM) dropM.position.set(lerp(DROP.from.x, DROP.to.x, k), lerp(DROP.from.y, DROP.to.y, k * k), lerp(DROP.from.z, DROP.to.z, k));
+    if (k >= 1) {
+      droneFx(false); sfx.splash(); burst(DROP.to.clone().add(new T.Vector3(0, .1, 0)), [0x5fb7f0, 0x9fdcf5, 0xffffff], 26, 2.2, .035);
+      if (Math.hypot(C.p.x - DROP.to.x, C.p.z - DROP.to.z) < .78 && C.p.y < DROP.to.y + .6 && C.stun <= 0) { scare(DROP.to, 1); B.hits++; toast(tr('drone_wet')); }
+      for (const it of items) if (it.alive && it.sleep && Math.hypot(it.p.x - DROP.to.x, it.p.z - DROP.to.z) < .6 && Math.abs(it.p.y - DROP.to.y) < .3) knock(it, rnd(-2, 2), 2.5, rnd(-2, 2), newChain());
+      B.drops++; B.t = 0;
+      if (B.drops % 3 === 0) { B.st = 'tired'; toast(tr('drone_tired')); sfx.alert(); } else B.st = 'hunt';
+    }
+  } else if (B.st === 'tired') {
+    alt = .62; if (Math.random() < dt * 6) burst(new T.Vector3(B.p.x, B.y + .15, B.p.z), [PAL.sun, 0xffffff], 2, 1, .02);
+    if (B.t > 3.6) { B.st = 'hunt'; B.t = 0; }
+  }
+  B.y = lerp(B.y, alt, clamp(dt * (B.st === 'tired' ? 3 : 1.6), 0, 1));
+  B.p.x += mx * dt; B.p.z += mz * dt; pushOut(B.p, .42, B.y - .15, .3, 0);
+  B.p.x = clamp(B.p.x, CH.bounds[0] + .3, CH.bounds[1] - .3); B.p.z = clamp(B.p.z, CH.bounds[2] + .3, CH.bounds[3] - .3);
+  if (Math.hypot(mx, mz) > .3) B.yaw = lerpAng(B.yaw, Math.atan2(mx, mz), dt * 4); else B.yaw = lerpAng(B.yaw, Math.atan2(C.p.x - B.p.x, C.p.z - B.p.z), dt * 3);
+  boss.position.set(B.p.x, B.y + Math.sin(now * 3) * .04, B.p.z);
+  boss.rotation.set(0, B.yaw, B.st === 'tired' ? Math.sin(now * 7) * .18 : 0);
+  boss.userData.rotors.forEach((r, i) => r.rotation.y += dt * (B.st === 'tired' ? 12 : 40) * (i % 2 ? 1 : -1));
+  if (ring.visible) { ring.position.set(B.spot.x, groundAt(B.spot.x, B.spot.z, 3, .05) + .03, B.spot.z); ring.scale.setScalar(1 + Math.sin(now * 14) * .08); }
+  boss.visible = !(B.flash > 0 && Math.floor(B.flash * 20) % 2);
+  if (Math.random() < dt * 2) sfx.whirr();
 }
 function bossTick(dt) {
   if (!B.on) return;
+  if (CH.boss === 'drone') return droneTick(dt);
   B.inv = (B.inv || 0) - dt; B.flash -= dt;
   const dx = C.p.x - B.p.x, dz = C.p.z - B.p.z, d = Math.max(.01, Math.hypot(dx, dz)), tx = dx / d, tz = dz / d, high = C.p.y > .3;
   const spd = 2.4 + (6 - B.hp) * .15; let want = 2.6, mx = 0, mz = 0, shk = 0;
@@ -819,6 +879,115 @@ function bossTick(dt) {
   for (const it of items) if (it.alive && it.sleep && it.p.y < .05 && Math.hypot(it.p.x - B.p.x, it.p.z - B.p.z) < .7) { it.alive = 0; scene.remove(it.mesh); }
 }
 
+/* =================== Toby =================== */
+const _dq = new T.Vector3();
+const inYard = (x, z) => { const r = roomAt(x, z); return !!(r && r.yard); };
+function dogMove(tx, tz, sp, dt) {
+  const dx = tx - DOG.p.x, dz = tz - DOG.p.z, d = Math.hypot(dx, dz); if (d < .05) return d;
+  let mx = dx / d, mz = dz / d; const a0 = Math.atan2(mx, mz);
+  for (const da of [0, .5, -.5, 1, -1, 1.5, -1.5, 2.1, -2.1]) {
+    const a = a0 + da * (DOG.side || 1); _dq.set(DOG.p.x + Math.sin(a) * .35, 0, DOG.p.z + Math.cos(a) * .35);
+    if (!pushOut(_dq, .22, 0, .45, .12) && inYard(_dq.x, _dq.z)) { if (da) DOG.side = Math.sign(da) * (DOG.side || 1); mx = Math.sin(a); mz = Math.cos(a); break; }
+  }
+  const st = Math.min(d, sp * dt); _dq.set(DOG.p.x + mx * st, 0, DOG.p.z + mz * st); pushOut(_dq, .22, 0, .45, .12);
+  if (inYard(_dq.x, _dq.z)) { DOG.p.x = _dq.x; DOG.p.z = _dq.z; }
+  DOG.yaw = lerpAng(DOG.yaw, Math.atan2(mx, mz), dt * 10); DOG.walk += st * 9; DOG.moving = sp;
+  return d;
+}
+function dogStart(def) {
+  DOG.on = !!(def.dog && CH.dogStart) && !def.boss; dog.visible = DOG.on; dog.position.y = 0;
+  Object.assign(DOG, {state:def.dog === 'sleep' ? 'sleep' : 'wander', t:0, walk:0, biteCd:2, barkT:0, tired:0, playCd:0, zz:0, friend:0, job:null, jobCd:2, tgt:null, chaseT:0});
+  if (DOG.on) { DOG.p.set(CH.dogStart[0], 0, CH.dogStart[1]); DOG.yaw = CH.dogStart[2] || 0; dogPose(); }
+}
+function dogRest() { DOG.on = false; if (!CH.dogStart) return; dog.visible = true; DOG.p.set(CH.dogStart[0], 0, CH.dogStart[1]); DOG.yaw = CH.dogStart[2] || 0; DOG.state = 'sleep'; DOG.moving = 0; dogPose(); }
+function dogNoise(pos) {
+  if (!DOG.on || DOG.state !== 'sleep' || !R0.on || Math.hypot(pos.x - DOG.p.x, pos.z - DOG.p.z) > 3.2) return;
+  DOG.state = 'wander'; DOG.biteCd = 1.2; floatText('!', DOG.p.clone().add(new T.Vector3(0, .8, 0)), true, 1); toast(tr('dog_wake')); sfx.bark();
+}
+function dogBite() {
+  DOG.biteCd = 3.5; DOG.state = 'wander'; DOG.tired = 1.6;
+  const lost = Math.round(R0.dmg * .1); R0.dmg -= lost; R0.bitten = (R0.bitten || 0) + 1;
+  scare(DOG.p, 1.1); sfx.bark(); shake(.25); toast(tr('dog_bite'));
+  if (lost) floatText('-$' + fmt(lost), C.p.clone().add(new T.Vector3(0, .6, 0)), true, 1);
+}
+function befriend() {
+  DOG.friend = 1; DOG.state = 'friend'; DOG.jobCd = 2.5; R0.friend = 1;
+  if (R0.reto && R0.reto.k === 'friend') R0.retoDone = 1;
+  burst(DOG.p.clone().add(new T.Vector3(0, .7, 0)), [0xff8fb0, 0xff5a4e, 0xffffff], 18, 1.2, .03); sfx.win(); toast(tr('dog_friend'));
+  floatText('♥', DOG.p.clone().add(new T.Vector3(0, .9, 0)), true);
+}
+function dogJob() {
+  let best = null, bd = 6;
+  for (const it of items) { if (!it.alive || !it.sleep || it.p.y > .8 || !inYard(it.p.x, it.p.z) || it.type === 'estambre') continue; const dd = Math.hypot(it.p.x - DOG.p.x, it.p.z - DOG.p.z); if (dd < bd) { bd = dd; best = {it, x:it.p.x, z:it.p.z}; } }
+  for (const F of FURNS) { if (!F.f.topple || F.state !== 'up' || !inYard(F.cx, F.cz)) continue; const dd = Math.hypot(F.cx - DOG.p.x, F.cz - DOG.p.z) - .5; if (dd < bd) { bd = dd; best = {F, x:F.cx, z:F.cz}; } }
+  return best;
+}
+function dogTick(dt) {
+  if (!DOG.on) return;
+  DOG.t += dt; DOG.biteCd -= dt; DOG.barkT -= dt; DOG.playCd -= dt; DOG.moving = 0;
+  const dx = C.p.x - DOG.p.x, dz = C.p.z - DOG.p.z, d = Math.hypot(dx, dz), catYard = inYard(C.p.x, C.p.z), high = C.p.y > .42;
+  const bark = () => { if (DOG.barkT > 0) return; DOG.barkT = .9; sfx.bark(); floatText(tr('dog_woof'), DOG.p.clone().add(new T.Vector3(0, .75, 0))); if (D.on && D.mode !== 'out') daniNoise(C.p); };
+  if (TW.bone && TW.bone.held && !DOG.friend && DOG.state !== 'sleep' && d < 1.3) { giveBone(); befriend(); }
+  if (DOG.state === 'sleep') {
+    if ((DOG.zz -= dt) < 0 && mode === 'play') { DOG.zz = 2.4; floatText('z Z z', DOG.p.clone().add(new T.Vector3(0, .55, 0))); }
+  } else if (DOG.friend) {
+    if (DOG.job) {
+      const J = DOG.job, reach = J.F ? Math.max(J.F.hx, J.F.hz) + .3 : .4, dd = dogMove(J.x, J.z, 3.4, dt); DOG.jobT += dt;
+      if (dd < reach) {
+        const fx = Math.sin(DOG.yaw), fz = Math.cos(DOG.yaw);
+        if (J.F) hitFurn(J.F, fx, fz, newChain(), 9);
+        else if (J.it.alive) { if (J.it.d.fr && J.it.p.y < .05) breakItem(J.it, newChain()); else knock(J.it, fx * 3, 2.6, fz * 3, newChain()); }
+        sfx.bark(); DOG.job = null; DOG.jobCd = rnd(3, 5);
+      } else if (DOG.jobT > 6) { DOG.job = null; DOG.jobCd = 2; }
+    } else {
+      if (d > 1.7) dogMove(C.p.x - dx / d * 1.1, C.p.z - dz / d * 1.1, d > 4 ? 3.6 : 2.4, dt); else DOG.yaw = lerpAng(DOG.yaw, Math.atan2(dx, dz), dt * 6);
+      if (R0.on && (DOG.jobCd -= dt) <= 0) { DOG.job = dogJob(); DOG.jobT = 0; if (!DOG.job) DOG.jobCd = 2; else floatText(tr('dog_go'), DOG.p.clone().add(new T.Vector3(0, .75, 0))); }
+    }
+  } else {
+    if (DOG.state !== 'yarn' && DOG.playCd <= 0) for (const it of items) if (it.alive && it.type === 'estambre' && !it.sleep && it.p.y < .25 && inYard(it.p.x, it.p.z) && Math.hypot(it.p.x - DOG.p.x, it.p.z - DOG.p.z) < 7) { DOG.state = 'yarn'; DOG.yarn = it; DOG.yarnT = 0; floatText(tr('dog_yarn'), DOG.p.clone().add(new T.Vector3(0, .75, 0))); break; }
+    if (DOG.state === 'yarn') {
+      const y = DOG.yarn; DOG.yarnT += dt;
+      if (!y || !y.alive || DOG.yarnT > 7 || !inYard(y.p.x, y.p.z)) { DOG.state = 'wander'; DOG.playCd = 4; }
+      else if (dogMove(y.p.x, y.p.z, 3.6, dt) < .35) { const a = DOG.yaw + rnd(-.6, .6); knock(y, Math.sin(a) * rnd(3, 4.5), 1.2, Math.cos(a) * rnd(3, 4.5), y.cid && chains[y.cid] ? y.cid : newChain()); sfx.bark(); }
+    } else if (DOG.tired > 0) { DOG.tired -= dt; }
+    else if (catYard && !high && d < 6.5 && C.stun <= 0 && DOG.biteCd <= 0 && !(TW.bone && TW.bone.held)) {
+      if (DOG.state !== 'chase') { DOG.state = 'chase'; DOG.chaseT = 0; bark(); }
+      DOG.chaseT += dt; dogMove(C.p.x, C.p.z, 3.0 + .08 * Math.min(R0.day, 8), dt);
+      if (d < .45) dogBite(); else if (DOG.chaseT > 5.5) { DOG.tired = 2; DOG.state = 'wander'; floatText(tr('dog_tired'), DOG.p.clone().add(new T.Vector3(0, .75, 0))); }
+    } else if (d < 3.2 && (high || !catYard) && (catYard || d < 2)) {
+      DOG.state = 'bark'; if (d > .75) dogMove(C.p.x, C.p.z, 2.6, dt); else DOG.yaw = lerpAng(DOG.yaw, Math.atan2(dx, dz), dt * 8); bark();
+    } else {
+      DOG.state = 'wander';
+      if (!DOG.tgt || (DOG.tgtT -= dt) < 0 || Math.hypot(DOG.tgt[0] - DOG.p.x, DOG.tgt[1] - DOG.p.z) < .3) {
+        const yr = ROOMS.filter(r => r.yard), r = pick(yr); DOG.tgt = [rnd(r.r[0] + .5, r.r[1] - .5), rnd(r.r[2] + .5, r.r[3] - .5)]; DOG.tgtT = rnd(3, 6); DOG.sitT = rnd(0, 1) < .4 ? rnd(1, 2.5) : 0;
+      }
+      if (DOG.sitT > 0) DOG.sitT -= dt; else dogMove(DOG.tgt[0], DOG.tgt[1], 1.3, dt);
+    }
+  }
+  dogPose();
+}
+function dogPose() {
+  const u = dog.userData, now = performance.now() / 1000, sp = DOG.moving || 0, sw = Math.sin(DOG.walk) * Math.min(1, sp / 2) * .8;
+  dog.position.set(DOG.p.x, 0, DOG.p.z); dog.rotation.y = DOG.yaw;
+  const sleep = DOG.state === 'sleep';
+  u.legs[0].rotation.x = sleep ? -1.45 : sw; u.legs[3].rotation.x = sleep ? 1.45 : sw; u.legs[1].rotation.x = sleep ? -1.45 : -sw; u.legs[2].rotation.x = sleep ? 1.45 : -sw;
+  dog.position.y = sleep ? -.16 : 0;
+  u.head.rotation.x = sleep ? .35 : (DOG.state === 'bark' && DOG.barkT > .6 ? -.35 : 0);
+  u.tail.rotation.y = Math.sin(now * (DOG.friend || DOG.state === 'yarn' ? 22 : DOG.state === 'chase' ? 14 : 4)) * (sleep ? .05 : .5);
+  u.tail.rotation.x = DOG.state === 'chase' || DOG.friend ? -.4 : .2;
+  u.ears.forEach((e, i) => e.rotation.z = (i ? -1 : 1) * (.15 + (sp > 2.5 ? Math.sin(now * 18 + i) * .3 : 0)));
+}
+/* ---------- el hueso ---------- */
+const boneGeo = (() => { const m = new VOX.Model(); m.box(-4, 0, 0, 3, 0, 0, 0xfff6e6); for (const x of [-5, 4]) { m.box(x, -1, 0, x, 1, 0, 0xfff6e6); } m.box(-4, 0, -1, 3, 0, -1, 0xf1e6d2); return VOX.mesh(m, .025, [0, 0, 0]); })();
+function giveBone() { const B2 = TW.bone; if (!B2) return; B2.held = 0; B2.given = 1; dog.userData.head.add(B2.m); B2.m.position.set(0, -.04, .27); B2.m.rotation.set(0, 0, 0); }
+function boneTick(dt) {
+  const B2 = TW.bone; if (!B2 || B2.held || B2.given) return;
+  const now = performance.now() / 1000; B2.m.position.set(B2.p.x, B2.p.y + .06 + Math.sin(now * 3) * .03, B2.p.z); B2.m.rotation.y = now;
+  if (Math.random() < .05) burst(B2.m.position.clone(), [0xffffff, PAL.sun], 1, .4, .015);
+  if (mode === 'play' && Math.hypot(C.p.x - B2.p.x, C.p.z - B2.p.z) < .4 && Math.abs(C.p.y - B2.p.y) < .4) {
+    B2.held = 1; michi.userData.head.add(B2.m); B2.m.position.set(0, -.03, .16); B2.m.rotation.set(0, Math.PI / 2, 0); sfx.coin(); toast(tr('bone_got'));
+  }
+}
 // rodea muebles: prueba direcciones cercanas hasta encontrar una libre
 const _sq = new T.Vector3();
 function steer(mx, mz) {
@@ -950,7 +1119,10 @@ const sfx = {
   keys:() => { for (let i = 0; i < 4; i++) tone(2400 + i * 300, 2200, .06, 'triangle', .04, i * .07); },
   thunder:() => { noise(1.6, 120, .6, 'lowpass'); noise(.5, 800, .2); },
   star:i => tone(700 + i * 200, 1400 + i * 300, .25, 'triangle', .07),
-  blip:who => { const f = {dani:520, michi:880, nar:300, boss:180, roomba:1300, tv:640, abuela:420}[who] || 500; tone(f * rnd(.95, 1.08), f * rnd(.9, 1.05), .045, who === 'boss' || who === 'roomba' ? 'square' : 'triangle', .025); },
+  blip:who => { const f = {dani:520, michi:880, nar:300, boss:180, roomba:1300, tv:640, abuela:420, toby:260}[who] || 500; tone(f * rnd(.95, 1.08), f * rnd(.9, 1.05), .045, who === 'boss' || who === 'roomba' || who === 'toby' ? 'square' : 'triangle', .025); },
+  bark:() => { tone(420, 260, .09, 'square', .05); noise(.08, 900, .12); tone(460, 280, .09, 'square', .045, .14); },
+  splash:() => { noise(.5, 1400, .35); noise(.3, 400, .2, 'lowpass'); },
+  whirr:() => tone(rnd(140, 170), rnd(150, 180), .25, 'sawtooth', .01),
   beep:() => { tone(1500, 1500, .09, 'square', .04); tone(1100, 1100, .12, 'square', .04, .12); },
   buzz:() => tone(rnd(180, 230), rnd(200, 260), .35, 'sawtooth', .012),
   popBig:() => { noise(.12, 2500, .5, 'highpass'); tone(900, 200, .08, 'square', .05); },
@@ -994,6 +1166,7 @@ function retoText(r) {
   if (r.k === 'break') return tr('reto_break', {n:r.n, c:Math.min(R0.broken || 0, r.n)});
   if (r.k === 'chain') return tr('reto_chain', {n:r.n});
   if (r.k === 'item') return tr('reto_item_' + r.id);
+  if (r.k === 'friend') return tr('reto_friend');
   return tr('reto_nocatch');
 }
 
@@ -1007,14 +1180,14 @@ function startRound(day, perk) {
   C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.yaw = Math.PI; C.zoom = 0; C.zoomCd = 0; C.ballCd = 0; C.stun = 0; camYaw = 0; camTgt.set(C.p.x, .3, C.p.z);
   setTime(def.night ? 'night' : (day % 2 === 0 ? 'gold' : 'day'));
   R.on = !!def.roomba && !def.boss; roomba.visible = R.on; R.p.set(CH.roombaStart[0], 0, CH.roombaStart[1]); R.tgt = null;
-  B.on = false; boss.visible = false;
-  D.blind = 0;
+  B.on = false; boss.visible = false; droneFx(false);
+  D.blind = 0; dogStart(def);
   if (def.visit) R0.events.push({t:rnd(.35, .6) * R0.left, k:'visit'});
   if (def.storm) for (let t = 6; t < R0.left - 4; t += rnd(7, 12)) R0.events.push({t, k:'storm'});
   twistSetup(def);
   const go = () => {
   C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.yaw = Math.PI; camYaw = 0; camTgt.set(C.p.x, .3, C.p.z); dani.visible = false; roomba.visible = R.on; boss.visible = false; boss.rotation.set(0, 0, 0);
-  setMode('play'); applyLang();
+  setMode('play'); applyLang(); if (DOG.on) dogStart(def);
   $('hdayn').textContent = tr('day_n', {n:day}); $('hdayt').textContent = dayTitle(day);
   if (def.boss) { R0.phase = 'play'; R0.on = true; startBoss(); say(tr('boss_say'), tr('boss_name')); D.on = false; dani.visible = false; }
   else { daniEnter(null, 0); D.p.set(ENTRY[ENTRY.length - 1][0], 0, ENTRY[ENTRY.length - 1][1]); D.path = []; D.mode = 'look'; D.t = 2.6; D.yaw = Math.PI; D.onDone = () => { daniLeave(); }; say(tr('bye_' + Math.min(day, 7))); setMood(def.night ? 'night' : 'day'); }
@@ -1073,7 +1246,7 @@ function endRound() {
 }
 function showResults(st, bonus, earned, prev) {
   setMode('results'); setMood('hub');
-  D.on = false; dani.visible = false; visCone.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false;
+  D.on = false; dani.visible = false; visCone.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false; dogRest();
   const r = R0, line = r.boss ? (r.bossWin ? tr('boss_win_line') : tr('boss_lose_line')) : tr('react_' + st), cap = postCaption(st, r);
   snapReq = 1;
   $('res').innerHTML = `
@@ -1084,7 +1257,7 @@ function showResults(st, bonus, earned, prev) {
       <div><b>${r.broken}</b><span>${tr('res_broken')}</span></div>
       <div><b>x${r.chainBest || 1}</b><span>${tr('res_chain')}</span></div>
       <div><b>${r.topples}</b><span>${tr('res_topples')}</span></div>
-      <div><b>${r.caught}</b><span>${tr('res_caught')}</span></div>
+      <div><b>${r.caught + (r.bitten || 0)}</b><span>${tr('res_caught')}</span></div>
     </div>
     ${r.reto ? `<div class="rreto ${r.retoDone ? 'ok' : ''}">${r.retoDone ? '✓ ' + tr('reto_ok', {n:'$' + fmt(bonus)}) + ' · ' : '✗ '}${retoText(r.reto)}</div>` : ''}
     <div class="rpost"><div class="rph"><i>${tr('post_init')}</i><b>${tr('post_user')}</b><span>${tr('posted')}</span></div><p>${cap}</p><div class="rpl">♥ ${fmt(likesFor(r))} ${tr('likes')}</div><button class="buy" id="rShare">📸 ${tr('make_card')}</button></div>
@@ -1104,7 +1277,7 @@ let hubTab = 'up';
 function openHub() {
   setMode('hub'); setMood('hub'); renderHub();
   // escena tranquila de fondo: Michi en su camita
-  C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.sit = 5;
+  C.p.set(CAT_BED[0], 0, CAT_BED[1]); C.v.set(0, 0, 0); C.sit = 5; dogRest();
 }
 function renderHub() {
   const nd = S.day, def = dayDef(nd);
@@ -1171,7 +1344,7 @@ function openPerks(day) {
 function pauseGame() { if (mode !== 'play') return; setMode('pause'); renderPause(); }
 function renderPause() {
   $('pause').innerHTML = `<b class="ptitle">${tr('paused')}</b><div class="tabbody">${optionsHTML()}</div><div class="row"><button class="btn ghost" id="pQuit">${tr('quit_round')}</button><button class="btn" id="pRes">${tr('resume')}</button></div>`;
-  $('pRes').onclick = resume; $('pQuit').onclick = () => { twistClear(); R0.on = false; D.on = false; dani.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false; visCone.visible = false; openHub(); };
+  $('pRes').onclick = resume; $('pQuit').onclick = () => { twistClear(); R0.on = false; D.on = false; dani.visible = false; R.on = false; roomba.visible = false; B.on = false; boss.visible = false; visCone.visible = false; DOG.on = false; openHub(); };
   bindOptions($('pause'));
 }
 function resume() { setMode('play'); applyLang(); }
@@ -1299,6 +1472,8 @@ function twistSetup(def) {
       TW.balloons.push({m, x, y, z, ph:Math.random() * 6, c:BALLOON_C[ci], alive:1});
     }
   }
+  if (tw.includes('estambre')) for (const [x, y, z] of CH.yarn || []) makeItem('estambre', x, y, z);
+  if (tw.includes('hueso') && CH.bone) { const m = new T.Mesh(boneGeo, [VOX.MAT, VOX.GLOWMAT]); m.castShadow = true; scene.add(m); TW.bone = {m, p:new T.Vector3(...CH.bone), held:0, given:0}; }
   if (tw.includes('abuela')) {
     const g = new T.Group(), p = makePerson('abuela'); p.rotation.set(-Math.PI / 2, 0, 0); g.add(p);
     const GC = CH.gran; g.position.set(...GC.lie); g.rotation.y = GC.rot; scene.add(g);
@@ -1312,6 +1487,8 @@ function twistClear() {
   if (TW.balloons) TW.balloons.forEach(b => scene.remove(b.m));
   if (TW.gran) scene.remove(TW.gran.g);
   if (TW.slipper) scene.remove(TW.slipper.m);
+  if (TW.bone && TW.bone.m.parent) TW.bone.m.parent.remove(TW.bone.m);
+  droneFx(false);
   for (const k in TW) delete TW[k];
 }
 function flyTick(dt) {
@@ -1320,7 +1497,7 @@ function flyTick(dt) {
   F.m.visible = true; F.t -= dt;
   if (F.t <= 0 || F.p.distanceTo(F.tgt) < .15) {
     F.t = rnd(.8, 1.8); const a = rnd(0, Math.PI * 2), r = rnd(.6, 2.4);
-    F.tgt.set(clamp(C.p.x + Math.sin(a) * r, .6, 19.4), rnd(.35, 1.35), clamp(C.p.z + Math.cos(a) * r, .6, 12.4));
+    F.tgt.set(clamp(C.p.x + Math.sin(a) * r, CH.bounds[0] + .4, CH.bounds[1] - .4), rnd(.35, 1.35), clamp(C.p.z + Math.cos(a) * r, CH.bounds[2] + .4, CH.bounds[3] - .4));
   }
   const now = performance.now() / 1000, dx = F.tgt.x - F.p.x, dy = F.tgt.y - F.p.y, dz = F.tgt.z - F.p.z, d = Math.hypot(dx, dy, dz) || 1;
   F.p.x += dx / d * 2.4 * dt + Math.sin(now * 23) * .01; F.p.y += dy / d * 2.4 * dt + Math.sin(now * 31) * .008; F.p.z += dz / d * 2.4 * dt + Math.cos(now * 19) * .01;
@@ -1409,9 +1586,9 @@ function granTick(dt) {
 }
 function twistTick(dt) {
   if (R0.frenzy > 0) { R0.frenzy -= dt; document.body.classList.toggle('frenzy', R0.frenzy > 0); }
-  flyTick(dt); laserTick(dt); balloonsTick(dt); granTick(dt);
+  flyTick(dt); laserTick(dt); balloonsTick(dt); granTick(dt); boneTick(dt);
 }
-function twistIdle(dt) { flyTick(dt); balloonsTick(dt); if (TW.gran) TW.gran.p.position.y = 0; }
+function twistIdle(dt) { flyTick(dt); balloonsTick(dt); boneTick(dt); if (TW.gran) TW.gran.p.position.y = 0; }
 function twistPaw() {
   const fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), hand = new T.Vector3(C.p.x + fx * .3, C.p.y + .3, C.p.z + fz * .3);
   if (TW.fly && TW.fly.away <= 0 && TW.fly.p.distanceTo(hand) < .5) { C.paw = .28; C.pawCd = .32; sfx.swipe(); catchFly(); return true; }
@@ -1420,7 +1597,8 @@ function twistPaw() {
 }
 function twistLine(def) { return (def.tw || []).map(k => `<i class="tw">${tr('tw_' + k)}</i>`).join(''); }
 
-const STORY = CH.story({sh, catBed, placeDani, placeCat, faceTo, wave, talk, phone, shock, hug, resetPose, catHead, bossBob, setTime, setMood, dani, roomba, boss, michi, B, C, D, R0, TW, shake, burst, sfx, T, closeDoor:() => { doorTarget = 0; }, toby:() => DOG});
+function placeDog(x, z, yaw, st) { DOG.on = false; dog.visible = true; DOG.p.set(x, 0, z); DOG.yaw = yaw; DOG.state = st || 'wander'; DOG.moving = 0; DOG.friend = st === 'friend' ? 1 : 0; dogPose(); }
+const STORY = CH.story({dog, DOG, placeDog, dogPose, ring, sh, catBed, placeDani, placeCat, faceTo, wave, talk, phone, shock, hug, resetPose, catHead, bossBob, setTime, setMood, dani, roomba, boss, michi, B, C, D, R0, TW, shake, burst, sfx, T, closeDoor:() => { doorTarget = 0; }, toby:() => DOG});
 
 /* =================== la publicación de Dani =================== */
 function postCaption(st, r) { return r.boss ? (r.bossWin ? tr('post_boss') : tr('post_bosslose')) : tr('post_' + st); }
@@ -1481,7 +1659,7 @@ function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const t = now / 1000;
   if (mode === 'play') {
-    catTick(dt); itemsTick(dt); furnTick(dt); ballsTick(dt); daniTick(dt); roombaTick(dt); bossTick(dt); twistTick(dt); roundTick(dt);
+    catTick(dt); itemsTick(dt); furnTick(dt); ballsTick(dt); daniTick(dt); roombaTick(dt); bossTick(dt); dogTick(dt); twistTick(dt); roundTick(dt);
   } else {
     // en menús: Michi descansa en su camita
     michi.position.copy(C.p); michi.rotation.y = C.yaw; const u = michi.userData; u.tail.forEach((tl, i) => { tl.rotation.y = Math.sin(t * (mode === 'cine' ? 3 : 1.5) - i * .7) * .3; tl.rotation.x = .4; }); u.legs.forEach(l => l.rotation.x = 0);
@@ -1501,9 +1679,9 @@ function loop(now) {
 buildWalls(); wallCasters(); buildFloors(); buildShafts(); placeFurniture();
 doorCol = null;
 setupQuality(); setTime('gold');
-spawnItems(1);
+spawnItems(1); dogRest();
 applyLang(); renderTitle(); setMode('title');
 camYaw = .5;
 requestAnimationFrame(loop);
-window.__g = {hitBoss, TW, CINE, STORY, playCine, cineAdvance, cineSkip, catchFly, granWake, bossNav, DOORS, get lastSnap() { return lastSnap; }, renderer, scene, S:() => S, C, D, R, B, R0, items:() => items, FURNS, COL, startRound, endRound, openHub, setMode, get mode() { return mode; }, hitFurn, knock, newChain, paw, zoomies, camTick, setTime, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }};
+window.__g = {DOG, dog, befriend, dogBite, inYard, ROOMS, droneTick, hitBoss, TW, CINE, STORY, playCine, cineAdvance, cineSkip, catchFly, granWake, bossNav, DOORS, get lastSnap() { return lastSnap; }, renderer, scene, S:() => S, C, D, R, B, R0, items:() => items, FURNS, COL, startRound, endRound, openHub, setMode, get mode() { return mode; }, hitFurn, knock, newChain, paw, zoomies, camTick, setTime, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }};
 }
