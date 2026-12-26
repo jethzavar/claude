@@ -30,7 +30,18 @@ El centro del canal es el **bienestar, la empatía hacia los demás y el amor pr
 
 ## Ritmo y propósito (decidido dic 2026)
 - **Propósito:** aprender y compartir lo que aprende ("aprender en público"). No competir ni crecer a toda costa.
-- **Totalmente faceless:** sin rostro, **sin su voz y sin directos**. Jethzi es la cara; los videos son texto animado + escenas pixel art + música lo-fi (sin narración). Claude produce guiones, escenas, montaje y textos; ella elige el tema, lee las fuentes, revisa y publica.
+- **Faceless:** sin rostro y **sin directos**. Jethzi es la cara. **Narra con su propia voz** (grabada de día con el móvil); Claude escribe el guion y produce escenas, montaje, textos y música. Ella elige el tema, lee las fuentes, graba, revisa y publica.
 - **Descanso primero:** trabaja mié–dom de 1 pm a 7 pm; después se baña y duerme. Nada de trabajo del proyecto por la noche. Tiempo libre: lunes y martes y las mañanas de mié–dom.
 - **Ritmo ligero:** 1 pieza por semana (carrusel y/o Short de ~60 s publicado en YouTube Shorts, Reels y TikTok). Video largo como máximo 1 al mes, más adelante. Prueba de un mes y revisar.
-- Formato base del Short: 1080×1920, 12 fps pixelado, ~60 s, fuentes Jethzi Pixel + Pixelify Sans, transiciones de píxeles, Jethzi cambiando de expresión. Plantilla: `Jethzi_paquete/14_shorts/01_conocimiento_e_imaginacion/fuente_short.html`.
+- Formato base del Short: 1080×1920, 12 fps pixelado, ~60 s, sin barra de progreso ni etiquetas pequeñas arriba (le parecen típicas de IA), fuentes Jethzi Pixel + Pixelify Sans, transiciones de píxeles, Jethzi cambiando de expresión. Plantilla: `Jethzi_paquete/14_shorts/01_conocimiento_e_imaginacion/fuente_short.html`.
+
+## Cómo escribir guiones (sin rastros de IA)
+Escribir como habla ella: frases cortas, primera persona, coloquial y cálido.
+Evitar siempre:
+- "No es X, es Y" / "no se trata de X, sino de Y" y contrastes forzados.
+- Listas de tres por costumbre ("calma, curiosidad y conexión").
+- Arranques tipo "En un mundo donde…", "Imagina que…", "¿Alguna vez te has preguntado…?".
+- Palabras infladas: sumérgete, fascinante, viaje, transformador, clave, poderoso, profundo.
+- Rayas (—) y frases que cierran con moraleja resumida.
+- Preguntas retóricas en cadena y exclamaciones de entusiasmo.
+Preferir: contar lo que leyó y lo que le pasó al leerlo, dudas reales, ejemplos concretos y un cierre abierto.
