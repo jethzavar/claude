@@ -26,9 +26,9 @@ Regla: trabajar **una semana adelantada**, para tener colchón si una semana no 
 ## Enero 2027
 | Fecha | Pieza | Tema |
 |---|---|---|
-| jue 7 | Short 00 + carrusel de presentación | Hola, soy Jethzi: por qué existe este refugio |
+| jue 7 | Short 00 + carrusel de presentación | Un rincón tranquilo dentro del ruido (guion listo) |
 | lun 11 | Carrusel | Resumen de la presentación + pregunta a la comunidad |
-| jue 14 | Short 02 | Hábitos: cómo se forma un hábito en el cerebro (propósitos de año nuevo) |
+| jue 14 | Short 02 | Hábitos: cómo se forma un hábito en el cerebro (guion listo) |
 | lun 18 | Carrusel | Hábitos (resumen con fuentes) |
 | jue 21 | Short 01 | ¿Pueden salvarnos el conocimiento y la imaginación? (Fool Night) |
 | lun 25 | Carrusel 01 | Conocimiento e imaginación (ya hecho) |
