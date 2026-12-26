@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Silkscreen&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:JP;src:url(JethziPixel-Regular.ttf)}
+:root{--ink:#141216;--paper:#F4F1EA;--vio:#5B3FA8;--lil:#A77BFF;--aur:#6FF3E3;--lima:#D9FF3B;--rosa:#F2A7C8}
+body{margin:0;background:#888;display:flex;gap:20px}
+*{image-rendering:pixelated;box-sizing:border-box}
+.f{width:1080px;height:1920px;position:relative;overflow:hidden;flex:none}
+.a{position:absolute}.jp{font-family:JP;line-height:1.2}.bd{font-family:'Pixelify Sans'}.sk{font-family:Silkscreen}
+.mark{padding:0 14px;display:inline-block}
+.grid{background-color:var(--paper);background-image:linear-gradient(#e2ddd2 2px,transparent 2px),linear-gradient(90deg,#e2ddd2 2px,transparent 2px);background-size:44px 44px}
+.win{border:6px solid var(--ink);background:var(--paper);box-shadow:14px 14px 0 var(--ink)}
+.win .bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--ink);color:var(--paper);font:24px Silkscreen}
+.dlg{left:40px;top:1180px;width:1000px;height:400px}
+.dlg .face{position:absolute;left:18px;top:70px;width:300px;height:300px;background:#EDE6FA;border:5px solid var(--ink);overflow:hidden}
+.dlg .face img{width:420px;margin:-30px 0 0 -60px}
+.dlg .txt{position:absolute;left:350px;top:80px;width:610px;font:46px/1.35 'Pixelify Sans'}
+.cur{display:inline-block;width:22px;height:40px;background:var(--vio);vertical-align:-6px}
+</style></head><body>
+
+<!-- A: Jethzi habla -->
+<div class="f grid" id="fa">
+ <div class="a jp" style="left:60px;top:220px;font-size:110px;width:960px">¿Pueden salvarnos el <span class="mark" style="background:var(--aur)">conocimiento</span> y la <span class="mark" style="background:var(--lima)">imaginación</span>?</div>
+ <img class="a" src="pegatina_mariposa.png" style="left:780px;top:880px;width:220px;transform:rotate(12deg)">
+ <div class="a win dlg"><div class="bar"><span>jethzi.exe</span><span>_ □ ×</span></div>
+  <div class="face"><img src="duda_boca-abierta_ojos-abiertos.png"></div>
+  <div class="txt">Hace unos días escuché esta frase en un anime<span class="cur"></span></div></div>
+</div>
+
+<!-- B: retrato de Epicteto -->
+<div class="f" id="fb" style="background:#EDE6FA">
+ <div class="a win" style="left:120px;top:200px;width:620px;transform:rotate(-2deg)"><div class="bar"><span>retrato.png</span><span>_ □ ×</span></div><img src="epicteto_480x576.png" style="display:block;width:608px"></div>
+ <div class="a" style="left:520px;top:900px;background:var(--ink);color:var(--paper);padding:20px 28px;transform:rotate(2deg)">
+  <div class="jp" style="font-size:88px;color:var(--lima)">Epicteto</div>
+  <div class="bd" style="font-size:32px;white-space:nowrap">filósofo estoico · c. 50–135 d. C.</div></div>
+ <div class="a bd" style="left:60px;top:1150px;width:960px;font-size:30px;color:var(--vio)">No hay retratos de su época: esta es una interpretación, como los grabados antiguos que lo muestran con barba y bastón.</div>
+ <div class="a win dlg" style="top:1260px"><div class="bar"><span>jethzi.exe</span><span>_ □ ×</span></div>
+  <div class="face"><img src="revelacion_boca-cerrada_ojos-abiertos.png"></div>
+  <div class="txt">Epicteto enseñaba que lo que nos perturba son las opiniones que tenemos sobre las cosas.</div></div>
+ <div class="a sk" style="left:60px;top:1700px;font-size:24px;background:var(--paper);border:4px solid var(--ink);padding:10px 16px">Fuente: Epicteto, Enquiridión, cap. 5 (recopilado por Arriano)</div>
+</div>
+
+<!-- C: estudio citado -->
+<div class="f" id="fc" style="background:var(--ink)">
+ <div class="a win" style="left:60px;top:200px;width:960px"><div class="bar"><span>estudio.pdf</span><span>_ □ ×</span></div>
+  <div style="padding:30px 34px">
+   <div class="sk" style="font-size:26px;color:var(--vio);margin-bottom:14px">Science · 2010 · vol. 330, p. 932</div>
+   <div class="jp" style="font-size:66px;margin-bottom:18px">“A wandering mind is an unhappy mind”</div>
+   <div class="bd" style="font-size:36px;margin-bottom:26px">Matthew A. Killingsworth y Daniel T. Gilbert · Universidad de Harvard</div>
+   <div style="display:flex;gap:20px">
+    <div style="flex:1;background:var(--aur);border:5px solid var(--ink);padding:18px"><div class="jp" style="font-size:88px">2250</div><div class="bd" style="font-size:30px">adultos respondieron en una app del iPhone</div></div>
+    <div style="flex:1;background:var(--lima);border:5px solid var(--ink);padding:18px"><div class="bd" style="font-size:88px;font-weight:700;line-height:1.2">46,9 %</div><div class="bd" style="font-size:30px">de las veces estaban pensando en otra cosa</div></div>
+   </div></div></div>
+ <div class="a win dlg" style="top:1180px"><div class="bar"><span>jethzi.exe</span><span>_ □ ×</span></div>
+  <div class="face"><img src="calma_boca-abierta_ojos-abiertos.png"></div>
+  <div class="txt">Y en esos ratos la gente decía sentirse menos feliz.</div></div>
+</div>
+</body></html>
