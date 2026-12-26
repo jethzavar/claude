@@ -1,11 +1,11 @@
-# Plan ligero · aprender en público
+# Plan ligero · aprender en público (faceless, sin voz, sin directos)
 
 Propósito: aprender y compartir lo que aprendo. A mi ritmo, de día, sin quitarme mi vida.
 
 ## Ritmo semanal (prueba de 1 mes)
 - **Mañanas libres (mié–dom, antes de la 1 pm):** leer 20–30 min y tomar notas en Zotero/Obsidian.
-- **Lunes o martes:** armar 1 carrusel con lo que aprendí esa semana (1–2 h). Programarlo en Meta Business Suite.
-- **Opcional:** 1 directo de día (lun o mar), tipo "El Laboratorio: leo y comento en voz alta".
+- **Lunes o martes:** contarle a Claude qué aprendí y revisar el borrador de 1 carrusel con lo que aprendí esa semana (1–2 h). Programarlo en Meta Business Suite.
+- **Claude produce** el carrusel y el Short (texto animado + pixel art + música, sin voz) a partir de lo que leí. Yo reviso y publico el mismo Short en YouTube Shorts, Reels y TikTok.
 - **Noches:** libres. Sin excepciones.
 
 ## Formato del carrusel "Cuaderno de Jethzi"

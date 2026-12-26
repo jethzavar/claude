@@ -20,3 +20,16 @@ Apunta aquí cada idea en cuanto aparezca. Formato: frase o pregunta · de dónd
 **Cierre posible:** no nos "salvan", pero nos dan herramientas: entender lo que nos pasa y poder imaginar algo distinto. Prueba esto si te sirve. Recordatorio de salud mental.
 
 **Fuentes a buscar:** estudios sobre reevaluación cognitiva (James Gross), red neuronal por defecto (Marcus Raichle), imaginación episódica futura (Schacter y Addis), textos budistas introductorios, Manual de Epicteto.
+
+---
+
+## Ideas del nicho "mente y psicología" (inspiradas en una lista de nichos, dic 2026)
+Adaptadas al tono del refugio (preguntas, no promesas):
+- Sesgos mentales: "El error que comete tu cerebro cada día".
+- Sueños: "¿Por qué soñamos que nos caemos?".
+- Memoria: "¿Por qué olvidamos lo que acabamos de leer?".
+- Hábitos: "Cómo se forma un hábito en el cerebro (y por qué cuesta tanto)".
+- Estoicismo: "Lo que hacía un estoico al levantarse".
+- El cerebro y el miedo: "Qué pasa en tu cabeza cuando tienes miedo".
+- Mitología: Psique y Eros, el loto de Lakshmi (símbolos, no dogmas).
+- Videojuegos: espiritualidad y calma en los videojuegos.

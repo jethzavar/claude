@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Silkscreen&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:JP;src:url(JethziPixel-Regular.ttf)}
+:root{--ink:#141216;--paper:#F4F1EA;--vio:#5B3FA8;--lil:#A77BFF;--aur:#6FF3E3;--lima:#D9FF3B;--rosa:#F2A7C8}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+*{image-rendering:pixelated;box-sizing:border-box}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.a{position:absolute}
+.jp{font-family:JP;line-height:1.2}
+.bd{font-family:'Pixelify Sans';font-variant-ligatures:none}
+.sk{font-family:Silkscreen}
+.mark{padding:0 14px;display:inline-block}
+.grid{background-color:var(--paper);background-image:linear-gradient(#e2ddd2 2px,transparent 2px),linear-gradient(90deg,#e2ddd2 2px,transparent 2px);background-size:44px 44px}
+.card{background:var(--paper);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:28px 32px}
+.win{border:6px solid var(--ink);background:var(--ink);box-shadow:14px 14px 0 var(--ink)}
+.win .bar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:var(--paper);font:24px Silkscreen}
+.jet{width:420px}
+#wipe{position:absolute;inset:0;pointer-events:none}
+.hd{left:60px;top:150px;font-size:28px}
+.prog{position:absolute;left:60px;top:110px;height:12px;background:var(--lima)}
+</style></head><body>
+
+<!-- S1 portada -->
+<div class="sc grid" id="s1" data-s="0" data-e="6.5">
+ <div class="a sk hd" style="color:var(--vio)">cuaderno de jethzi · 01</div>
+ <div class="a jp" style="left:60px;top:260px;font-size:121px;width:980px;color:var(--ink)">
+  <span data-in="0.2" data-type>¿Pueden salvarnos el</span><br>
+  <span data-in="1.3" data-pop class="mark" style="background:var(--aur)">conocimiento</span><br>
+  <span data-in="2.0" data-type>y la</span><br>
+  <span data-in="2.5" data-pop class="mark" style="background:var(--lima)">imaginación</span><span data-in="3.0" data-pop>?</span></div>
+ <img class="a" data-in="3.4" data-pop src="pegatina_mariposa.png" style="left:70px;top:1020px;width:250px;transform:rotate(-12deg)">
+ <img class="a jet" data-in="3.6" data-pop data-jet="duda" style="left:560px;top:960px">
+ <div class="a sk" data-in="4.6" data-pop style="left:80px;top:1400px;font-size:34px;background:var(--rosa);border:5px solid var(--ink);padding:12px 20px;transform:rotate(-2deg)">lo leí para ti ↓</div>
+</div>
+
+<!-- S2 frase -->
+<div class="sc" id="s2" data-s="6.5" data-e="14" style="background:var(--ink)">
+ <div class="a sk hd" style="color:var(--lil)">lo escuché en una serie</div>
+ <div class="a jp" style="left:50px;top:230px;font-size:242px;color:var(--vio)">“</div>
+ <div class="a bd" style="left:80px;top:470px;width:920px;font-size:72px;line-height:1.3;color:var(--paper)"><span data-in="0.3" data-words>El conocimiento y la imaginación nos salvarán del sufrimiento, nutriendo nuestras vidas.</span></div>
+ <div class="a jp" data-in="4.2" data-pop style="left:80px;top:1060px;font-size:121px"><span class="mark" style="background:var(--lima);color:var(--ink)">¿Será verdad?</span></div>
+ <img class="a jet" data-in="4.8" data-pop data-jet="revelacion" style="left:580px;top:1230px">
+</div>
+
+<!-- S3 saber filosofía -->
+<div class="sc grid" id="s3" data-s="14" data-e="23">
+ <div class="a sk hd" style="color:var(--vio)">1 · saber</div>
+ <div class="a jp" style="left:60px;top:240px;font-size:88px;width:980px">
+  <span data-in="0.1" data-type>A veces no nos duele solo lo que pasa, sino</span><br><span data-in="1.8" data-pop class="mark" style="background:var(--aur)">cómo lo leemos</span></div>
+ <div class="a card bd" data-in="2.6" data-slide="-1" style="left:60px;top:760px;width:760px;font-size:46px;line-height:1.4;transform:rotate(-1deg)">El filósofo estoico <b style="color:var(--vio)">Epicteto</b>, hace casi 2000 años: “No nos perturban las cosas, sino las opiniones que tenemos sobre ellas”.</div>
+ <div class="a card bd" data-in="5.0" data-slide="1" style="left:220px;top:1200px;width:800px;font-size:46px;line-height:1.4;transform:rotate(1.2deg)">El <b style="color:var(--vio)">budismo</b> dice algo parecido: buena parte del sufrimiento nace de no ver con claridad.</div>
+ <img class="a" data-in="5.6" data-pop src="pegatina_loto.png" style="left:40px;top:1340px;width:200px;transform:rotate(-10deg)">
+ <div class="a sk" data-in="6.2" data-pop style="left:60px;top:1560px;font-size:24px;border:4px solid var(--ink);padding:8px 14px;background:var(--paper)">Epicteto, Enquiridión 5</div>
+</div>
+
+<!-- S4 reevaluar -->
+<div class="sc" id="s4" data-s="23" data-e="33" style="background:var(--ink)">
+ <div class="a" style="left:0;top:0;width:1080px;height:420px;background:var(--vio)"></div>
+ <div class="a sk hd" style="color:var(--paper)">1 · saber · ¿y la ciencia?</div>
+ <div class="a jp" data-in="0.2" data-pop style="left:50px;top:230px;font-size:143px;color:var(--lima)">reevaluar</div>
+ <div class="a bd" style="left:60px;top:480px;width:960px;font-size:50px;line-height:1.4;color:var(--paper)"><span data-in="0.8" data-words>La psicología lo llama reevaluación cognitiva: cambiar cómo interpretas una situación.</span></div>
+ <div class="a jp" data-in="3.4" data-pop style="left:60px;top:820px;font-size:66px;color:var(--aur)">esconder la emoción</div>
+ <div class="a" data-in="3.6" data-pop style="left:60px;top:920px;width:900px;height:70px;border:5px solid var(--paper)"><div data-bar="0.85,0.85" style="height:100%;background:var(--aur)"></div></div>
+ <div class="a jp" data-in="4.6" data-pop style="left:60px;top:1060px;font-size:66px;color:var(--lima)">reinterpretarla</div>
+ <div class="a" data-in="4.8" data-pop style="left:60px;top:1160px;width:900px;height:70px;border:5px solid var(--paper)"><div data-bar="0.85,0.35" data-bs="5.4" style="height:100%;background:var(--lima)"></div></div>
+ <div class="a bd" data-in="6.8" data-pop style="left:60px;top:1290px;width:900px;font-size:40px;line-height:1.35;color:var(--paper)">En los estudios de James Gross, reinterpretar suele bajar más la emoción negativa que esconderla.</div>
+ <div class="a sk" data-in="7.2" data-pop style="left:60px;top:1470px;font-size:22px;color:var(--lil)">Gross 1998 · Gross y John 2003</div>
+</div>
+
+<!-- S5 imaginar -->
+<div class="sc" id="s5" data-s="33" data-e="43" style="background:#EDE6FA">
+ <div class="a sk hd" style="color:var(--vio)">2 · imaginar</div>
+ <div class="a jp" style="left:60px;top:230px;font-size:99px"><span data-in="0.1" data-type>La imaginación tiene</span><br><span data-in="1.4" data-pop class="mark" style="background:var(--ink);color:var(--aur)">dos caras</span></div>
+ <div class="a win" data-in="2.0" data-pop style="left:60px;top:620px;width:960px;transform:rotate(-1.5deg)"><div class="bar"><span>imaginar.exe</span><span>_ □ ×</span></div><div style="width:948px;height:420px;overflow:hidden"><img data-pan src="escena_metamorfosis_1920x1080.png" style="width:1300px;display:block;margin-top:-150px"></div></div>
+ <div class="a bd" data-in="3.0" data-pop style="left:60px;top:1140px;width:960px;font-size:44px;line-height:1.4"><b style="color:var(--vio)">Refugio:</b> usamos casi la misma red del cerebro para recordar y para imaginar el futuro.</div>
+ <div class="a bd" data-in="5.6" data-pop style="left:60px;top:1330px;width:960px;font-size:44px;line-height:1.4"><b style="color:var(--vio)">Rumiación:</b> pasamos casi la mitad del tiempo pensando en otra cosa, y ahí solemos sentirnos peor.</div>
+ <div class="a sk" data-in="6.2" data-pop style="left:60px;top:1530px;font-size:22px;color:var(--vio)">Schacter y Addis 2007 · Killingsworth y Gilbert 2010</div>
+</div>
+
+<!-- S6 no sé -->
+<div class="sc grid" id="s6" data-s="43" data-e="51">
+ <div class="a sk hd" style="color:var(--vio)">aprendiendo en voz alta</div>
+ <div class="a jp" data-in="0.1" data-pop style="left:60px;top:240px;font-size:121px">Lo que<br><span class="mark" style="background:var(--rosa)">aún no sé</span></div>
+ <div class="a bd" style="left:60px;top:600px;width:960px;font-size:50px;line-height:1.4">
+  <div data-in="1.3" data-pop style="margin-bottom:40px">✦ ¿Saber más <b style="color:var(--vio)">siempre</b> alivia? A veces pesa.</div>
+  <div data-in="3.0" data-pop style="margin-bottom:40px">✦ ¿Cuándo imaginar es <b style="color:var(--vio)">descansar</b> y cuándo es <b style="color:var(--vio)">huir</b>?</div>
+  <div data-in="4.7" data-pop>✦ Muchos estudios son con universitarios de EE. UU. ¿Pasará igual aquí?</div></div>
+ <img class="a jet" data-in="5.6" data-pop data-jet="calma" style="left:600px;top:1180px">
+</div>
+
+<!-- S7 cierre -->
+<div class="sc" id="s7" data-s="51" data-e="61" style="background:var(--vio)">
+ <div class="a sk hd" style="color:var(--paper)">por ahora creo que…</div>
+ <div class="a bd" style="left:60px;top:240px;width:960px;font-size:60px;line-height:1.35;color:var(--paper)"><span data-in="0.2" data-words>No nos “salvan”. Pero nos dan dos herramientas: entender lo que nos pasa e imaginar algo distinto.</span></div>
+ <div class="a card" data-in="3.6" data-slide="-1" style="left:60px;top:720px;width:940px;transform:rotate(-1deg)">
+  <div class="jp" style="font-size:66px;margin-bottom:16px">prueba esto si te sirve</div>
+  <div class="bd" style="font-size:46px;line-height:1.4">Cuando algo te duela, pregúntate: <b style="color:var(--vio)">¿qué otra forma hay de leer esto?</b></div></div>
+ <div class="a bd" data-in="5.8" data-pop style="left:60px;top:1150px;width:560px;font-size:46px;line-height:1.35;color:var(--paper)">¿Y a ti qué te ayuda más: <span style="color:var(--lima)">saber</span> o <span style="color:var(--aur)">imaginar</span>? Te leo ↓</div>
+ <img class="a jet" data-in="6.2" data-pop data-jet="sonrisa" style="left:660px;top:1170px;width:380px">
+ <img class="a" data-in="7.0" data-pop src="logo_mediano.png" style="left:60px;top:1420px;width:330px">
+ <div class="a bd" data-in="7.4" data-pop style="left:60px;top:1590px;width:560px;font-size:26px;line-height:1.35;color:#D8CCF5">No sustituye la terapia. Fuentes en la descripción.</div>
+</div>
+
+<div class="prog" id="prog"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<script>
+const FPS=12,DUR=61;
+const B=[6.5,14,23,33,43,51];
+function hash(a,b){let h=(a*73856093)^(b*19349663);h=(h^(h>>>13))*1274126177;return ((h^(h>>>16))>>>0)/4294967296}
+// prepare typewriter and words
+document.querySelectorAll('[data-type],[data-words]').forEach(e=>{e.dataset.full=e.textContent;});
+document.querySelectorAll('[data-jet]').forEach(e=>{e.src=e.dataset.jet+'_boca-cerrada_ojos-abiertos.png'});
+function stepPop(u){ // u seconds since in
+ if(u<0)return null; const f=Math.floor(u*FPS); return [0.6,1.12,0.96,1][Math.min(f,3)];}
+window.render=function(t){
+ document.querySelectorAll('.sc').forEach(sc=>{const s=+sc.dataset.s,e=+sc.dataset.e;const on=t>=s&&t<e;sc.style.display=on?'block':'none';if(!on)return;const u=t-s;
+  sc.querySelectorAll('[data-in]').forEach(el=>{const d=u-(+el.dataset.in);
+   if(el.dataset.full!==undefined){
+    if('type' in el.dataset){const n=Math.max(0,Math.floor(d*28));el.textContent=el.dataset.full.slice(0,n);}
+    else{const w=el.dataset.full.split(' ');const n=Math.max(0,Math.floor(d*5));el.textContent=w.slice(0,n).join(' ');}
+    el.style.visibility='visible';return}
+   if(d<0){el.style.visibility='hidden';return}
+   el.style.visibility='visible';
+   const base=(el.style.transform||'').replace(/ ?scale\([^)]*\)| ?translateX\([^)]*\)/g,'');
+   if('pop' in el.dataset){const k=stepPop(d);el.style.transform=base+` scale(${k})`;}
+   if(el.dataset.slide){const f=Math.min(Math.floor(d*FPS),4);const off=[1,0.5,0.2,0.05,0][f]*1100*(+el.dataset.slide);el.style.transform=base+` translateX(${off}px)`;}
+  });
+  sc.querySelectorAll('[data-bar]').forEach(b=>{const [a,z]=b.dataset.bar.split(',').map(Number);const bs=+(b.dataset.bs||0);const k=Math.min(1,Math.max(0,(u-bs)/2));const v=a+(z-a)*k;b.style.width=(Math.round(v*890/22)*22)+'px'});
+  sc.querySelectorAll('[data-pan]').forEach(p=>{p.style.transform=`translateX(${-Math.round(u*34/4)*4}px)`});
+  sc.querySelectorAll('[data-jet]').forEach(j=>{const fr=Math.floor(t*FPS);const blink=(fr%38)>=36;j.src=j.dataset.jet+'_boca-cerrada_ojos-'+(blink?'cerrados':'abiertos')+'.png';
+   const bob=(Math.floor(t*2)%2)*8;const base=(j.style.transform||'').replace(/ ?translateY\([^)]*\)/g,'');j.style.transform=base+` translateY(${-bob}px)`});
+ });
+ document.getElementById('prog').style.width=(Math.round(t/DUR*960/12)*12)+'px';
+ // pixel wipe
+ const c=document.getElementById('wipe').getContext('2d');c.clearRect(0,0,1080,1920);
+ for(const b of B){const d=t-b;if(Math.abs(d)<0.42){const cov=1-Math.abs(d)/0.42;const S=120;
+  for(let y=0;y<16;y++)for(let x=0;x<9;x++){if(hash(x+b*7,y)<cov){c.fillStyle=['#5B3FA8','#A77BFF','#6FF3E3','#141216'][Math.floor(hash(y,x+b)*4)];c.fillRect(x*S,y*S,S,S)}}}}
+ // fades at start/end
+ if(t>DUR-0.6){c.fillStyle=`rgba(20,18,22,${Math.min(1,(t-(DUR-0.6))/0.6)})`;c.fillRect(0,0,1080,1920)}
+};
+render(0);window.ready=1;
+</script></body></html>
