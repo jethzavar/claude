@@ -1,0 +1,20 @@
+[
+ {"sc":"plaza","t":"Si buscas frases sobre hábitos, tarde o temprano te encuentras con esta:","pre":1.0,"post":0.5},
+ {"sc":"plaza","t":"Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.","quote":1,"post":0.6},
+ {"sc":"plaza","t":"Casi siempre aparece firmada por Aristóteles.","sign":1,"post":0.5},
+ {"sc":"plaza","t":"Pues no la escribió él.","jet":"revelacion","stamp":1,"post":0.8},
+ {"sc":"oficina","t":"La escribió Will Durant, un historiador estadounidense, en mil novecientos veintiséis.","pre":0.6,"post":0.4,"card":"durant"},
+ {"sc":"oficina","t":"Estaba resumiendo las ideas de Aristóteles en su libro The Story of Philosophy, y con los años la gente empezó a citar el resumen como si fuera el original.","card":"libro","post":0.6},
+ {"sc":"internet","t":"Me hizo gracia, porque es justo lo que pasa con muchas cosas en internet.","pre":0.4,"post":0.3},
+ {"sc":"internet","t":"Alguien resume, otro copia, y al final nadie va al libro.","post":1.2},
+ {"sc":"plaza2","t":"Lo que Aristóteles sí escribió está en la Ética a Nicómaco, en el libro segundo.","pre":0.5,"card":"etica","post":0.4},
+ {"sc":"obra","t":"Dice, más o menos, que nadie nace justo o valiente. Que nos volvemos justos haciendo cosas justas, igual que alguien se vuelve constructor construyendo, o músico tocando la lira.","pre":0.4,"post":0.6},
+ {"sc":"obra","t":"A mí esa idea me tranquiliza. Si el carácter se practica, entonces nadie está terminado.","jet":"calma","post":0.8},
+ {"sc":"huerto","t":"En el budismo hay una palabra que va por el mismo lado.","pre":0.6,"post":0.3},
+ {"sc":"huerto","t":"En pali, la lengua de los textos budistas más antiguos, la meditación se llama muchas veces bhávana.","card":"pali","post":0.3},
+ {"sc":"huerto","t":"Y bhávana quiere decir cultivar. Hacer crecer.","post":0.5},
+ {"sc":"huerto","t":"Lo que se cultiva no aparece de golpe. Se riega todos los días, un poquito.","montage":1,"post":1.6},
+ {"sc":"estudio","t":"Y más de dos mil años después de Aristóteles, un psicólogo llamado William James escribió un capítulo entero sobre el hábito.","pre":0.6,"card":"james","post":0.4},
+ {"sc":"estudio","t":"Decía que lo más importante de la educación es convertir nuestro sistema nervioso en un aliado y no en un enemigo.","card":"jamesbook","post":0.6},
+ {"sc":"estudio","t":"Un aliado. Me gustó pensarlo así. Como alguien que te ayuda cuando tú ya estás cansada.","jet":"sonrisa","post":1.6}
+]
