@@ -58,3 +58,4 @@ Preferir: contar lo que leyó y lo que le pasó al leerlo, dudas reales, ejemplo
 - **Fondos planos**: colores lisos, sin contornos gruesos. Lo único detallado es Jethzi.
 - Movimiento natural: lluvia que cae desde arriba con gotas al azar en la misma dirección; el sol da la vuelta completa solo en los montajes de días (sale por la izquierda detrás de las colinas, se oculta por la derecha); en escenas normales queda fijo y alto. La cascada cae de arriba abajo y sale del centro de la montaña.
 - Música de fondo suave, unos 12 dB por debajo de la voz.
+- **Un solo mapa del valle** (`Jethzi_paquete/16_serie/valle_mapa.py`): montaña, cascada, colinas y las tres casas (polilla a la izquierda, vecinos de techo granate y azul) siempre en el mismo sitio y al mismo tamaño en todas las escenas exteriores.

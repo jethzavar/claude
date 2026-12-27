@@ -58,9 +58,9 @@ Y bhāvanā quiere decir cultivar. / Hacer crecer.
 
 [ESCENA] Un huerto: alguien riega una plantita cada mañana; la planta crece en saltos pequeños.
 
-No se trata de una cosa que tienes o no tienes. / Es algo que se riega todos los días, / un poquito.
+Lo que se cultiva no aparece de golpe. / Se riega todos los días, / un poquito.
 
-Y casi dos mil trescientos años después de Aristóteles, / un psicólogo llamado William James / escribió un capítulo entero sobre el hábito.
+Y más de dos mil años después de Aristóteles, / un psicólogo llamado William James / escribió un capítulo entero sobre el hábito.
 Decía que lo más importante de la educación / es convertir nuestro sistema nervioso en un aliado / y no en un enemigo.
 [FUENTE] James, W. (1890). The Principles of Psychology, vol. 1, cap. 4: "Habit". Henry Holt. · retrato: William James (1842–1910)
 

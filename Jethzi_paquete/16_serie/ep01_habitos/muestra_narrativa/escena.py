@@ -124,6 +124,9 @@ def render(t,fi,state):
             if (y-int(t*16)+x*3)%6==0: d.point((x,y),fill=wd)
     d.ellipse((219,108,231,114),fill=wf)
     d.ellipse((-40,92,140,140),fill=hexc('#3F8F55'));d.ellipse((120,96,360,150),fill=hexc('#378049'))
+    from valle_mapa import HOUSES,house as vhouse
+    for (nx,ny,roof) in HOUSES[1:]:
+        vhouse(d,nx,ny,roof,wall=hexc('#D8D2E4'),lit=(rain or tod>0.75),hexc=hexc)
     # house
     hx,hy=HOUSE
     d.rectangle((hx,hy+6,hx+22,hy+26),fill=hexc('#F4F1EA'));d.rectangle((hx+17,hy+6,hx+22,hy+26),fill=hexc('#DCD6E8'))

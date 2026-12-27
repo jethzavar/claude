@@ -149,20 +149,21 @@ def sceneC(t,u):
         x,y=random.randint(0,319),random.randint(0,90)
         if (i*7+int(t*3))%9:d.point((x,y),fill=PAPER if i%3 else LIMA)
     d.ellipse((262,18,276,32),fill=PAPER);d.ellipse((266,15,280,29),fill=NIGHT[0])
-    d.polygon([(120,122),(185,58),(206,72),(222,64),(300,122)],fill=hx('#1E3B33'))
-    d.polygon([(185,58),(205,71),(205,122),(185,122)],fill=hx('#18312B'))
-    d.rectangle((205,72,207,118),fill=hx('#5C7FA8'))
-    d.ellipse((-60,104,170,170),fill=hx('#234A36'));d.ellipse((120,108,380,175),fill=hx('#1F4331'))
-    d.rectangle((0,140,W,H),fill=hx('#1B3A2B'))
-    house(d,26,118,hx('#C9C2DA'),hx('#4A3290'))
-    house(d,150,112,hx('#B8B0CC'),hx('#7A3E6A'))
-    house(d,240,116,hx('#B8B0CC'),hx('#3E6A7A'))
+    from valle_mapa import MOUNTAIN,MOUNTAIN_SHADE,HOUSES,HILLS,house as vhouse
+    d.polygon(MOUNTAIN,fill=hx('#1E3B33'));d.polygon(MOUNTAIN_SHADE,fill=hx('#18312B'))
+    d.rectangle((224,66,226,112),fill=hx('#5C7FA8'))
+    for y in range(66,112):
+        if (y-int(t*16))%6==0:d.point((225,y),fill=hx('#3E5A80'))
+    d.ellipse(HILLS[0],fill=hx('#234A36'));d.ellipse(HILLS[1],fill=hx('#1F4331'))
+    d.rectangle((0,112,W,H),fill=hx('#1B3A2B'))
+    for i,(nx,ny,roof) in enumerate(HOUSES):
+        vhouse(d,nx,ny,roof,wall=hx('#C9C2DA') if i==0 else hx('#B8B0CC'),lit=True,hexc=hx)
     # neighbours in windows
     j=int(t*4)%2
-    d.rectangle((157,121-j,159,124-j),fill=INK);d.point((158,119-j),fill=INK)
-    d.rectangle((247,125,249,129),fill=INK);d.point((248,123),fill=INK);d.rectangle((250,125,252,127),fill=ROSA if int(t)%3 else PAPER)
+    d.rectangle((152,107-j,154,109-j),fill=INK);d.point((153,105-j),fill=INK)
+    d.rectangle((264,109,265,111),fill=INK);d.point((264,107),fill=INK);d.rectangle((266,109,267,110),fill=ROSA if int(t)%3 else PAPER)
     # polilla on the step, looking at the neighbours
-    polilla(im,58,140,0,face=1,scale=1)
+    polilla(im,40,117,0,face=1,scale=1)
     return im
 # ---------------- scene D: reading ----------------
 ICONS=['brain','column','lotus','leaf','eye']
