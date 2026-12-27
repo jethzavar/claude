@@ -52,3 +52,9 @@ Preferir: contar lo que leyó y lo que le pasó al leerlo, dudas reales, ejemplo
 - Frases de series/películas: citar título, plataforma y la frase **exacta** del subtítulo (con captura de ella), no de memoria.
 - **Personas citadas → retrato en pixel art** (ventana "retrato.png" + nombre y fechas). Personajes históricos sin retrato de época: interpretación, con una nota que lo diga. Personas vivas: solo a partir de una foto pública de referencia que ella aporte; si no hay, silueta pixel con nombre. Retratos en `Jethzi_paquete/15_retratos/`.
 - **Jethzi habla:** caja de diálogo "jethzi.exe" con su busto; la boca se abre y cierra sincronizada con la voz grabada; la expresión cambia según el momento.
+
+## Estilo de las escenas narrativas (serie)
+- La historia ocurre en el fondo mientras se narra; sin caja de texto. Jethzi aparece solo para los puntos importantes y se va.
+- **Fondos planos**: colores lisos, sin contornos gruesos. Lo único detallado es Jethzi.
+- Movimiento natural: lluvia que cae desde arriba con gotas al azar en la misma dirección; el sol da la vuelta completa (sale por la izquierda detrás de las colinas y se oculta por la derecha detrás de montaña/pasto).
+- Música de fondo suave, unos 12 dB por debajo de la voz.

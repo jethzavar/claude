@@ -74,21 +74,21 @@ def render(t,fi,state):
     tod=0.05;rain=False;walker=None;day=None;happy=False;window=False
     if k in('intro','campo'):tod=0.05+0.04*(u/dur)
     elif k=='dia1':
-        tod=0.12;day=1;p=min(1,max(0,(u-0.4)/(dur-0.8)))
+        tod=0.06+0.18*u/dur;day=1;p=min(1,max(0,(u-0.4)/(dur-0.8)))
         # hesitant: slow, pause midway
         p=p*0.45 if p<0.5 else 0.225+(p-0.5)*1.55 if p<0.75 else 0.6125+(p-0.75)*1.55
         walker=(min(1,p),math.sin(u*2.3)*5)
     elif k=='dia2':
-        tod=0.2;day=2;p=min(1,max(0,(u-0.2)/(dur-0.5)));walker=(p,math.sin(u*1.5)*2)
+        tod=0.08+0.2*u/dur;day=2;p=min(1,max(0,(u-0.2)/(dur-0.5)));walker=(p,math.sin(u*1.5)*2)
     elif k=='montaje':
         n=39;cyc=dur/n;i=min(n-1,int(u/cyc));day=3+i
-        tod=0.15+0.55*(0.5-0.5*math.cos(u/dur*math.pi*6))
+        tod=((u/(cyc*6))%1)*0.92
         c3=cyc*3;v=(u%c3)/c3;walker=(v,0)
     elif k=='sendero':
-        tod=0.3;day=42;p=min(1,max(0,(u-0.2)/(dur*0.7)));walker=(p,0);happy=True
+        tod=0.3+0.3*u/dur;day=42;p=min(1,max(0,(u-0.2)/(dur*0.7)));walker=(p,0);happy=True
     elif k=='lluvia':rain=True;tod=0.3;day=43;window=True
     elif k=='despues':
-        tod=0.18;day=44;p=max(0,(u-1.0)/(dur+3));walker=(p,0);happy=True
+        tod=0.06+0.15*u/dur;day=44;p=max(0,(u-1.0)/(dur+3));walker=(p,0);happy=True
     elif k=='jethzi':
         tod=0.25+0.4*u/dur;day=44;walker=(min(1,0.25+u/(dur*1.6)),0);happy=True
     # wear updates (deterministic progression)
@@ -103,8 +103,8 @@ def render(t,fi,state):
             im.putpixel((x,y),c)
     # sun/moon
     if not rain:
-        if tod<0.78:
-            sx=int(40+tod*300);sy=int(70-math.sin(min(1,tod/0.78)*math.pi)*50)
+        if tod<0.8:
+            pr=tod/0.8;sx=int(-12+pr*344);sy=int(128-math.sin(pr*math.pi)*100)
             d.ellipse((sx-7,sy-7,sx+7,sy+7),fill=hexc('#FFF2C2'))
         else:
             d.ellipse((250,22,260,32),fill=hexc('#F4F1EA'));d.ellipse((253,20,263,30),fill=cols[1])
@@ -122,14 +122,14 @@ def render(t,fi,state):
     d.ellipse((-40,92,140,140),fill=hexc('#3F8F55'));d.ellipse((120,96,360,150),fill=hexc('#378049'))
     # house
     hx,hy=HOUSE
-    d.rectangle((hx,hy+6,hx+22,hy+26),fill=hexc('#F4F1EA'),outline=hexc('#141216'))
-    d.polygon([(hx-3,hy+7),(hx+11,hy-4),(hx+25,hy+7)],fill=hexc('#5B3FA8'),outline=hexc('#141216'))
+    d.rectangle((hx,hy+6,hx+22,hy+26),fill=hexc('#F4F1EA'));d.rectangle((hx+17,hy+6,hx+22,hy+26),fill=hexc('#DCD6E8'))
+    d.polygon([(hx-3,hy+7),(hx+11,hy-4),(hx+25,hy+7)],fill=hexc('#5B3FA8'));d.polygon([(hx+11,hy-4),(hx+25,hy+7),(hx+11,hy+7)],fill=hexc('#4A3290'))
     d.rectangle((hx+14,hy+16,hx+19,hy+26),fill=hexc('#8A6A4A'))
     wl=hexc('#FFE59A') if (rain or tod>0.75) else hexc('#C7E8FF')
-    d.rectangle((hx+3,hy+11,hx+10,hy+17),fill=wl,outline=hexc('#141216'))
+    d.rectangle((hx+3,hy+11,hx+10,hy+17),fill=wl)
     if window:
         draw_walker(d,hx+7,hy+20,0,face=1,_big=False)
-        d.rectangle((hx+3,hy+18,hx+10,hy+21),fill=hexc('#F4F1EA'));d.rectangle((hx+3,hy+11,hx+10,hy+17),outline=hexc('#141216'))
+        d.rectangle((hx+3,hy+18,hx+10,hy+21),fill=hexc('#F4F1EA'))
     # ground base
     d.rectangle((0,112,W,H),fill=hexc('#2A6E3F'))
     # dirt path by wear
@@ -160,9 +160,12 @@ def render(t,fi,state):
     if wpos and not drawn:draw_walker(d,wpos[0],wpos[1]-bob(t),int(t*8),happy=happy)
     # flowers near edges
     if rain:
-        for i in range(90):
-            rx=(i*37+int(t*60)*7)%W;ry=(i*53+int(t*120)*5)%H
-            d.line((rx,ry,rx-2,ry+6),fill=hexc('#C7E8FF'))
+        rr=random.Random(42)
+        for i in range(160):
+            x0=rr.uniform(-20,W);v=rr.uniform(150,230);ph=rr.uniform(0,H+20);ln=rr.randint(4,7)
+            y=(ph+t*v)%(H+20)-10;x=x0+y*0.12
+            c=hexc('#C7E8FF') if i%3 else hexc('#9AB8D8')
+            d.line((x,y,x+ln*0.12,y+ln),fill=c)
     big=im.resize((W*S,H*S),Image.NEAREST).convert('RGBA')
     D=ImageDraw.Draw(big);F=ImageFont.truetype('JethziPixel-Regular.ttf',66);F2=ImageFont.truetype('JethziPixel-Regular.ttf',40)
     if day:
