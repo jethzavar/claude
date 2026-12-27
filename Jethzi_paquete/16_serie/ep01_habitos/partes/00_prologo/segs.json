@@ -1,0 +1,15 @@
+[
+ {"sc":"A","t":"Todos los eneros me pasa lo mismo.","pre":1.4},
+ {"sc":"A","t":"Me siento con un cuaderno, escribo una lista bonita, y me siento muy valiente.","post":0.6},
+ {"sc":"A","t":"Ir al gimnasio.","item":0,"post":0.5},
+ {"sc":"A","t":"Leer más.","item":1,"post":0.5},
+ {"sc":"A","t":"Meditar.","item":2,"post":0.5},
+ {"sc":"A","t":"Dormir temprano.","item":3,"post":1.2},
+ {"sc":"B","t":"Y para febrero, ya no sé ni dónde dejé el cuaderno.","pre":3.2,"post":1.6},
+ {"sc":"C","t":"Durante años pensé que el problema era yo.","pre":0.8,"post":0.6},
+ {"sc":"C","t":"Que me faltaba disciplina, o ganas, o algo que otra gente sí tenía.","post":1.4},
+ {"sc":"D","t":"Este año quise entender qué pasa de verdad cuando intentamos cambiar algo de todos los días.","pre":0.8,"post":0.6},
+ {"sc":"D","t":"Así que me puse a leer.","post":1.0},
+ {"sc":"D","t":"Y te cuento lo que encontré, con las fuentes a la vista, porque no soy experta, y prefiero que lo revisemos juntos.","jet":"sonrisa","post":0.8},
+ {"sc":"E","t":"","pre":5.5}
+]
