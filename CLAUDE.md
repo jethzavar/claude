@@ -56,5 +56,5 @@ Preferir: contar lo que leyó y lo que le pasó al leerlo, dudas reales, ejemplo
 ## Estilo de las escenas narrativas (serie)
 - La historia ocurre en el fondo mientras se narra; sin caja de texto. Jethzi aparece solo para los puntos importantes y se va.
 - **Fondos planos**: colores lisos, sin contornos gruesos. Lo único detallado es Jethzi.
-- Movimiento natural: lluvia que cae desde arriba con gotas al azar en la misma dirección; el sol da la vuelta completa (sale por la izquierda detrás de las colinas y se oculta por la derecha detrás de montaña/pasto).
+- Movimiento natural: lluvia que cae desde arriba con gotas al azar en la misma dirección; el sol da la vuelta completa solo en los montajes de días (sale por la izquierda detrás de las colinas, se oculta por la derecha); en escenas normales queda fijo y alto. La cascada cae de arriba abajo y sale del centro de la montaña.
 - Música de fondo suave, unos 12 dB por debajo de la voz.

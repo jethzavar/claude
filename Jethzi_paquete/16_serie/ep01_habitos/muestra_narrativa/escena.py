@@ -104,7 +104,7 @@ def render(t,fi,state):
     # sun/moon
     if not rain:
         if tod<0.8:
-            pr=tod/0.8;sx=int(-12+pr*344);sy=int(128-math.sin(pr*math.pi)*100)
+            pr=tod/0.8 if k=='montaje' else 0.32;sx=int(-12+pr*344);sy=int(128-math.sin(pr*math.pi)*100)
             d.ellipse((sx-7,sy-7,sx+7,sy+7),fill=hexc('#FFF2C2'))
         else:
             d.ellipse((250,22,260,32),fill=hexc('#F4F1EA'));d.ellipse((253,20,263,30),fill=cols[1])
@@ -115,10 +115,14 @@ def render(t,fi,state):
         d.rectangle((x,cy,x+w,cy+5),fill=c);d.rectangle((x+5,cy-4,x+w-6,cy),fill=c)
     # far hills + mountain with waterfall
     d.polygon([(150,112),(205,52),(225,66),(240,58),(300,112)],fill=hexc('#2E6B45'))
-    d.polygon([(205,52),(225,66),(222,112),(205,112)],fill=hexc('#245A3A'))
+    d.polygon([(205,52),(224,65),(224,112),(205,112)],fill=hexc('#245A3A'))
     wf=hexc('#C7E8FF') if not rain else hexc('#9AA0B5')
-    for y in range(64,112):
-        if (y+int(t*12))%3: d.point((222,y),fill=wf);d.point((223,y),fill=wf)
+    wd=hexc('#8CC4FA') if not rain else hexc('#7A8099')
+    d.rectangle((224,66,226,112),fill=wf)
+    for y in range(66,112):
+        for x in (224,225,226):
+            if (y-int(t*16)+x*3)%6==0: d.point((x,y),fill=wd)
+    d.ellipse((219,108,231,114),fill=wf)
     d.ellipse((-40,92,140,140),fill=hexc('#3F8F55'));d.ellipse((120,96,360,150),fill=hexc('#378049'))
     # house
     hx,hy=HOUSE
