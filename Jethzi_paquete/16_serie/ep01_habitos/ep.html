@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Silkscreen&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:JP;src:url(JethziPixel-Regular.ttf)}
+:root{--ink:#141216;--paper:#F4F1EA;--vio:#5B3FA8;--lil:#A77BFF;--aur:#6FF3E3;--lima:#D9FF3B;--rosa:#F2A7C8}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+*{image-rendering:pixelated;box-sizing:border-box}
+.sc{position:absolute;inset:0;display:none}
+.a{position:absolute}.jp{font-family:JP;line-height:1.15}.bd{font-family:'Pixelify Sans'}.sk{font-family:Silkscreen}
+.mark{padding:0 12px;display:inline-block}
+.win{position:absolute;border:6px solid var(--ink);background:var(--paper);box-shadow:12px 12px 0 var(--ink)}
+.win .bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--ink);color:var(--paper);font:20px Silkscreen}
+.pad{padding:22px 26px}
+#dlg{left:40px;top:770px;width:1200px;height:270px}
+#dlg .face{position:absolute;left:14px;top:58px;width:190px;height:190px;background:#EDE6FA;border:5px solid var(--ink);overflow:hidden}
+#dlg .face img{width:270px;margin:-18px 0 0 -40px}
+#dlg .txt{position:absolute;left:230px;top:62px;width:930px;font:36px/1.32 'Pixelify Sans';color:var(--ink)}
+.cite{font:18px Silkscreen;background:var(--paper);border:4px solid var(--ink);padding:8px 12px}
+.port{width:330px}
+.port img{display:block;width:318px}
+.blk{position:absolute;height:110px;border:6px solid var(--ink);background:var(--paper);font:30px 'Pixelify Sans';display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:8px 8px 0 var(--ink)}
+.cell{position:absolute;width:64px;height:64px;border:4px solid var(--ink);background:var(--paper)}
+</style></head><body>
+
+<!-- 0 intro -->
+<div class="sc" data-sc="intro">
+ <div class="a" data-in="0.1" data-pop style="left:0;top:0;width:1920px;height:1080px;background:rgba(20,18,22,.35)"></div>
+ <img class="a" data-in="0.3" data-pop src="logo_mediano.png" style="left:660px;top:250px;width:600px">
+ <div class="a jp" data-in="0.9" data-pop style="left:0;width:1920px;top:520px;text-align:center;font-size:99px;color:var(--paper);text-shadow:6px 6px 0 var(--ink)">en el refugio</div>
+ <div class="a sk" data-in="1.6" data-pop style="left:0;width:1920px;top:660px;text-align:center;font-size:34px;color:var(--lima);text-shadow:4px 4px 0 var(--ink)">episodio 1 · el hábito</div>
+</div>
+
+<!-- lista -->
+<div class="sc" data-sc="lista">
+ <div class="win" data-in="0.2" data-slide="1" style="left:1150px;top:80px;width:660px;transform:rotate(2deg)"><div class="bar"><span>propositos_2027.txt</span><span>_ □ ×</span></div>
+  <div class="pad bd" style="font-size:38px;line-height:1.55">
+   <div data-strike="2.2">☐ ir al gimnasio</div><div data-strike="3.0">☐ leer 30 libros</div><div data-strike="3.8">☐ meditar cada día</div><div data-strike="4.6">☐ aprender japonés</div><div data-strike="5.4">☐ dormir 8 horas</div></div></div>
+ <div class="a jp" data-in="5.6" data-pop style="left:1260px;top:600px;font-size:66px;color:var(--paper);text-shadow:5px 5px 0 var(--ink);transform:rotate(-4deg)">febrero…</div>
+</div>
+<div class="sc" data-sc="lista2">
+ <div class="win" style="left:1150px;top:80px;width:660px;transform:rotate(2deg)"><div class="bar"><span>propositos_2027.txt</span><span>_ □ ×</span></div>
+  <div class="pad bd" style="font-size:38px;line-height:1.55;text-decoration:line-through;color:#8a8590"><div>☐ ir al gimnasio</div><div>☐ leer 30 libros</div><div>☐ meditar cada día</div><div>☐ aprender japonés</div><div>☐ dormir 8 horas</div></div></div>
+ <div class="a jp" data-in="0.3" data-pop style="left:1200px;top:560px;font-size:110px;color:var(--lima);text-shadow:6px 6px 0 var(--ink)">¿por qué?</div>
+</div>
+
+<!-- frase -->
+<div class="sc" data-sc="frase">
+ <div class="win" data-in="2.0" data-pop style="left:820px;top:120px;width:1000px;transform:rotate(-1.5deg)"><div class="bar"><span>frase_famosa.txt</span><span>_ □ ×</span></div>
+  <div class="pad jp" style="font-size:72px;text-align:center">“Somos lo que hacemos repetidamente”</div>
+  <div class="bd" style="text-align:right;padding:0 26px 20px;font-size:30px;color:var(--vio)">— ¿Aristóteles?</div></div>
+ <div class="a jp" data-in="5.8" data-pop style="left:1180px;top:430px;font-size:77px;color:var(--rosa);border:10px solid var(--rosa);padding:6px 24px;transform:rotate(-8deg);background:rgba(20,18,22,.85)">NO LO DIJO ÉL</div>
+</div>
+
+<!-- durant -->
+<div class="sc" data-sc="durant">
+ <div class="win port" data-in="0.2" data-pop style="left:880px;top:90px;transform:rotate(-2deg)"><div class="bar"><span>retrato.png</span><span>×</span></div><img src="silueta_480x576.png"></div>
+ <div class="a" data-in="0.6" data-pop style="left:1240px;top:170px;background:var(--ink);color:var(--paper);padding:14px 22px"><div class="jp" style="font-size:66px;color:var(--lima)">Will Durant</div><div class="bd" style="font-size:28px">historiador y filósofo · 1885–1981</div></div>
+ <div class="win" data-in="2.2" data-slide="1" style="left:1240px;top:360px;width:560px"><div class="bar"><span>libro.txt</span><span>×</span></div><div class="pad"><div class="jp" style="font-size:44px">The Story of Philosophy</div><div class="bd" style="font-size:28px;color:var(--vio)">1926 · en español, Historia de la filosofía</div></div></div>
+ <div class="a cite" data-in="3.0" data-pop style="left:880px;top:690px">Fuente: Durant, W. (1926). The Story of Philosophy</div>
+</div>
+
+<!-- aristoteles -->
+<div class="sc" data-sc="aristoteles">
+ <div class="win port" data-in="0.2" data-pop style="left:880px;top:90px;transform:rotate(2deg)"><div class="bar"><span>retrato.png</span><span>×</span></div><img src="aristoteles_480x576.png"></div>
+ <div class="a" data-in="0.6" data-pop style="left:1240px;top:150px;background:var(--ink);color:var(--paper);padding:14px 22px"><div class="jp" style="font-size:66px;color:var(--lima)">Aristóteles</div><div class="bd" style="font-size:28px">filósofo griego · 384–322 a. C.</div></div>
+ <div class="win" data-in="3.4" data-slide="1" style="left:1240px;top:330px;width:600px"><div class="bar"><span>etica_a_nicomaco.txt</span><span>×</span></div><div class="pad bd" style="font-size:34px;line-height:1.35">nos volvemos justos <b style="color:var(--vio)">practicando</b> la justicia</div></div>
+ <div class="a bd" data-in="1.0" data-pop style="left:880px;top:640px;width:340px;font-size:20px;color:var(--paper);text-shadow:2px 2px 0 var(--ink)">retrato interpretado a partir de bustos romanos</div>
+ <div class="a cite" data-in="4.0" data-pop style="left:1240px;top:560px">Fuente: Ética a Nicómaco, libro II, cap. 1</div>
+</div>
+
+<!-- cerebro -->
+<div class="sc" data-sc="cerebro">
+ <canvas class="a" id="brain" width="96" height="72" data-in="1.0" data-pop style="left:1000px;top:110px;width:768px;height:576px"></canvas>
+ <div class="a jp" data-in="7.5" data-pop style="left:1440px;top:420px;font-size:44px;color:var(--aur);text-shadow:4px 4px 0 var(--ink)">ganglios<br>basales</div>
+ <div class="win" data-in="3.0" data-slide="1" style="left:1320px;top:40px;width:520px"><div class="bar"><span>retrato.png</span><span>×</span></div><div class="pad" style="display:flex;gap:16px;align-items:center"><img src="silueta_480x576.png" style="width:110px;border:4px solid var(--ink)"><div><div class="jp" style="font-size:40px">Ann Graybiel</div><div class="bd" style="font-size:24px;color:var(--vio)">neurocientífica · MIT</div></div></div></div>
+ <div class="a cite" data-in="4.0" data-pop style="left:1240px;top:700px">Fuente: Graybiel (2008), Annual Review of Neuroscience, 31</div>
+</div>
+
+<!-- bloques -->
+<div class="sc" data-sc="bloques">
+ <div class="blk" data-chunk="0" style="width:230px">agarrar<br>la taza</div>
+ <div class="blk" data-chunk="1" style="width:230px">servir</div>
+ <div class="blk" data-chunk="2" style="width:230px">endulzar</div>
+ <div class="blk" data-chunk="3" style="width:230px">beber</div>
+ <div class="blk" data-merged style="left:1100px;top:330px;width:620px;background:var(--lima);font:52px JP">café de la mañana</div>
+</div>
+
+<!-- cal21 -->
+<div class="sc" data-sc="cal21">
+ <div class="win" data-in="0.1" data-pop style="left:1080px;top:90px;width:640px"><div class="bar"><span>calendario.exe</span><span>×</span></div><div class="pad" style="height:560px;position:relative" id="calbox"></div></div>
+ <div class="a jp" data-in="3.6" data-pop style="left:1600px;top:520px;font-size:200px;color:var(--lima);text-shadow:8px 8px 0 var(--ink)">?</div>
+</div>
+
+<!-- lally -->
+<div class="sc" data-sc="lally">
+ <div class="win" data-in="0.2" data-slide="1" style="left:900px;top:70px;width:960px"><div class="bar"><span>estudio.pdf</span><span>_ □ ×</span></div>
+  <div class="pad"><div class="sk" style="font-size:22px;color:var(--vio);margin-bottom:10px">European Journal of Social Psychology · 2010 · 40(6), 998–1009</div>
+  <div class="jp" style="font-size:50px;margin-bottom:14px">“How are habits formed: Modelling habit formation in the real world”</div>
+  <div class="bd" style="font-size:28px;margin-bottom:18px">Phillippa Lally, Cornelia van Jaarsveld, Henry Potts y Jane Wardle · University College London</div>
+  <div style="display:flex;gap:18px"><div data-in="4.0" data-pop style="flex:1;background:var(--aur);border:5px solid var(--ink);padding:14px"><div class="jp" style="font-size:77px">96</div><div class="bd" style="font-size:26px">personas, 12 semanas</div></div>
+  <div data-in="6.5" data-pop style="flex:2;background:var(--lima);border:5px solid var(--ink);padding:14px"><div class="bd" style="font-size:30px;line-height:1.3">cada una eligió un hábito y lo hacía en el mismo momento del día, por ejemplo “después del desayuno”</div></div></div></div></div>
+</div>
+
+<!-- curva -->
+<div class="sc" data-sc="curva">
+ <div class="win" style="left:880px;top:70px;width:980px"><div class="bar"><span>estudio.pdf · resultados</span><span>×</span></div><div style="position:relative;height:560px"><canvas id="curve" width="245" height="140" style="width:980px;height:560px"></canvas></div></div>
+</div>
+
+<!-- fallo -->
+<div class="sc" data-sc="fallo">
+ <div class="win" style="left:1000px;top:90px;width:820px"><div class="bar"><span>calendario.exe</span><span>×</span></div><div class="pad" style="height:420px;position:relative" id="failbox"></div></div>
+ <div class="a cite" data-in="2.6" data-pop style="left:1000px;top:640px">Fuente: Lally et al. (2010), European Journal of Social Psychology, 40(6)</div>
+</div>
+
+<!-- si entonces -->
+<div class="sc" data-sc="sientonces">
+ <div class="win" data-in="4.6" data-slide="1" style="left:900px;top:110px;width:420px"><div class="bar"><span>si…</span><span>×</span></div><div class="pad" style="text-align:center"><svg width="160" height="140" viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="3" y="4" width="8" height="8" fill="#F4F1EA" stroke="#141216" stroke-width="1"/><rect x="11" y="6" width="3" height="1" fill="#141216"/><rect x="13" y="6" width="1" height="4" fill="#141216"/><rect x="11" y="9" width="3" height="1" fill="#141216"/><rect x="4" y="5" width="6" height="2" fill="#7a4e33"/><rect x="5" y="1" width="1" height="2" fill="#A77BFF"/><rect x="8" y="0" width="1" height="3" fill="#A77BFF"/></svg><div class="bd" style="font-size:32px">cuando termine el café</div></div></div>
+ <div class="a jp" data-in="5.6" data-pop style="left:1345px;top:250px;font-size:110px;color:var(--lima);text-shadow:6px 6px 0 var(--ink)">→</div>
+ <div class="win" data-in="6.2" data-slide="1" style="left:1480px;top:110px;width:400px"><div class="bar"><span>…entonces</span><span>×</span></div><div class="pad" style="text-align:center"><svg width="160" height="140" viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="1" y="2" width="7" height="10" fill="#6FF3E3" stroke="#141216" stroke-width="1"/><rect x="8" y="2" width="7" height="10" fill="#6FF3E3" stroke="#141216" stroke-width="1"/><rect x="3" y="4" width="3" height="1" fill="#141216"/><rect x="3" y="6" width="3" height="1" fill="#141216"/><rect x="10" y="4" width="3" height="1" fill="#141216"/><rect x="10" y="6" width="3" height="1" fill="#141216"/></svg><div class="bd" style="font-size:32px">leo diez minutos</div></div></div>
+ <div class="win" data-in="9.0" data-pop style="left:1080px;top:470px;width:640px"><div class="bar"><span>retrato.png</span><span>×</span></div><div class="pad" style="display:flex;gap:16px;align-items:center"><img src="silueta_480x576.png" style="width:100px;border:4px solid var(--ink)"><div><div class="jp" style="font-size:40px">Peter Gollwitzer</div><div class="bd" style="font-size:24px;color:var(--vio)">psicólogo · “intenciones de implementación”</div></div></div></div>
+ <div class="a cite" data-in="9.6" data-pop style="left:1080px;top:700px">Fuente: Gollwitzer (1999), American Psychologist, 54(7)</div>
+</div>
+
+<!-- valle -->
+<div class="sc" data-sc="valle">
+ <img class="a" data-in="0.5" data-pop src="pegatina_mariposa.png" style="left:1500px;top:140px;width:200px" data-float>
+ <img class="a" data-in="1.2" data-pop src="pegatina_loto.png" style="left:1280px;top:520px;width:180px">
+ <div class="win" data-in="2.0" data-pop style="left:1240px;top:300px;width:560px;transform:rotate(-2deg)"><div class="bar"><span>plan_2027.txt</span><span>×</span></div><div class="pad bd" style="font-size:40px">☐ una sola cosa pequeña</div></div>
+</div>
+
+<!-- cierre -->
+<div class="sc" data-sc="cierre">
+ <div class="a jp" data-in="0.3" data-pop style="left:1080px;top:170px;width:780px;font-size:88px;color:var(--paper);text-shadow:6px 6px 0 var(--ink)">¿qué hábito quieres empezar?</div>
+ <div class="a sk" data-in="2.0" data-pop style="left:1080px;top:520px;font-size:30px;color:var(--lima);text-shadow:3px 3px 0 var(--ink)">cuéntamelo en comentarios ↓</div>
+ <div class="a sk" data-in="2.4" data-pop style="left:1080px;top:600px;font-size:22px;color:var(--paper);text-shadow:3px 3px 0 var(--ink)">fuentes en la descripción</div>
+</div>
+
+<div class="win" id="dlg"><div class="bar"><span>jethzi.exe</span><span>_ □ ×</span></div><div class="face"><img id="face"></div><div class="txt" id="txt"></div></div>
+<canvas id="wipe" width="1920" height="1080" style="position:absolute;inset:0"></canvas>
+
+<script>
+const FPS=12;
+let SEGS=[],TIM=[],MOUTH=null;
+function hash(a,b){let h=(a*73856093)^(b*19349663);h=(h^(h>>>13))*1274126177;return ((h^(h>>>16))>>>0)/4294967296}
+function popK(d){if(d<0)return null;return [0.6,1.12,0.96,1][Math.min(Math.floor(d*FPS),3)]}
+// build calendars
+(function(){const cb=document.getElementById('calbox');for(let i=0;i<21;i++){const c=document.createElement('div');c.className='cell';c.dataset.cal=i;c.style.left=(26+(i%7)*82)+'px';c.style.top=(30+Math.floor(i/7)*82)+'px';c.innerHTML='<span style="font:18px Silkscreen;position:absolute;left:4px;top:2px">'+(i+1)+'</span>';cb.appendChild(c)}
+ const lab=document.createElement('div');lab.className='jp';lab.style.cssText='position:absolute;left:26px;top:300px;font-size:66px';lab.textContent='¿21 días?';lab.dataset.lab=1;cb.appendChild(lab);
+ const fb=document.getElementById('failbox');for(let i=0;i<14;i++){const c=document.createElement('div');c.className='cell';c.dataset.fail=i;c.style.left=(26+(i%7)*100)+'px';c.style.top=(30+Math.floor(i/7)*100)+'px';c.style.width='80px';c.style.height='80px';fb.appendChild(c)}
+ const t=document.createElement('div');t.className='bd';t.style.cssText='position:absolute;left:26px;top:250px;font-size:34px;width:740px;line-height:1.35';t.innerHTML='un día sin hacerlo <b style="color:#5B3FA8">no reinició</b> la formación del hábito';t.dataset.failtxt=1;fb.appendChild(t)})();
+function drawBrain(c,u){const k=c.getContext('2d');k.clearRect(0,0,96,72);
+ // pixel brain side view
+ for(let y=0;y<72;y++)for(let x=0;x<96;x++){const dx=(x-46)/40,dy=(y-30)/26;if(dx*dx+dy*dy<1&&!(y>44&&x>58)){let col=(x*7+y*3)%11<2?'#d98fb0':'#F2A7C8';if(((x+y)%9==0)||((x*3-y)%13==0))col='#c97ea0';k.fillStyle=col;k.fillRect(x,y,1,1)}}
+ k.fillStyle='#e9a5c3';for(let y=44;y<64;y++)for(let x=50;x<60;x++){if(Math.abs(x-55)<5-(y-44)/8)k.fillRect(x,y,1,1)}
+ k.fillStyle='#e48fb7';for(let y=48;y<60;y++)for(let x=62;x<80;x++){const dx=(x-71)/9,dy=(y-54)/6;if(dx*dx+dy*dy<1)k.fillRect(x,y,1,1)}
+ const on=u>6.5;const blink=Math.floor(u*4)%2==0;
+ if(on){k.fillStyle=blink?'#6FF3E3':'#3fd8c4';for(let y=26;y<40;y++)for(let x=40;x<56;x++){const dx=(x-48)/8,dy=(y-33)/7;if(dx*dx+dy*dy<1)k.fillRect(x,y,1,1)}}
+ k.strokeStyle='#141216';}
+function drawCurve(c,u){const k=c.getContext('2d');k.clearRect(0,0,245,140);k.fillStyle='#F4F1EA';k.fillRect(0,0,245,140);
+ k.fillStyle='#141216';k.fillRect(20,10,2,110);k.fillRect(20,118,215,2);
+ k.font='8px Silkscreen';k.fillText('automático',24,14);k.fillText('días',212,114);
+ const X=d=>20+d/260*215, Y=d=>118-100*(1-Math.exp(-d/30));
+ const prog=Math.min(1,u/3.2);const maxd=260*prog;
+ for(let d=0;d<=maxd;d+=2){k.fillStyle='#5B3FA8';k.fillRect(Math.round(X(d)),Math.round(Y(d)),3,3)}
+ if(u>1.2){k.fillStyle='#D9FF3B';k.fillRect(Math.round(X(66)),20,3,98);k.fillStyle='#141216';k.font='12px Silkscreen';k.fillText('66 días',Math.round(X(66))+5,60)}
+ if(u>3.6){k.fillStyle='#6FF3E3';k.fillRect(Math.round(X(18)),124,Math.round(X(254)-X(18)),6);k.fillStyle='#141216';k.font='7px Silkscreen';k.fillText('18',Math.round(X(18)),138);k.fillText('254',Math.round(X(254))-14,138)}
+}
+window.setData=function(segs,tim,mouth){SEGS=segs;TIM=tim;MOUTH=mouth};
+window.render=function(t){
+ let si=TIM.findIndex(x=>t>=x.s&&t<x.e);if(si<0)si=TIM.length-1;const seg=SEGS[si],u=t-TIM[si].s,dur=TIM[si].e-TIM[si].s;
+ document.querySelectorAll('.sc').forEach(sc=>{const on=sc.dataset.sc===seg.sc;sc.style.display=on?'block':'none';if(!on)return;
+  sc.querySelectorAll('[data-in]').forEach(el=>{const d=u-(+el.dataset.in);if(d<0){el.style.visibility='hidden';return}el.style.visibility='visible';
+   const base=(el.dataset.base!==undefined?el.dataset.base:(el.dataset.base=el.style.transform||''));
+   if('pop' in el.dataset)el.style.transform=base+` scale(${popK(d)})`;
+   if(el.dataset.slide){const f=Math.min(Math.floor(d*FPS),4);el.style.transform=base+` translateX(${[1,0.5,0.2,0.05,0][f]*900}px)`}});
+  sc.querySelectorAll('[data-strike]').forEach(el=>{const on=u>=+el.dataset.strike;el.style.textDecoration=on?'line-through':'none';el.style.color=on?'#8a8590':'#141216'});
+  sc.querySelectorAll('[data-float]').forEach(el=>{el.style.marginTop=(Math.floor(t*2)%2*10)+'px'});
+  sc.querySelectorAll('[data-chunk]').forEach(el=>{const i=+el.dataset.chunk;const k=Math.min(1,Math.max(0,(u-0.8)/1.2));const ks=Math.round(k*4)/4;
+   const x0=900+i*260, x1=1180+i*120;el.style.left=Math.round(x0+(x1-x0)*ks)+'px';el.style.top='330px';el.style.visibility=(u>2.2||u<0.1+i*0.15)?'hidden':'visible'});
+  sc.querySelectorAll('[data-merged]').forEach(el=>{const d=u-2.2;el.style.visibility=d<0?'hidden':'visible';if(d>=0)el.style.transform=`scale(${popK(d)})`});
+  sc.querySelectorAll('[data-cal]').forEach(el=>{const i=+el.dataset.cal;el.style.background=u>0.4+i*0.13?'#D9FF3B':'#F4F1EA'});
+  sc.querySelectorAll('[data-fail]').forEach(el=>{const i=+el.dataset.fail;const on=u>0.3+i*0.18;el.style.background=!on?'#F4F1EA':(i==5?'#F2A7C8':'#D9FF3B');el.innerHTML=(on&&i==5)?'<span style="font:56px JP;position:absolute;left:14px;top:2px">×</span>':''});
+  sc.querySelectorAll('[data-failtxt]').forEach(el=>{el.style.visibility=u>3.2?'visible':'hidden'});
+  if(seg.sc==='cerebro')drawBrain(document.getElementById('brain'),u);
+  if(seg.sc==='curva')drawCurve(document.getElementById('curve'),u);
+ });
+ // dialogue
+ const dlg=document.getElementById('dlg');dlg.style.display=seg.show?'block':'none';
+ if(seg.show){const n=Math.floor(Math.min(1,u/(Math.max(0.5,dur-0.6)*0.92))*seg.show.length);document.getElementById('txt').textContent=seg.show.slice(0,n);
+  const fr=Math.round(t*FPS);const talk=MOUTH?MOUTH[fr]:(n<seg.show.length&&Math.floor(t*6)%2==0);const blink=(fr%40)>=38;
+  document.getElementById('face').src=`${seg.ex}_boca-${talk?'abierta':'cerrada'}_ojos-${blink?'cerrados':'abiertos'}.png`;
+  const bob=Math.floor(t*2)%2*4;dlg.style.transform=`translateY(${-bob}px)`}
+ // wipe at seg boundaries where bg changes
+ const c=document.getElementById('wipe').getContext('2d');c.clearRect(0,0,1920,1080);
+ for(let i=1;i<TIM.length;i++){if(SEGS[i].bg===SEGS[i-1].bg)continue;const b=TIM[i].s,d=t-b;if(Math.abs(d)<0.42){const cov=1-Math.abs(d)/0.42;const S=120;
+  for(let y=0;y<9;y++)for(let x=0;x<16;x++){if(hash(x+i*7,y)<cov){c.fillStyle=['#5B3FA8','#A77BFF','#6FF3E3','#141216'][Math.floor(hash(y,x+i)*4)];c.fillRect(x*S,y*S,S,S)}}}}
+};
+window.ready=1;
+</script></body></html>
